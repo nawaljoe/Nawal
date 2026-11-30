@@ -214,15 +214,15 @@
   },
   "renders": {
     "latest": {
-      "id": "4f488621-7d65-4199-9bd9-7b48d1ba814c",
-      "completedAt": 1796024556377,
+      "id": "a109a662-a515-4dfe-bbb6-d74fdf3af408",
+      "completedAt": 1796026668803,
       "output": "/tmp/claude-0/-home-user-Nawal/19135377-6188-5273-9bcd-5f68910d3c69/scratchpad/w2/hf.mov",
       "status": "completed",
-      "revision": "c51a81d1-6dc5-4670-bd49-70f22c88e72b"
+      "revision": "718bee48-3a6d-4ead-86fb-8131df30c4f2"
     },
     "retainedRevisions": [
-      "c51a81d1-6dc5-4670-bd49-70f22c88e72b",
-      "306f0db9-31af-4472-9416-0b253b1edd51"
+      "718bee48-3a6d-4ead-86fb-8131df30c4f2",
+      "c51a81d1-6dc5-4670-bd49-70f22c88e72b"
     ]
   },
   "pendingArtifactCleanup": []
