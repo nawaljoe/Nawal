@@ -5,17 +5,23 @@ usage: timeline_full.py <edl_out.json> <layout.json> <ustaz_words.json> <timelin
 import sys, json, re
 edl, lay, words, out = sys.argv[1:5]
 R = json.load(open(edl))["ranges"]; L = json.load(open(lay)); W = json.load(open(words)); U0 = L["u0"]
-def to_out(s): return round(U0 + s, 3)          # single uncut range: out = U0 + src
+def to_out(src, strict=False):
+    """source second of the clip -> output second (ranges = clip minus the approved filler cuts)."""
+    for r in R:
+        if r["src_in"]-1e-6 <= src <= r["src_out"]+1e-6: return round(U0 + r["out_in"] + (src - r["src_in"]), 3)
+    if strict: return None
+    nxt = [r for r in R if r["src_in"] > src]
+    return round(U0 + nxt[0]["out_in"], 3) if nxt else round(U0 + R[-1]["out_out"], 3)
 
 # ---- B-roll cut-aways (src seconds of the clip, file, in-point) ------------------------------------
 BROLL = [
- (17.30, 21.40, "IMG_1491", 1.0),   # dewan ujian            <- "namanya elaun galakan menghafaz Al-Quran negeri Johor / Isbat"
- (22.10, 26.30, "IMG_8356", 0.6),   # panel + calon          <- "Isbat nak mengesahkan yang dia dah hafaz"
+ (17.30, 21.58, "IMG_1491", 1.0),   # dewan ujian            <- "namanya elaun galakan menghafaz Al-Quran negeri Johor / Isbat"
+ (21.79, 26.49, "IMG_8356", 0.3),   # panel + calon          <- "Isbat nak mengesahkan yang dia dah hafaz"
  (27.80, 30.00, "IMG_8361", 0.2),   # calon membaca          <- "bila nak mengesahkan, dia kena baca"
- (30.10, 33.30, "IMG_8360", 1.0),   # calon membaca          <- "daripada ayat 1 sampai habis"
+ (30.00, 33.30, "IMG_8360", 0.9),   # calon membaca          <- "daripada ayat 1 sampai habis"
  (34.00, 39.00, "IMG_8357", 0.0),   # panel menyoal          <- "kita akan soal dia ikut kaedah..."
- (41.20, 45.20, "IMG_8355", 0.0),   # meja pendaftaran       <- "kalau dia mohon baru 10 juzuk"
- (45.20, 49.30, "IMG_8358", 0.5),   # panel + komputer       <- "20 soalan"
+ (41.20, 45.30, "IMG_8355", 0.0),   # meja pendaftaran       <- "kalau dia mohon baru 10 juzuk"
+ (45.30, 49.30, "IMG_8358", 0.6),   # panel + komputer       <- "20 soalan"
  (53.40, 58.80, "IMG_8363", 0.3),   # dewan calon            <- "sekitar 2 minit / 8-9 baris"
  (63.20, 71.50, "IMG_8362", 0.3),   # dewan luas             <- "awal surah, awal maqra', muka surat"
  (75.60, 80.00, "IMG_8359", 0.1),   # calon menunggu         <- "pemohon / yang nak menerima elaun layak"
@@ -42,7 +48,8 @@ for sg in W:
         elif n in FIX: t = FIX[n] if n != "hasilnya" else "Asalnya"
         if t.startswith("-") and toks: toks[-1]["t"] += t; toks[-1]["end"] = to_out(b); continue
         if toks and norm(toks[-1]["t"]) == norm(t) and a - toks[-1]["src"] < 0.6: continue
-        toks.append({"t": t, "src": a, "at": to_out(a), "end": to_out(b)})
+        if to_out(a+0.01, True) is None: continue          # word lies inside a removed filler
+        toks.append({"t": t, "src": a, "at": to_out(a+0.01, True), "end": to_out(b)})
 def gold(t): return norm(t) in GOLD
 caps, cur = [], []
 def flush():
@@ -80,14 +87,31 @@ gfx = {
    {"t": "Tengah muka surat", "s": to_out(67.5), "e": to_out(71.4), "row": 2}, {"t": "Hujung muka surat", "s": to_out(69.5), "e": to_out(71.4), "row": 3},
  ],
 }
-# ---- base pieces ------------------------------------------------------------------------------------------
+# ---- base pieces: per kept range, B-roll windows clipped to it; contiguous Ustaz runs form one smooth-zoom "scene" ------
 pieces = [{"kind": "hook", "out": 0.0, "dur": L["hook"]}, {"kind": "navy", "out": L["hook"], "dur": L["title"]}]
-dur = R[0]["src_out"] - R[0]["src_in"]; t = 0.0; k = 0
-for (a, b, f, ip) in sorted(BROLL):
-    if a - t > 0.05: pieces.append({"kind": "ustaz", "out": to_out(t), "dur": round(a-t, 3), "src": t, "zoom": 1.0 if k % 2 == 0 else 1.0, "dir": k % 2}); k += 1
-    pieces.append({"kind": "broll", "out": to_out(a), "dur": round(b-a, 3), "file": f, "inpoint": ip}); t = b
-if dur - t > 0.05: pieces.append({"kind": "ustaz", "out": to_out(t), "dur": round(dur-t, 3), "src": t, "zoom": 1.0, "dir": k % 2})
-pieces.append({"kind": "navy", "out": round(U0+dur, 3), "dur": L["end"]})
+XF = 0.025
+for ri, r in enumerate(R):
+    a, b = r["src_in"], r["src_out"]; cuts = []
+    for (ba, bb, f, ip) in BROLL:
+        s0, e0 = max(a, ba), min(b, bb)
+        if e0 - s0 > 0.2: cuts.append((s0, e0, f, ip + (s0 - ba)))
+    cuts.sort(); t = a; first = len(pieces)
+    for (s0, e0, f, ip) in cuts:
+        if s0 - t > 0.05: pieces.append({"kind": "ustaz", "out": round(U0 + r["out_in"] + (t - a), 3), "dur": round(s0 - t, 3), "src": t})
+        pieces.append({"kind": "broll", "out": round(U0 + r["out_in"] + (s0 - a), 3), "dur": round(e0 - s0, 3), "file": f, "inpoint": round(ip, 3)}); t = e0
+    if b - t > 0.02: pieces.append({"kind": "ustaz", "out": round(U0 + r["out_in"] + (t - a), 3), "dur": round(b - t, 3), "src": t})
+    if ri < len(R) - 1: pieces[-1]["dur"] = round(pieces[-1]["dur"] - XF, 3)        # audio cross-fade overlap
+pieces.append({"kind": "navy", "out": round(U0 + R[-1]["out_out"], 3), "dur": L["end"]})
+# smooth-zoom scenes: consecutive Ustaz pieces (no B-roll between) share ONE zoom curve, so a filler cut never resets the zoom
+scene, k, i = [], 0, 0
+while i < len(pieces):
+    if pieces[i]["kind"] == "ustaz":
+        j = i; run = []
+        while j < len(pieces) and pieces[j]["kind"] == "ustaz": run.append(pieces[j]); j += 1
+        total = sum(p["dur"] for p in run); acc = 0.0
+        for p in run: p["zoff"] = round(acc, 3); p["zdur"] = round(total, 3); p["dir"] = k % 2; acc += p["dur"]
+        k += 1; i = j
+    else: i += 1
 # ---- sound effects (synthesised in audio.py, no third-party samples) ---------------------------------------
 sfx = [{"kind": "impact", "t": 3.60, "v": 0.9}, {"kind": "tick", "t": 5.25}, {"kind": "tick", "t": 5.9},
        {"kind": "impact", "t": L["hook"]+0.35, "v": 0.8}, {"kind": "tick", "t": L["hook"]+0.7}]

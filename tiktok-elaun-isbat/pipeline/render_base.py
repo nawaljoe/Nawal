@@ -41,8 +41,8 @@ for i, p in enumerate(P):
         # smooth, continuous push-in / pull-out (never a jump) -- the speech itself is untouched
         # Smooth zoom: composite is up-sampled 2x (Lanczos) and zoompan crops it with an ease-in/out curve, so every frame moves
         # by sub-pixel amounts (the old integer scale/crop stepped visibly -> "tersangkut").  Mild sharpen restores crispness.
-        N = max(2, int(round(float(d)*30)))
-        e = f"(0.5-0.5*cos(PI*on/{N}))"
+        N = max(2, int(round(p.get("zdur", float(d))*30))); off = int(round(p.get("zoff", 0.0)*30))
+        e = f"(0.5-0.5*cos(PI*(on+{off})/{N}))"
         z = f"1+0.06*{e}" if p.get("dir", 0) == 0 else f"1.06-0.06*{e}"
         zoom = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*0.3':d=1:s=1080x1920:fps=30,"
                 f"unsharp=5:5:0.45:5:5:0.0,format=yuv420p")
