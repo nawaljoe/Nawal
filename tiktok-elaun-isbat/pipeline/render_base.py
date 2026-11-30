@@ -39,8 +39,13 @@ for i, p in enumerate(P):
         run(["ffmpeg","-nostdin","-v","error","-y","-loop","1","-framerate","30","-t",d,"-i",f"{wd}/navy.png"]+ENC+["-frames:v",str(NF),f])
     elif k == "ustaz":
         # smooth, continuous push-in / pull-out (never a jump) -- the speech itself is untouched
-        zexp = ("1+0.06*t/%s" % d) if p.get("dir", 0) == 0 else ("1.06-0.06*t/%s" % d)
-        zoom = f"scale=w='trunc(1080*({zexp})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.3,fps=30,format=yuv420p"
+        # Smooth zoom: composite is up-sampled 2x (Lanczos) and zoompan crops it with an ease-in/out curve, so every frame moves
+        # by sub-pixel amounts (the old integer scale/crop stepped visibly -> "tersangkut").  Mild sharpen restores crispness.
+        N = max(2, int(round(float(d)*30)))
+        e = f"(0.5-0.5*cos(PI*on/{N}))"
+        z = f"1+0.06*{e}" if p.get("dir", 0) == 0 else f"1.06-0.06*{e}"
+        zoom = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*0.3':d=1:s=1080x1920:fps=30,"
+                f"unsharp=5:5:0.45:5:5:0.0,format=yuv420p")
         if ALPHA:   # background replaced: RVM matte -> trimmed + softened edge, desk kept, foreground colour-matched
             if os.environ.get("NOGLOW"):    # blurred wood background: neutral colour, no back-light
                 fg = (f"[1:v]format=gray,erosion,gblur=sigma=0.9[a];[3:v]format=gray[tm];[a][tm]blend=all_mode=lighten[am];"
