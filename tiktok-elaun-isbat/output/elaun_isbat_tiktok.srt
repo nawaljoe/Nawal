@@ -1,188 +1,212 @@
 1
-00:00:08,690 --> 00:00:10,380
-itu namanya elaun galakan menghafaz
+00:00:09,120 --> 00:00:10,430
+Sebab itu namanya elaun galakan
 
 2
-00:00:10,390 --> 00:00:10,860
-negeri Johor
+00:00:10,440 --> 00:00:11,490
+menghafaz negeri Johor
 
 3
-00:00:10,870 --> 00:00:12,535
+00:00:11,500 --> 00:00:13,410
 Ataupun istilahnya Isbat
 
 4
-00:00:12,545 --> 00:00:15,275
+00:00:14,300 --> 00:00:17,030
 Maksudnya Isbat itu nak mengesahkan
 
 5
-00:00:15,285 --> 00:00:16,260
+00:00:17,040 --> 00:00:18,010
 yang dia itu dah hafaz
 
 6
-00:00:16,270 --> 00:00:17,400
-bila nak mengesahkan tu
+00:00:18,020 --> 00:00:20,070
+cumanya kita taklah bila nak
 
 7
-00:00:17,410 --> 00:00:19,435
-dia kena baca kita akan
+00:00:20,080 --> 00:00:21,865
+mengesahkan tu dia kena baca
 
 8
-00:00:19,445 --> 00:00:21,455
-soal dia mengikut kaedah yang
+00:00:21,875 --> 00:00:24,125
+kita akan soal dia mengikut
 
 9
-00:00:21,465 --> 00:00:24,095
-telah diluluskan oleh pihak Majlis
+00:00:24,135 --> 00:00:26,270
+kaedah yang telah diluluskan oleh
 
 10
-00:00:24,105 --> 00:00:26,390
-agama contohnya kalau dia mohon
+00:00:26,280 --> 00:00:27,550
+pihak Majlis agama
 
 11
-00:00:26,400 --> 00:00:27,590
-baru 10 juzuk
+00:00:27,560 --> 00:00:29,745
+contohnya kalau dia mohon baru
 
 12
-00:00:28,200 --> 00:00:30,950
-maka dia akan ada 20
+00:00:29,755 --> 00:00:30,725
+10 juzuk
 
 13
-00:00:30,960 --> 00:00:32,690
-soalan 20 soalan ni
+00:00:31,220 --> 00:00:33,970
+maka dia akan ada 20
 
 14
-00:00:32,700 --> 00:00:35,130
-maksudnya berkisar tentang ayat yang
+00:00:33,980 --> 00:00:35,710
+soalan 20 soalan ni
 
 15
-00:00:35,140 --> 00:00:37,450
-panel akan minta untuk disambung
+00:00:35,720 --> 00:00:38,045
+maksudnya berkisar tentang ayat yang
 
 16
-00:00:37,460 --> 00:00:40,730
-bacaannya Sekitar 2 minit bacaan
+00:00:38,055 --> 00:00:40,365
+panel akan minta untuk disambung
 
 17
-00:00:40,740 --> 00:00:41,990
-Ataupun 8 baris
+00:00:40,375 --> 00:00:43,645
+bacaannya Sekitar 2 minit bacaan
 
 18
-00:00:42,000 --> 00:00:44,775
-Ataupun 9 baris Ikut panel
+00:00:43,655 --> 00:00:44,905
+Ataupun 8 baris
 
 19
-00:00:44,785 --> 00:00:45,430
-lah nak menilai
+00:00:44,915 --> 00:00:46,470
+Ataupun 9 baris Tertakluklah
 
 20
-00:00:45,440 --> 00:00:46,710
-Mungkin dia akan mula dengan
+00:00:46,600 --> 00:00:48,790
+Ikut panel lah nak menilai
 
 21
-00:00:46,720 --> 00:00:47,830
-Awal surah
+00:00:48,800 --> 00:00:50,070
+Mungkin dia akan mula dengan
 
 22
-00:00:47,840 --> 00:00:48,990
-Mungkin awal makra'
+00:00:50,080 --> 00:00:51,190
+Awal surah
 
 23
-00:00:49,000 --> 00:00:51,190
-Mungkin tengah muka surat
+00:00:51,200 --> 00:00:52,350
+Mungkin awal maqra'
 
 24
-00:00:51,200 --> 00:00:53,370
-Mungkin hujung muka surat Itu
+00:00:52,360 --> 00:00:54,550
+Mungkin tengah muka surat
 
 25
-00:00:53,380 --> 00:00:55,505
-bergantung kepada kebijaksanaan panel lah
+00:00:54,560 --> 00:00:56,730
+Mungkin hujung muka surat Itu
 
 26
-00:00:55,515 --> 00:00:56,340
-nak menilai
+00:00:56,740 --> 00:00:57,650
+bergantung kepada
 
 27
-00:00:56,350 --> 00:00:58,200
-cumanya satu juzuk tu biasanya
+00:00:57,895 --> 00:01:00,005
+kebijaksanaan panel lah nak menilai
 
 28
-00:00:58,210 --> 00:00:59,820
-akan ada dua soalan dua
+00:01:00,015 --> 00:01:00,665
+Sama ada
 
 29
-00:00:59,830 --> 00:01:01,660
-soalan ni berkisar tentang soalan
+00:01:02,160 --> 00:01:03,090
+Pemohon ini
 
 30
-00:01:01,670 --> 00:01:03,900
-pertama empat makra' awal soalan
+00:01:03,100 --> 00:01:04,290
+Ataupun yang nak menerima elaun
 
 31
-00:01:03,910 --> 00:01:05,140
-kedua empat makra' akhir
+00:01:04,300 --> 00:01:05,410
+Ini layak untuk
 
 32
-00:01:05,150 --> 00:01:07,175
-cumanya terpulang lah pada panel
+00:01:05,585 --> 00:01:07,875
+menerima elaun tadi insyaAllah
 
 33
-00:01:07,185 --> 00:01:09,655
-dia nak tanya awal surah
+00:01:07,885 --> 00:01:09,735
+cumanya satu juzuk tu biasanya
 
 34
-00:01:09,665 --> 00:01:10,595
-ke awal makra' ke
+00:01:09,745 --> 00:01:11,355
+akan ada dua soalan dua
 
 35
-00:01:10,605 --> 00:01:11,895
-nak tebuk tengah-tengah ke ke
+00:01:11,365 --> 00:01:13,195
+soalan ni berkisar tentang soalan
 
 36
-00:01:11,905 --> 00:01:12,390
-bawah ke
+00:01:13,205 --> 00:01:15,320
+pertama empat maqra' awal soalan
 
 37
-00:01:12,400 --> 00:01:13,815
-tapi kebanyakan ni biasanya dia
+00:01:15,330 --> 00:01:16,560
+kedua empat maqra' akhir
 
 38
-00:01:13,825 --> 00:01:14,850
-akan tebuk lah
+00:01:16,570 --> 00:01:18,595
+cumanya terpulang lah pada panel
 
 39
-00:01:14,860 --> 00:01:15,950
-biasanya jarang-jarang
+00:01:18,605 --> 00:01:21,075
+dia nak tanya awal surah
 
 40
-00:01:15,960 --> 00:01:17,050
-sebab itu permulaan
+00:01:21,085 --> 00:01:22,015
+ke awal maqra' ke
 
 41
-00:01:17,060 --> 00:01:18,225
-sebab kita nak random
+00:01:22,025 --> 00:01:23,655
+nak tebuk tengah-tengah ke bawah
 
 42
-00:01:18,235 --> 00:01:19,685
-maksudnya nak pastikan mereka ni
+00:01:23,665 --> 00:01:25,100
+ke tapi kebanyakan ni biasanya
 
 43
-00:01:19,695 --> 00:01:21,400
-memang dah hafaz dan jaga
+00:01:25,110 --> 00:01:26,440
+dia akan tebuk lah
 
 44
-00:01:21,410 --> 00:01:24,200
-bila mana kita soal kaedah
+00:01:26,450 --> 00:01:28,620
+jarang-jarang kalau dia tanya awal
 
 45
-00:01:24,210 --> 00:01:25,600
-macam tu insyaAllah itu dah
+00:01:28,630 --> 00:01:30,155
+surah tu kalau awal biasanya
 
 46
-00:01:25,610 --> 00:01:27,720
-membuktikan lah mereka ni dah
+00:01:30,165 --> 00:01:31,855
+jarang-jarang sebab itu permulaan
 
 47
-00:01:27,730 --> 00:01:29,080
+00:01:31,865 --> 00:01:33,055
+sebab kita nak random
+
+48
+00:01:33,065 --> 00:01:34,515
+maksudnya nak pastikan mereka ni
+
+49
+00:01:34,525 --> 00:01:36,255
+memang dah hafaz dan jaga
+
+50
+00:01:36,265 --> 00:01:38,625
+bila mana kita soal kaedah
+
+51
+00:01:38,635 --> 00:01:40,025
+macam tu insyaAllah itu dah
+
+52
+00:01:40,035 --> 00:01:42,030
+membuktikan lah mereka ni dah
+
+53
+00:01:42,040 --> 00:01:43,390
 menghafazkan Quran insyaAllah
 
