@@ -20,13 +20,13 @@ BROLL = [
  (41.15, 45.90, "IMG_8355", 0.0),   # meja pendaftaran <- "kalau dia mohon baru 10 juzuk"
  (45.90, 49.60, "IMG_8358", 0.5),   # panel + komputer <- "20 soalan"
  (54.95, 60.07, "IMG_8363", 0.3),   # dewan calon     <- "sekitar 2 minit / 8-9 baris"
- (64.50, 73.22, "IMG_8362", 0.3),   # dewan luas      <- "awal surah, awal makra', muka surat"
+ (64.50, 73.22, "IMG_8362", 0.3),   # dewan luas      <- "awal surah, awal maqra', muka surat"
  (86.60, 94.18, "IMG_1492", 1.0),   # dewan           <- "satu juzuk dua soalan"
  (101.26, 105.59, "IMG_1491", 1.0), # dewan           <- "tebuk tengah-tengah"
  (116.21, 118.41, "IMG_8361", 0.4), # membaca         <- "pastikan memang dah hafaz"
 ]
 # ---- caption wording fixes (Whisper -> confirmed by user / context) -------------------------------
-FIX = {"ilaun":"elaun","isbah":"Isbat","madin":"Majlis","suruh":"surah","makrok":"makra'","kebijakan":"kebijaksanaan",
+FIX = {"ilaun":"elaun","isbah":"Isbat","madin":"Majlis","suruh":"surah","makrok":"maqra'","kebijakan":"kebijaksanaan",
        "hafal":"hafaz","menghafal":"menghafaz"}
 DROP = {"sebuah"}                       # uncertain word, 0.2 s -> not captioned
 GOLD = {"elaun","galakan","menghafaz","isbat","majlis","agama","10","20","2","8","9","minit","baris","random",
@@ -90,7 +90,7 @@ gfx = {
    {"kind": "bacaan", "s": to_out(55.0), "e": to_out(60.0)},
    {"kind": "juzuk1", "s": to_out(86.80), "e": to_out(94.10), "rows": [round(to_out(90.40)-to_out(86.80),2), round(to_out(92.45)-to_out(86.80),2)]},
  ],
- "chips": [{"t": "Awal surah", "s": to_out(65.80)}, {"t": "Awal makra'", "s": to_out(67.40)},
+ "chips": [{"t": "Awal surah", "s": to_out(65.80)}, {"t": "Awal maqra'", "s": to_out(67.40)},
            {"t": "Tengah muka surat", "s": to_out(68.90)}, {"t": "Hujung muka surat", "s": to_out(70.90)}],
  "chipsEnd": to_out(73.1),
 }

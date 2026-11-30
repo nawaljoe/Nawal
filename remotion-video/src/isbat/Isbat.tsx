@@ -132,8 +132,8 @@ const Juzuk1: React.FC<{ len: number; rows: number[] }> = ({ len, rows }) => {
   return (
     <Card len={len} top={340} label="PENILAIAN">
       <div style={{ opacity: h }}><Big size={72}>1 juzuk = <span style={{ color: GOLD_LIT }}>2 soalan</span></Big></div>
-      {row("1", "4 makra' awal", r1)}
-      {row("2", "4 makra' akhir", r2)}
+      {row("1", "4 maqra' awal", r1)}
+      {row("2", "4 maqra' akhir", r2)}
     </Card>
   );
 };

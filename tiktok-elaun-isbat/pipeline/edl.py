@@ -12,9 +12,9 @@ RANGES = [
  (35.35, 41.20, "kita akan soal dia ikut kaedah dilulus Majlis Agama"),
  (41.20, 60.00, "mohon baru 10 juzuk = 20 soalan; sambung bacaan 2 minit / 8-9 baris"),
  (62.30, 64.55, "ikut panel nak menilai"),
- (64.55, 73.30, "mula awal surah, awal makra', tengah / hujung muka surat"),   # batuk 74.0-74.8 dibuang
+ (64.55, 73.30, "mula awal surah, awal maqra', tengah / hujung muka surat"),   # batuk 74.0-74.8 dibuang
  (74.95, 77.06, "bergantung kepada kebijaksanaan panel"),
- (85.20, 94.05, "satu juzuk 2 soalan: 4 makra' awal, 4 akhir"),
+ (85.20, 94.05, "satu juzuk 2 soalan: 4 maqra' awal, 4 akhir"),
  (94.05, 101.30, "terpulang pada panel, nak tanya tengah-tengah"),
  (101.30, 102.33, "tapi kebanyakan ni"),
  (103.95, 105.55, "dia akan tebuk lah"),

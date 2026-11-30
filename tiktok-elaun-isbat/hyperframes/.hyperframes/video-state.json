@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "25c34234-dcb3-422c-b499-057c09ebe98f",
-  "currentRevision": "49ee7fe6-8e32-49ca-9894-3a32dfce75fe",
+  "currentRevision": "3a63a236-1ba0-4db2-b4bf-7e75c3c29f92",
   "pendingChanges": false,
   "files": {
     "assets/gsap.min.js": {
@@ -33,8 +33,8 @@
       "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ae/aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3"
     },
     "timeline.js": {
-      "hash": "1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c",
-      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1e/1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c"
+      "hash": "e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/e3/e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86"
     }
   },
   "revisions": {
@@ -54,6 +54,21 @@
         "timeline.js": {
           "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/0d/0d0937874b752765ab1d2fcaabb695c93c0d95b5ade7311cd02aeac45cd67883",
           "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1e/1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c"
+        }
+      }
+    },
+    "3a63a236-1ba0-4db2-b4bf-7e75c3c29f92": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796007819081,
+      "endedAt": 1796007819082,
+      "files": {
+        "timeline.js": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1e/1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/e3/e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86"
         }
       }
     }
