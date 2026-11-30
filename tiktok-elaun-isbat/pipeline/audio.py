@@ -45,7 +45,7 @@ json.dump({"ranges": out, "ustaz_dur": round(t, 3)}, open(f"{wd}/edl_out.json", 
 print("ustaz duration", round(t, 3))
 
 # 3) Hook (MB), swooshes, mix.  Timeline: HOOK 0-6.0 | TITLE 6.0-8.6 | USTAZ 8.6-.. | END card 2.7 s
-HOOK, TITLE, END = 6.0, 2.6, 2.7
+HOOK, TITLE, END = 6.5, 2.6, 2.7
 U0 = HOOK + TITLE
 total = U0 + t + END
 fc = [

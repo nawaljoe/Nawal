@@ -7,26 +7,29 @@ edl, lay, words, out = sys.argv[1:5]
 R = json.load(open(edl))["ranges"]; L = json.load(open(lay)); W = json.load(open(words))
 U0 = L["u0"]
 
-def to_out(src):
+def to_out(src, strict=False):
     for r in R:
         if r["src_in"]-1e-6 <= src <= r["src_out"]+1e-6: return U0 + r["out_in"] + (src - r["src_in"])
-    return None
+    if strict: return None
+    nxt = [r for r in R if r["src_in"] > src]
+    return (U0 + nxt[0]["out_in"]) if nxt else None
 
 # ---- B-roll cut-aways: (src_start, src_end, file, in-point seconds) ------------------------------
 BROLL = [
- (22.15, 25.87, "IMG_8356", 0.6),   # panel + calon  <- "Isbat nak mengesahkan dah hafaz"
- (27.48, 29.72, "IMG_8360", 0.8),   # calon membaca  <- "dia kena baca"
- (35.34, 40.40, "IMG_8357", 0.0),   # panel menyoal  <- "kita akan soal dia ikut kaedah..."
- (41.15, 45.90, "IMG_8355", 0.0),   # meja pendaftaran <- "kalau dia mohon baru 10 juzuk"
- (45.90, 49.60, "IMG_8358", 0.5),   # panel + komputer <- "20 soalan"
- (54.95, 60.07, "IMG_8363", 0.3),   # dewan calon     <- "sekitar 2 minit / 8-9 baris"
- (64.50, 73.22, "IMG_8362", 0.3),   # dewan luas      <- "awal surah, awal maqra', muka surat"
- (86.60, 94.18, "IMG_1492", 1.0),   # dewan           <- "satu juzuk dua soalan"
- (101.26, 105.59, "IMG_1491", 1.0), # dewan           <- "tebuk tengah-tengah"
- (116.21, 118.41, "IMG_8361", 0.4), # membaca         <- "pastikan memang dah hafaz"
+ (22.40, 26.10, "IMG_8356", 0.6),   # panel + calon   <- "Isbat nak mengesahkan yang dia dah hafaz"
+ (27.60, 29.80, "IMG_8360", 0.8),   # calon membaca   <- "dia kena baca"
+ (35.35, 40.40, "IMG_8357", 0.0),   # panel menyoal   <- "kita akan soal dia ikut kaedah..."
+ (42.30, 46.00, "IMG_8355", 0.0),   # meja pendaftaran <- "kalau dia mohon baru 10 juzuk"
+ (46.00, 49.70, "IMG_8358", 0.5),   # panel + komputer <- "20 soalan"
+ (54.95, 60.35, "IMG_8363", 0.3),   # dewan calon     <- "sekitar 2 minit / 8-9 baris"
+ (64.50, 73.62, "IMG_8362", 0.3),   # dewan luas      <- "awal surah, awal maqra', muka surat"
+ (78.20, 83.00, "IMG_8359", 0.2),   # calon menunggu  <- "sama ada pemohon ini... layak"
+ (86.60, 94.37, "IMG_1492", 1.0),   # dewan           <- "satu juzuk dua soalan"
+ (98.00, 102.30, "IMG_1491", 1.0),  # dewan           <- "nak tanya tengah-tengah"
+ (116.20, 118.45, "IMG_8361", 0.4), # membaca         <- "pastikan memang dah hafaz"
 ]
 # ---- caption wording fixes (Whisper -> confirmed by user / context) -------------------------------
-FIX = {"ilaun":"elaun","isbah":"Isbat","madin":"Majlis","suruh":"surah","makrok":"maqra'","kebijakan":"kebijaksanaan",
+FIX = {"ilang":"elaun","ilham":"elaun","ilaun":"elaun","isbah":"Isbat","madin":"Majlis","suruh":"surah","makrok":"maqra'","kebijakan":"kebijaksanaan",
        "hafal":"hafaz","menghafal":"menghafaz"}
 DROP = {"sebuah"}                       # uncertain word, 0.2 s -> not captioned
 GOLD = {"elaun","galakan","menghafaz","isbat","majlis","agama","10","20","2","8","9","minit","baris","random",
@@ -42,10 +45,11 @@ for s in W:
         t = FIX.get(n, t) if n in FIX else t
         if n in FIX: t = FIX[n] if t.islower() or not w.strip()[0].isupper() else FIX[n].capitalize()
         if t == "Isbat" or t == "isbat": t = "Isbat"
-        o_a = to_out(a+0.01); 
+        o_a = to_out(a+0.01, True); 
         if o_a is None: continue
         o_b = to_out(min(b, 1e9)) or (o_a + (b-a))
         if t.startswith("-") and toks: toks[-1]["t"] += t; toks[-1]["end"] = round(o_b or toks[-1]["end"], 3); continue
+        if toks and norm(toks[-1]["t"]) == n and a - toks[-1]["src"] < 0.6: continue   # stutter "untuk untuk"
         toks.append({"t": t, "src": a, "at": round(o_a, 3), "end": round(o_b, 3)})
 
 # gold only for the main numbers / topic words
@@ -84,21 +88,21 @@ gfx = {
  "lowerThird": {"s": U0+0.35, "e": U0+4.6, "name": "Ustaz Hj Mohd Syazali bin Sarbini",
                 "role": "Penolong Pengarah (Pegawai Hal Ehwal Islam)", "unit": "Bahagian Pengurusan Masjid & Surau, JAINJ"},
  "cards": [
-   {"kind": "isbat",  "s": win(22.15, 25.87)[0], "e": win(22.15, 25.87)[1]},
-   {"kind": "kaedah", "s": to_out(38.40), "e": to_out(41.10)},
+   {"kind": "isbat",  "s": to_out(22.40), "e": to_out(26.10)},
+   {"kind": "kaedah", "s": to_out(38.40), "e": to_out(42.20)},
    {"kind": "juzuk10", "s": to_out(43.55), "e": to_out(49.55)},
-   {"kind": "bacaan", "s": to_out(55.0), "e": to_out(60.0)},
-   {"kind": "juzuk1", "s": to_out(86.80), "e": to_out(94.10), "rows": [round(to_out(90.40)-to_out(86.80),2), round(to_out(92.45)-to_out(86.80),2)]},
+   {"kind": "bacaan", "s": to_out(55.0), "e": to_out(60.6)},
+   {"kind": "juzuk1", "s": to_out(86.80), "e": to_out(94.30), "rows": [round(to_out(90.40)-to_out(86.80),2), round(to_out(92.45)-to_out(86.80),2)]},
  ],
  "chips": [{"t": "Awal surah", "s": to_out(65.80)}, {"t": "Awal maqra'", "s": to_out(67.40)},
            {"t": "Tengah muka surat", "s": to_out(68.90)}, {"t": "Hujung muka surat", "s": to_out(70.90)}],
- "chipsEnd": to_out(73.1),
+ "chipsEnd": to_out(73.5),
 }
 # ---- base pieces in output order ------------------------------------------------------------------
 pieces = [{"kind": "hook", "out": 0.0, "dur": L["hook"]}, {"kind": "navy", "out": L["hook"], "dur": L["title"]}]
-zoom = 1.0
+zoom, last_g = 1.0, None
 for r in R:
-    zoom = 1.07 if zoom == 1.0 else 1.0
+    if r["grp"] != last_g: zoom = 1.07 if zoom == 1.0 else 1.0; last_g = r["grp"]
     a, b = r["src_in"], r["src_out"]; cuts = []
     for (ba, bb, f, ip) in BROLL:
         s, e = max(a, ba), min(b, bb)

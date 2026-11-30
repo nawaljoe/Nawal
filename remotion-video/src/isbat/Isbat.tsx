@@ -28,8 +28,8 @@ const Hook: React.FC<{ len: number }> = ({ len }) => {
   const out = useOut(len, 0.25);
   const words: [string, number][] = [["INSENTIF", 0.05], ["GALAKAN", 0.8], ["MENGHAFAZ", 1.3], ["AL-QURAN", 2.0]];
   const panel = useP(0, 0.35);
-  const count = useP(2.78, 4.35, Easing.out(Easing.quad));
-  const juta = usePop(4.95);
+  const count = useP(3.6, 4.6, Easing.out(Easing.quad));
+  const juta = usePop(5.2), ringgit = usePop(5.9);
   const num = (count * 5.9).toFixed(1);
   return (
     <div style={{ position: "absolute", left: 54, top: 1190, width: 972, opacity: out, transform: `translateY(${(1 - panel) * 30}px)` }}>
@@ -37,11 +37,12 @@ const Hook: React.FC<{ len: number }> = ({ len }) => {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0 18px", font: "700 52px/1.15 Sora", color: WHITE, minHeight: 60 }}>
           {words.map(([w, at]) => <Word key={w} at={at}>{w}</Word>)}
         </div>
-        <div style={{ marginTop: 14, display: "flex", alignItems: "baseline", gap: 22, opacity: useP(2.7, 2.95) }}>
+        <div style={{ marginTop: 14, display: "flex", alignItems: "baseline", gap: 22, opacity: useP(3.55, 3.8) }}>
           <span style={{ font: "700 150px/1 Sora", color: GOLD_LIT, letterSpacing: "-0.02em", textShadow: "0 4px 24px rgba(0,0,0,.55)" }}>RM{num}</span>
           <span style={{ font: "700 76px/1 Sora", color: WHITE, opacity: juta, transform: `scale(${0.7 + 0.3 * juta})`, transformOrigin: "left bottom" }}>JUTA</span>
+          <span style={{ font: "600 34px Inter", letterSpacing: "0.2em", color: GOLD_LIT, opacity: ringgit, transform: `translateY(${(1 - ringgit) * 14}px)` }}>RINGGIT</span>
         </div>
-        <div style={{ marginTop: 10, font: "600 28px Inter", letterSpacing: "0.22em", color: GOLD_LIT, opacity: useP(3.2, 3.6) }}>ELAUN ISBAT</div>
+        <div style={{ marginTop: 10, font: "600 28px Inter", letterSpacing: "0.22em", color: GOLD_LIT, opacity: useP(2.9, 3.3) }}>INSENTIF ISBAT</div>
       </div>
     </div>
   );
@@ -85,12 +86,12 @@ const Card: React.FC<{ len: number; top?: number; children: React.ReactNode; lab
   );
 };
 const Big: React.FC<{ children: React.ReactNode; color?: string; size?: number }> = ({ children, color = WHITE, size = 66 }) => (
-  <span style={{ font: `700 ${size}px/1.1 Sora`, color }}>{children}</span>
+  <span style={{ font: `700 ${size}px/1.1 Sora`, color, whiteSpace: "nowrap" }}>{children}</span>
 );
 
 const IsbatCard: React.FC<{ len: number }> = ({ len }) => (
   <Card len={len} label="APA ITU ISBAT?">
-    <Big>Mengesahkan <span style={{ color: GOLD_LIT }}>hafazan</span> pemohon</Big>
+    <Big size={50}>Mengesahkan hafazan <span style={{ color: GOLD_LIT }}>Al-Quran</span></Big>
   </Card>
 );
 const KaedahCard: React.FC<{ len: number }> = ({ len }) => (

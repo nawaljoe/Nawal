@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "25c34234-dcb3-422c-b499-057c09ebe98f",
-  "currentRevision": "3a63a236-1ba0-4db2-b4bf-7e75c3c29f92",
+  "currentRevision": "8ad534f2-dd93-417e-9183-d309781e3c87",
   "pendingChanges": false,
   "files": {
     "assets/gsap.min.js": {
@@ -29,12 +29,12 @@
       "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/32/3246981b1566cd0bdcf5f5d362c7a0c5b269cd636bd8b37e730c6e0c8cf536b5"
     },
     "index.html": {
-      "hash": "aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3",
-      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ae/aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3"
+      "hash": "1deefbdf602c1d0e16b4ad188361776c4c1887d280bc4ebe7da78b8d1dc8f69f",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1d/1deefbdf602c1d0e16b4ad188361776c4c1887d280bc4ebe7da78b8d1dc8f69f"
     },
     "timeline.js": {
-      "hash": "e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86",
-      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/e3/e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86"
+      "hash": "8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8c/8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c"
     }
   },
   "revisions": {
@@ -71,6 +71,44 @@
           "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/e3/e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86"
         }
       }
+    },
+    "66321779-4552-4d82-806f-92e202bafad3": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796008726467,
+      "endedAt": 1796008726469,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ae/aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8a/8a89082b8ccd7e4982e47bdf7c66513c219490ec28fdfe5820e86b45ff9c2c46"
+        },
+        "timeline.js": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/e3/e3167d51214bcf65c6510e4e821abb0c0e445d4eaf126e9027e955a6ac4a1b86",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/c6/c65c6f07c662fe9d69de7c4e1575096a35d98db7180e2296d76da883a6453306"
+        }
+      }
+    },
+    "8ad534f2-dd93-417e-9183-d309781e3c87": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796009414581,
+      "endedAt": 1796009414584,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8a/8a89082b8ccd7e4982e47bdf7c66513c219490ec28fdfe5820e86b45ff9c2c46",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1d/1deefbdf602c1d0e16b4ad188361776c4c1887d280bc4ebe7da78b8d1dc8f69f"
+        },
+        "timeline.js": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/c6/c65c6f07c662fe9d69de7c4e1575096a35d98db7180e2296d76da883a6453306",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8c/8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c"
+        }
+      }
     }
   },
   "checks": {
@@ -85,13 +123,14 @@
   },
   "renders": {
     "latest": {
-      "id": "ed41c12a-feca-4d7b-8baa-79e27279f84b",
-      "completedAt": 1796007200310,
+      "id": "22c27699-0714-4ffc-822c-5c7a86f20409",
+      "completedAt": 1796010037642,
       "output": "/tmp/claude-0/-home-user-Nawal/19135377-6188-5273-9bcd-5f68910d3c69/scratchpad/work/hf.mov",
       "status": "completed",
-      "revision": "49ee7fe6-8e32-49ca-9894-3a32dfce75fe"
+      "revision": "8ad534f2-dd93-417e-9183-d309781e3c87"
     },
     "retainedRevisions": [
+      "8ad534f2-dd93-417e-9183-d309781e3c87",
       "49ee7fe6-8e32-49ca-9894-3a32dfce75fe"
     ]
   },
