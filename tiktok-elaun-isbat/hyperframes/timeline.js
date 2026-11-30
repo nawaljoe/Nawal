@@ -180,7 +180,7 @@ window.TL = {
      "at": 19.21
     },
     {
-     "t": "huruf",
+     "t": "guru",
      "em": false,
      "at": 19.57
     }
@@ -2320,7 +2320,7 @@ window.TL = {
    "end": 19.56
   },
   {
-   "t": "huruf",
+   "t": "guru",
    "src": 11.46,
    "at": 19.57,
    "end": 19.92

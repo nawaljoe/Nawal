@@ -29,7 +29,7 @@ BROLL = [
  (92.90, 97.00, "IMG_8360", 0.0),   # membaca                <- "sebab kita nak random... pastikan memang dah hafaz"
 ]
 # ---- caption wording (Whisper -> corrected by context; low-confidence words are NOT captioned) -------
-FIX = {"alawan":"elaun","allowan":"elaun","ilang":"elaun","ilham":"elaun","isbah":"Isbat","makrok":"maqra'","maklum":"maqra'",
+FIX = {"huruf":"guru","alawan":"elaun","allowan":"elaun","ilang":"elaun","ilham":"elaun","isbah":"Isbat","makrok":"maqra'","maklum":"maqra'",
        "suruh":"surah","semenisinya":"semestinya","quran":"Quran","galakkan":"galakan","hasilnya":"Asalnya","dia namakan":"dinamakan"}
 DROP_WINDOWS = [(30.0, 31.15), (33.0, 33.9), (80.9, 81.5), (89.25, 89.5)]   # conflicting / uncertain passes
 DROP_WORDS = {"apa"}

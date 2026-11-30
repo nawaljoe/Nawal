@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "25c34234-dcb3-422c-b499-057c09ebe98f",
-  "currentRevision": "c51a81d1-6dc5-4670-bd49-70f22c88e72b",
+  "currentRevision": "718bee48-3a6d-4ead-86fb-8131df30c4f2",
   "pendingChanges": false,
   "files": {
     "assets/gsap.min.js": {
@@ -33,8 +33,8 @@
       "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/5a/5aa7a6120049e0880a2b18e763b49fbbe419109568a2768effc9d77fd6866ff9"
     },
     "timeline.js": {
-      "hash": "ba91c80425da947d8833bd79fedb59942f6fe3be2f0ce2ba1026190c478535e0",
-      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ba/ba91c80425da947d8833bd79fedb59942f6fe3be2f0ce2ba1026190c478535e0"
+      "hash": "66e4ce767f20fa73fdf0545d7ca5b76ddd61d7bba7d963d15e47b4cbac879909",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/66/66e4ce767f20fa73fdf0545d7ca5b76ddd61d7bba7d963d15e47b4cbac879909"
     }
   },
   "revisions": {
@@ -183,6 +183,21 @@
         "timeline.js": {
           "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/d7/d7e9e3a64a5c81bf20fb14f571633e81ec0d545b70ac79433c640b83e2a136d1",
           "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ba/ba91c80425da947d8833bd79fedb59942f6fe3be2f0ce2ba1026190c478535e0"
+        }
+      }
+    },
+    "718bee48-3a6d-4ead-86fb-8131df30c4f2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796026382760,
+      "endedAt": 1796026382761,
+      "files": {
+        "timeline.js": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ba/ba91c80425da947d8833bd79fedb59942f6fe3be2f0ce2ba1026190c478535e0",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/66/66e4ce767f20fa73fdf0545d7ca5b76ddd61d7bba7d963d15e47b4cbac879909"
         }
       }
     }
