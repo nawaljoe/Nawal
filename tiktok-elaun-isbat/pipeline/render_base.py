@@ -47,18 +47,14 @@ for i, p in enumerate(P):
         zoom = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*0.3':d=1:s=1080x1920:fps=30,"
                 f"unsharp=5:5:0.45:5:5:0.0,format=yuv420p")
         if ALPHA:   # background replaced: RVM matte -> trimmed + softened edge, desk kept, foreground colour-matched
-            if os.environ.get("NOGLOW"):    # blurred wood background: neutral colour, no back-light
-                fg = (f"[1:v]format=gray,erosion,gblur=sigma=0.9[a];[3:v]format=gray[tm];[a][tm]blend=all_mode=lighten[am];"
-                      f"[0:v]format=gbrp,eq=contrast=1.03:saturation=1.02,format=rgba[fg];"
-                      f"[fg][am]alphamerge[fga];[2:v][fga]overlay=shortest=1,{zoom}[v]")
-            else:
-                # soft blue back-light behind the subject separates the black songkok from the dark background
-                fg = (f"[1:v]format=gray,erosion,gblur=sigma=0.9[a];[3:v]format=gray[tm];[a][tm]blend=all_mode=lighten[am0];[am0]split[am][ag];"
-                      f"[ag]gblur=sigma=55,lut=y=val*0.55[g];[4:v]format=rgba[bl];[bl][g]alphamerge[glow];[2:v][glow]overlay=shortest=1[bg2];"
-                      f"[0:v]format=gbrp,eq=contrast=1.04:saturation=1.03,colorbalance=bs=0.03:bm=0.015:rs=-0.01,format=rgba[fg];"
-                      f"[fg][am]alphamerge[fga];[bg2][fga]overlay=shortest=1,{zoom}[v]")
+            # ALPHA = matte already eroded/softened and merged with the desk mask (matte_prep).  Every input is re-timed to
+            # frame numbers (fps=30,setpts=N/(30*TB)) so fg / matte / background are paired frame-for-frame after a seek;
+            # without this the first 1-2 frames of every piece glitched (person missing, then unmatted original wall).
+            fg = (f"[0:v]fps=30,setpts=N/(30*TB),format=gbrp,eq=contrast=1.03:saturation=1.02,format=rgba[fg];"
+                  f"[1:v]fps=30,setpts=N/(30*TB),format=gray[am];[2:v]setpts=N/(30*TB)[bgv];"
+                  f"[fg][am]alphamerge[fga];[bgv][fga]overlay=shortest=1:eof_action=endall,{zoom}[v]")
             run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{p['src']:.3f}","-t",d,"-i",ust,"-ss",f"{p['src']:.3f}","-t",d,"-i",ALPHA,
-                 "-loop","1","-framerate","30","-i",BGPNG,"-loop","1","-framerate","30","-i",TMASK,"-f","lavfi","-i","color=c=0x3a8ee6:s=1080x1920:r=30",
+                 "-loop","1","-framerate","30","-i",BGPNG,
                  "-filter_complex",fg,"-map","[v]","-t",d]+ENC+["-frames:v",str(NF),f])
         else:
             run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{p['src']:.3f}","-t",d,"-i",ust,"-vf",zoom]+ENC+["-frames:v",str(NF),f])
