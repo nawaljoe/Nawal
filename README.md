@@ -11,6 +11,7 @@
 - **tiktok-video-wow** (dalam plugin `higgsfield`) — kaji video mentah dan hasilkan pelan suntingan TikTok (hook, timeline, CapCut, babak Higgsfield).
 - **efek-video** (dalam plugin `higgsfield`) — katalog 20 efek: orbit, chat take over, frame escape, snap zoom, checklist pop, headline storm, zoom portal, growth curve, studio reveal, b-roll overlay, paper cutout, dolly zoom, magazine cover, liquid glass, zoom through cut, green screen, frame break, digital zoom, phone mockup, checklist — langkah CapCut, prompt Higgsfield & resipi ffmpeg.
 - **edit-temubual-tiktok** (plugin `temubual-tiktok`) — sunting video temu bual mentah jadi TikTok premium gaya podcast: transkrip Whisper BM, buang "aaa/emm" & gagap, beep + kad soalan pop-up, warna studio cerah, kulit licin, kapsyen kinetik, infografik, kesan bunyi, logo & outro FK. Contoh penuh: `tiktok-sijil-halal/`.
+- **gaya-vlog-kempen** (plugin `vlog-kempen-tiktok`) — gaya edit vlog turun-padang/kempen @mnhelmy dikaji daripada 6 video: tajuk hook merah 3s, kapsyen bold pop-in (biru/oren/pink), label konteks, sisip meme kucing, kad penutup, bunyi asal tanpa muzik. Siap skrip `vlog_overlay.py` (ASS + FFmpeg).
 - **hyperframes** — plugin rasmi [HyperFrames oleh HeyGen](https://github.com/heygen-com/hyperframes): tulis HTML, render jadi video (animasi GSAP, kapsyen, suara latar). Diambil terus dari repo HeyGen, jadi sentiasa versi terkini. Guna dengan `/hyperframes:hyperframes`.
 
 Pasang dalam Claude Code:
@@ -18,6 +19,7 @@ Pasang dalam Claude Code:
 ```
 /plugin install higgsfield --marketplace nawaljoe/Nawal
 /plugin install temubual-tiktok --marketplace nawaljoe/Nawal
+/plugin install vlog-kempen-tiktok --marketplace nawaljoe/Nawal
 /plugin install hyperframes --marketplace nawaljoe/Nawal
 ```
 

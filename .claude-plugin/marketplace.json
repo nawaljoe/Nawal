@@ -16,6 +16,11 @@
       "description": "Edit video temu bual jadi TikTok premium gaya podcast: buang aaa/emm, beep + kad soalan, warna studio cerah, kulit licin, kapsyen kinetik, infografik, SFX, logo & outro FK — render penuh dengan FFmpeg, HyperFrames & Remotion."
     },
     {
+      "name": "vlog-kempen-tiktok",
+      "source": "./plugins/vlog-kempen-tiktok",
+      "description": "Gaya edit vlog turun-padang/kempen @mnhelmy: long-take, tajuk hook merah 3s, kapsyen bold pop-in, label konteks, sisip meme kucing, kad penutup — skrip ASS + FFmpeg siap guna."
+    },
+    {
       "name": "hyperframes",
       "source": {
         "source": "github",
