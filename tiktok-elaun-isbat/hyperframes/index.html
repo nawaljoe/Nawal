@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Typography layer for the "Elaun Isbat" TikTok: kinetic captions (Whisper timings), lower thirds, keyword chips.
+     Renders transparent (MOV ProRes 4444) and is composited by FFmpeg. All timing comes from timeline.js (pipeline/timeline.py). -->
+<style>
+@font-face{font-family:"Sora";font-weight:600;src:url(assets/sora-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-weight:700;src:url(assets/sora-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;src:url(assets/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url(assets/inter-latin-600-normal.woff2) format("woff2")}
+:root{--navy-a:rgba(10,24,58,.88);--gold:#C9A24B;--gold-lit:#E9C46A;--white:#FFFFFF}
+html,body{margin:0;background:transparent;width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;font-family:"Inter",sans-serif;color:var(--white)}
+.abs{position:absolute}
+/* captions: max 2 lines, block bottom at y=1310 (clear of TikTok caption zone + button rail) */
+.cap{left:110px;width:800px;bottom:610px;text-align:center;font:600 52px/1.2 "Sora",sans-serif;opacity:0;
+  text-shadow:0 3px 12px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.8)}
+.w{display:inline-block;opacity:0;margin:0 .13em}
+.w.em{color:var(--gold-lit)}
+/* lower third */
+.lt{left:72px;width:820px;opacity:1}
+.lt .panel{position:absolute;inset:0;background:var(--navy-a);border-top:3px solid var(--gold);transform-origin:left;transform:scaleX(0);border-radius:2px}
+.lt .in{position:relative;padding:22px 28px 24px;display:grid;gap:6px}
+.lt .name{font:600 40px/1.15 "Sora";opacity:0}
+.lt .role{font:600 28px/1.2 "Inter";color:var(--gold-lit);opacity:0}
+.lt .unit{font:500 22px/1.35 "Inter";color:rgba(255,255,255,.82);opacity:0}
+/* keyword chips (while Ustaz lists where the panel may start) */
+.chips{left:72px;top:330px;display:grid;gap:16px;justify-items:start}
+.chip{display:flex;align-items:center;gap:14px;background:var(--navy-a);border-left:4px solid var(--gold);border-radius:4px;padding:14px 28px 14px 22px;font:600 36px "Sora";opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="91.87" data-width="1080" data-height="1920"></div>
+<script src="assets/gsap.min.js"></script>
+<script src="timeline.js"></script>
+<script>
+(function(){
+  const T = window.TL, G = T.gfx, root = document.getElementById("root");
+  const el = (cls, html, parent=root) => { const d=document.createElement("div"); d.className="abs "+cls; d.innerHTML=html||""; parent.appendChild(d); return d; };
+  const tl = gsap.timeline({ paused:true });
+  const E = "power3.out";
+
+  // Kinetic captions: each word rises in on the word Whisper timed; important words are gold.
+  T.captions.forEach(c => {
+    const d = el("cap", c.words.map(w=>`<span class="w${w.em?" em":""}">${w.t}</span>`).join(" "));
+    const ws = d.querySelectorAll(".w");
+    tl.set(d,{opacity:1},c.s);
+    c.words.forEach((w,i)=> tl.fromTo(ws[i],{opacity:0,y:14},{opacity:1,y:0,duration:.16,ease:E}, Math.max(c.s, w.at-0.04)));
+    tl.to(d,{opacity:0,duration:.08},c.e);
+  });
+
+  // Lower thirds (Menteri Besar in the hook, Ustaz at the start of the explanation).
+  const lower = (L, top) => {
+    const lt = el("lt",`<div class="panel"></div><div class="in"><div class="name">${L.name}</div><div class="role">${L.role}</div><div class="unit">${L.unit}</div></div>`);
+    lt.style.top = top + "px";
+    tl.to(lt.querySelector(".panel"),{scaleX:1,duration:.45,ease:"power3.inOut"},L.s)
+      .fromTo(lt.querySelectorAll(".name,.role,.unit"),{opacity:0,y:12},{opacity:1,y:0,duration:.35,stagger:.1,ease:E},L.s+.2)
+      .to(lt,{opacity:0,duration:.25},L.e-.25);
+  };
+  lower(G.lowerThirdMB, 930);
+  lower(G.lowerThird, 1360);
+
+  // Keyword chips: where the panel may start asking.
+  const chips = el("chips","");
+  G.chips.forEach(k=>{
+    const c = el("chip",k.t,chips); c.classList.remove("abs");
+    tl.fromTo(c,{opacity:0,x:-24},{opacity:1,x:0,duration:.3,ease:E},k.s);
+  });
+  tl.to(chips,{opacity:0,duration:.2},G.chipsEnd);
+
+  tl.set({}, {}, T.duration); // pin timeline length to the film
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+  root.setAttribute("data-duration", T.duration);
+})();
+</script>
+</body>
+</html>

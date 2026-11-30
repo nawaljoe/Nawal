@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Base picture (no text): MB hook crop, navy cards, Ustaz jump-cuts with minimal punch-ins, B-roll cut-aways.
+usage: render_base.py <ustaz.mp4> <mb.mp4> <broll_dir> <timeline.json> <workdir> <base.mp4>"""
+import sys, json, subprocess, os
+import numpy as np
+from PIL import Image
+ust, mb, bdir, tl, wd, out = sys.argv[1:7]
+wd = os.path.abspath(wd); T = json.load(open(tl)); P = T["pieces"]; os.makedirs(f"{wd}/pcs", exist_ok=True)
+W, H = 1080, 1920
+# navy gradient + legibility gradient
+y = np.linspace(0, 1, H)[:, None]; x = np.linspace(0, 1, W)[None, :]
+c0, c1 = np.array([8, 20, 52]), np.array([18, 44, 104])
+img = (c0[None, None, :] * (1-y[..., None]) + c1[None, None, :] * (y[..., None]*0.6 + x[..., None]*0.4*0) ).astype(np.uint8)
+Image.fromarray(np.broadcast_to(img, (H, W, 3)).copy()).save(f"{wd}/navy.png")
+a = np.zeros((H, W, 4), np.uint8); yy = np.arange(H)
+alpha = np.clip((yy-950)/750, 0, 1)**1.4*0.62 + np.clip((420-yy)/420, 0, 1)*0.38
+a[..., 3] = (np.broadcast_to(alpha[:, None], (H, W))*255).astype(np.uint8); a[..., :3] = (5, 10, 26)
+Image.fromarray(a).save(f"{wd}/grad.png")
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode: print(" ".join(cmd), r.stderr[-800:], file=sys.stderr); sys.exit(1)
+ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-r", "30", "-an"]
+files = []
+ST = [round(p["out"]*30) for p in P] + [round(T["duration"]*30)]
+for i, p in enumerate(P):
+    p["dur"] = (ST[i+1]-ST[i]) / 30.0          # frame-quantised so pieces never drift against the audio
+    NF = ST[i+1]-ST[i]
+    f = f"{wd}/pcs/p{i:02d}.mp4"; d = f"{p['dur']:.3f}"; k = p["kind"]
+    if os.path.exists(f) and not os.environ.get("REDO"): files.append(f); continue
+    if k == "hook":
+        # MB (left panel of the 16:9 chamber feed), slow push-in, placed under the logo band
+        fg = ("[0:v]crop=860:1080:0:0,scale=1080:-2,scale=w='trunc(1080*(1+0.045*t/%s)/2)*2':h=-2:eval=frame,crop=1080:1356[mb];"
+              "[1:v][mb]overlay=0:300:shortest=1,format=yuv420p[v]" % d)
+        run(["ffmpeg","-nostdin","-v","error","-y","-t",d,"-i",mb,"-loop","1","-framerate","30","-i",f"{wd}/navy.png",
+             "-filter_complex",fg,"-map","[v]","-t",d]+ENC+["-frames:v",str(NF),f])
+    elif k == "navy":
+        run(["ffmpeg","-nostdin","-v","error","-y","-loop","1","-framerate","30","-t",d,"-i",f"{wd}/navy.png"]+ENC+["-frames:v",str(NF),f])
+    elif k == "ustaz":
+        z = p["zoom"]; cw, ch = 1080/z, 1920/z; x0 = (1080-cw)/2; y0 = 0.30*(1920-ch)
+        vf = f"crop={cw:.2f}:{ch:.2f}:{x0:.2f}:{y0:.2f},scale=1080:1920:flags=lanczos,fps=30,format=yuv420p"
+        run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{p['src']:.3f}","-t",d,"-i",ust,"-vf",vf]+ENC+["-frames:v",str(NF),f])
+    elif k == "broll":
+        fg = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=1.06:contrast=1.05:brightness=-0.04,"
+              "scale=w='trunc(1080*(1.03+0.05*t/%s)/2)*2':h=-2:eval=frame,crop=1080:1920,fps=30[b];[b][1:v]overlay=0:0,format=yuv420p[v]" % d)
+        run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{p['inpoint']:.3f}","-t",d,"-i",f"{bdir}/{p['file']}.MOV",
+             "-loop","1","-framerate","30","-i",f"{wd}/grad.png","-filter_complex",fg,"-map","[v]","-t",d]+ENC+["-frames:v",str(NF),f])
+    files.append(f)
+    print(i, k, d, flush=True)
+with open(f"{wd}/pcs/list.txt", "w") as fh:
+    for f in files: fh.write(f"file '{f}'\n")
+run(["ffmpeg","-nostdin","-v","error","-y","-f","concat","-safe","0","-i",f"{wd}/pcs/list.txt","-c:v","libx264","-preset","medium",
+     "-crf","15","-pix_fmt","yuv420p","-r","30",out])

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "historyId": "25c34234-dcb3-422c-b499-057c09ebe98f",
+  "currentRevision": "49ee7fe6-8e32-49ca-9894-3a32dfce75fe",
+  "pendingChanges": false,
+  "files": {
+    "assets/gsap.min.js": {
+      "hash": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/28/28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087"
+    },
+    "assets/inter-latin-500-italic.woff2": {
+      "hash": "7f113163fc0104dbea4792c245fa055f394a4e0125265c06be21c15a41ee3666",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/7f/7f113163fc0104dbea4792c245fa055f394a4e0125265c06be21c15a41ee3666"
+    },
+    "assets/inter-latin-500-normal.woff2": {
+      "hash": "b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/b0/b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87"
+    },
+    "assets/inter-latin-600-normal.woff2": {
+      "hash": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/62/62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb"
+    },
+    "assets/sora-latin-600-normal.woff2": {
+      "hash": "a068aaaec2436ee0f9b8e2a149deb8c8d8fadf9e540ace092ebc56f42ea85451",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/a0/a068aaaec2436ee0f9b8e2a149deb8c8d8fadf9e540ace092ebc56f42ea85451"
+    },
+    "assets/sora-latin-700-normal.woff2": {
+      "hash": "3246981b1566cd0bdcf5f5d362c7a0c5b269cd636bd8b37e730c6e0c8cf536b5",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/32/3246981b1566cd0bdcf5f5d362c7a0c5b269cd636bd8b37e730c6e0c8cf536b5"
+    },
+    "index.html": {
+      "hash": "aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ae/aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3"
+    },
+    "timeline.js": {
+      "hash": "1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1e/1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c"
+    }
+  },
+  "revisions": {
+    "49ee7fe6-8e32-49ca-9894-3a32dfce75fe": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796006655963,
+      "endedAt": 1796006655968,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/68/68c3d125d59226807937f943b989def6be4729b4c8f59d47cecd1e3e1e91b968",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/ae/aefa7e3d0719321309d6351368374b4e729b93ac70f04dd254cd449f551487d3"
+        },
+        "timeline.js": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/0d/0d0937874b752765ab1d2fcaabb695c93c0d95b5ade7311cd02aeac45cd67883",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1e/1e4a5827b2edf5095acbb98de7c0d79ce90a1c2495611f1034c0e9f1b4445b5c"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "ed41c12a-feca-4d7b-8baa-79e27279f84b",
+      "completedAt": 1796007200310,
+      "output": "/tmp/claude-0/-home-user-Nawal/19135377-6188-5273-9bcd-5f68910d3c69/scratchpad/work/hf.mov",
+      "status": "completed",
+      "revision": "49ee7fe6-8e32-49ca-9894-3a32dfce75fe"
+    },
+    "retainedRevisions": [
+      "49ee7fe6-8e32-49ca-9894-3a32dfce75fe"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
