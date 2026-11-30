@@ -16,7 +16,7 @@ def to_out(src, strict=False):
 # ---- B-roll cut-aways (src seconds of the clip, file, in-point) ------------------------------------
 BROLL = [
  (17.30, 21.58, "IMG_1491", 1.0),   # dewan ujian            <- "namanya elaun galakan menghafaz Al-Quran negeri Johor / Isbat"
- (21.79, 26.49, "IMG_8356", 0.3),   # panel + calon          <- "Isbat nak mengesahkan yang dia dah hafaz"
+ (21.79, 26.54, "IMG_8356", 0.3),   # panel + calon          <- "Isbat nak mengesahkan yang dia dah hafaz"
  (27.80, 30.00, "IMG_8361", 0.2),   # calon membaca          <- "bila nak mengesahkan, dia kena baca"
  (30.00, 33.30, "IMG_8360", 0.9),   # calon membaca          <- "daripada ayat 1 sampai habis"
  (34.00, 39.00, "IMG_8357", 0.0),   # panel menyoal          <- "kita akan soal dia ikut kaedah..."
