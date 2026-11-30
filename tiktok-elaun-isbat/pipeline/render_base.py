@@ -42,11 +42,16 @@ for i, p in enumerate(P):
         zexp = ("1+0.06*t/%s" % d) if p.get("dir", 0) == 0 else ("1.06-0.06*t/%s" % d)
         zoom = f"scale=w='trunc(1080*({zexp})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.3,fps=30,format=yuv420p"
         if ALPHA:   # background replaced: RVM matte -> trimmed + softened edge, desk kept, foreground colour-matched
-            # soft blue back-light behind the subject separates the black songkok from the dark background
-            fg = (f"[1:v]format=gray,erosion,gblur=sigma=0.9[a];[3:v]format=gray[tm];[a][tm]blend=all_mode=lighten[am0];[am0]split[am][ag];"
-                  f"[ag]gblur=sigma=55,lut=y=val*0.55[g];[4:v]format=rgba[bl];[bl][g]alphamerge[glow];[2:v][glow]overlay=shortest=1[bg2];"
-                  f"[0:v]format=gbrp,eq=contrast=1.04:saturation=1.03,colorbalance=bs=0.03:bm=0.015:rs=-0.01,format=rgba[fg];"
-                  f"[fg][am]alphamerge[fga];[bg2][fga]overlay=shortest=1,{zoom}[v]")
+            if os.environ.get("NOGLOW"):    # blurred wood background: neutral colour, no back-light
+                fg = (f"[1:v]format=gray,erosion,gblur=sigma=0.9[a];[3:v]format=gray[tm];[a][tm]blend=all_mode=lighten[am];"
+                      f"[0:v]format=gbrp,eq=contrast=1.03:saturation=1.02,format=rgba[fg];"
+                      f"[fg][am]alphamerge[fga];[2:v][fga]overlay=shortest=1,{zoom}[v]")
+            else:
+                # soft blue back-light behind the subject separates the black songkok from the dark background
+                fg = (f"[1:v]format=gray,erosion,gblur=sigma=0.9[a];[3:v]format=gray[tm];[a][tm]blend=all_mode=lighten[am0];[am0]split[am][ag];"
+                      f"[ag]gblur=sigma=55,lut=y=val*0.55[g];[4:v]format=rgba[bl];[bl][g]alphamerge[glow];[2:v][glow]overlay=shortest=1[bg2];"
+                      f"[0:v]format=gbrp,eq=contrast=1.04:saturation=1.03,colorbalance=bs=0.03:bm=0.015:rs=-0.01,format=rgba[fg];"
+                      f"[fg][am]alphamerge[fga];[bg2][fga]overlay=shortest=1,{zoom}[v]")
             run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{p['src']:.3f}","-t",d,"-i",ust,"-ss",f"{p['src']:.3f}","-t",d,"-i",ALPHA,
                  "-loop","1","-framerate","30","-i",BGPNG,"-loop","1","-framerate","30","-i",TMASK,"-f","lavfi","-i","color=c=0x3a8ee6:s=1080x1920:r=30",
                  "-filter_complex",fg,"-map","[v]","-t",d]+ENC+["-frames:v",str(NF),f])
