@@ -94,6 +94,28 @@ const IsbatCard: React.FC<{ len: number }> = ({ len }) => (
     <Big size={50}>Mengesahkan hafazan <span style={{ color: GOLD_LIT }}>Al-Quran</span></Big>
   </Card>
 );
+const NamaCard: React.FC<{ len: number }> = ({ len }) => {
+  const p = usePop(0.7);
+  return (
+    <Card len={len} top={330} label="NAMA ELAUN">
+      <div style={{ font: "700 44px/1.15 Sora", color: WHITE, whiteSpace: "nowrap" }}>Elaun Galakan Menghafaz</div>
+      <div style={{ font: "700 44px/1.15 Sora", color: WHITE, whiteSpace: "nowrap" }}>Al-Quran Negeri Johor</div>
+      <div style={{ marginTop: 18, opacity: p, transform: `translateX(${(1 - p) * -30}px)`, display: "flex", alignItems: "baseline", gap: 18 }}>
+        <span style={{ font: "600 28px Inter", letterSpacing: "0.18em", color: "rgba(255,255,255,.8)" }}>ISTILAHNYA</span>
+        <span style={{ font: "700 84px/1 Sora", color: GOLD_LIT }}>ISBAT</span>
+      </div>
+    </Card>
+  );
+};
+const RandomCard: React.FC<{ len: number }> = ({ len }) => {
+  const p = usePop(0.1), q = usePop(1.9);
+  return (
+    <Card len={len} top={330} label="SOALAN SECARA">
+      <div style={{ font: "700 130px/1 Sora", color: GOLD_LIT, opacity: p, transform: `scale(${0.85 + 0.15 * p})`, transformOrigin: "left center" }}>RANDOM</div>
+      <div style={{ marginTop: 14, font: "600 36px Sora", color: WHITE, opacity: q, whiteSpace: "nowrap" }}>Pastikan memang dah hafaz &amp; jaga</div>
+    </Card>
+  );
+};
 const KaedahCard: React.FC<{ len: number }> = ({ len }) => (
   <Card len={len} top={300} label="KAEDAH SOALAN">
     <Big size={44}>Diluluskan oleh <span style={{ color: GOLD_LIT }}>Majlis Agama</span></Big>
@@ -167,7 +189,7 @@ export const IsbatOverlay: React.FC = () => {
     <AbsoluteFill>
       {seq(G.hook.s, G.hook.e, (len) => <Hook len={len} />, "hook")}
       {seq(G.title.s - 0.05, G.title.e, (len) => <Title len={len} />, "title")}
-      {G.cards.map((c: any) => seq(c.s, c.e, (len) => c.kind === "isbat" ? <IsbatCard len={len} /> : c.kind === "kaedah" ? <KaedahCard len={len} /> : c.kind === "juzuk10" ? <Juzuk10 len={len} /> : c.kind === "bacaan" ? <Bacaan len={len} /> : <Juzuk1 len={len} rows={c.rows} />, c.kind))}
+      {G.cards.map((c: any) => seq(c.s, c.e, (len) => c.kind === "nama" ? <NamaCard len={len} /> : c.kind === "random" ? <RandomCard len={len} /> : c.kind === "isbat" ? <IsbatCard len={len} /> : c.kind === "kaedah" ? <KaedahCard len={len} /> : c.kind === "juzuk10" ? <Juzuk10 len={len} /> : c.kind === "bacaan" ? <Bacaan len={len} /> : <Juzuk1 len={len} rows={c.rows} />, c.kind))}
       {seq(G.end.s, G.end.e, (len) => <End len={len} />, "end")}
       {[L.hook, L.u0, G.end.s].map((cut: number, i: number) => seq(cut - 0.22, cut + 0.22, () => <Sweep />, "sw" + i))}
     </AbsoluteFill>

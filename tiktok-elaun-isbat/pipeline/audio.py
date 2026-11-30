@@ -16,13 +16,18 @@ chain = ("highpass=f=75,afftdn=nr=10:nf=-38:tn=0,"
 # Windows where Demucs found non-voice energy right on top of speech (cough / knock / throat clearing, found by
 # comparing the no_vocals and vocals stems) use the isolated vocal 100 % (smooth 60 ms ramps); elsewhere the blend.
 VOCAL_ONLY = [(74.90, 75.95), (76.20, 76.45), (93.25, 93.45)]
+MUTE = []          # windows with NO words (pure cough) -> ducked, timing untouched
+if os.environ.get("AUDIO_FIX"):
+    _f = json.load(open(os.environ["AUDIO_FIX"])); VOCAL_ONLY = [tuple(x) for x in _f.get("vocal_only", [])]; MUTE = [tuple(x) for x in _f.get("mute", [])]
 def ramp(a, b, r=0.06):   # 0..1..0 gain expression of t (source seconds)
     return f"clip((t-{a-r})/{r},0,1)*clip(({b+r}-t)/{r},0,1)"
-gv = "+".join(ramp(a, b) for a, b in VOCAL_ONLY)
+gv = "+".join(ramp(a, b) for a, b in VOCAL_ONLY) or "0"
+mv = "+".join(ramp(a, b, 0.04) for a, b in MUTE) or "0"   # 0..1 inside a mute window
 run("ffmpeg","-nostdin","-v","error","-y","-i",orig,"-i",voc,"-filter_complex",
     "[0:a]afftdn=nr=9:nf=-40[o];[o][1:a]amix=inputs=2:weights=0.65 0.35:normalize=0[m];"
     f"[m]volume='1-min(1,{gv})':eval=frame[mb];[1:a]volume='min(1,{gv})':eval=frame[vv];"
-    "[mb][vv]amix=inputs=2:weights=1 1:normalize=0[mx];[mx]"+chain+"[out]",
+    "[mb][vv]amix=inputs=2:weights=1 1:normalize=0[mx0];"
+    f"[mx0]volume='1-0.97*min(1,{mv})':eval=frame[mx];[mx]"+chain+"[out]",
     "-map","[out]","-ar","48000",f"{wd}/ustaz_proc.wav")
 
 # 2) cut + cross-fade chain
@@ -55,7 +60,23 @@ fc = [
  f"anoisesrc=d=0.55:c=pink:r=48000:a=0.5,highpass=f=500,lowpass=f=6000,afade=t=in:d=0.22,afade=t=out:st=0.25:d=0.3,volume=0.5,adelay={int((HOOK-0.30)*1000)}|{int((HOOK-0.30)*1000)}[s1]",
  f"anoisesrc=d=0.55:c=pink:r=48000:a=0.5,highpass=f=500,lowpass=f=6000,afade=t=in:d=0.22,afade=t=out:st=0.25:d=0.3,volume=0.45,adelay={int((U0-0.30)*1000)}|{int((U0-0.30)*1000)}[s2]",
  f"anoisesrc=d=0.55:c=pink:r=48000:a=0.5,highpass=f=500,lowpass=f=6000,afade=t=in:d=0.22,afade=t=out:st=0.25:d=0.3,volume=0.45,adelay={int((U0+t-0.05)*1000)}|{int((U0+t-0.05)*1000)}[s3]",
- "[mb][us][s1][s2][s3]amix=inputs=5:normalize=0,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.2:LRA=9[out]"]
+ ]
+extra = []
+TLJ = os.environ.get("TL_JSON")
+if TLJ and os.path.exists(TLJ):
+    SF = json.load(open(TLJ)).get("sfx", [])
+    def src(kind, v):
+        if kind == "whoosh": return f"anoisesrc=d=0.5:c=pink:r=48000:a=0.5,highpass=f=450,lowpass=f=7000,afade=t=in:d=0.2,afade=t=out:st=0.22:d=0.28,volume={0.5*v}"
+        if kind == "swish":  return f"anoisesrc=d=0.28:c=pink:r=48000:a=0.5,highpass=f=1200,lowpass=f=9000,afade=t=in:d=0.1,afade=t=out:st=0.1:d=0.18,volume={0.35*v}"
+        if kind == "tick":   return f"sine=f=2600:d=0.05:r=48000,afade=t=out:d=0.045,volume={0.4*v}"
+        if kind == "impact": return f"sine=f=52:d=0.55:r=48000,afade=t=in:d=0.005,afade=t=out:st=0.05:d=0.5,lowpass=f=140,volume={1.1*v}"
+        raise SystemExit("sfx kind " + kind)
+    for i, x in enumerate(SF):
+        ms = int(max(0, x["t"]) * 1000)
+        fc.append(f"{src(x['kind'], x.get('v', 1.0))},adelay={ms}|{ms},aformat=channel_layouts=stereo[x{i}]")
+        extra.append(f"[x{i}]")
+n = 5 + len(extra)
+fc.append("[mb][us][s1][s2][s3]" + "".join(extra) + f"amix=inputs={n}:normalize=0,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.2:LRA=9[out]")
 run("ffmpeg","-nostdin","-v","error","-y","-i",mb,"-i",f"{wd}/ustaz_cut.wav","-filter_complex",";".join(fc),
     "-map","[out]","-t",f"{total:.3f}","-ar","48000",f"{wd}/mix.wav")
 json.dump({"hook":HOOK,"title":TITLE,"u0":U0,"ustaz":t,"end":END,"total":round(total,3)}, open(f"{wd}/layout.json","w"))

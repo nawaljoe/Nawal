@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "25c34234-dcb3-422c-b499-057c09ebe98f",
-  "currentRevision": "8ad534f2-dd93-417e-9183-d309781e3c87",
+  "currentRevision": "57570e12-4c00-425d-a6ac-0048ce29cf52",
   "pendingChanges": false,
   "files": {
     "assets/gsap.min.js": {
@@ -29,12 +29,12 @@
       "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/32/3246981b1566cd0bdcf5f5d362c7a0c5b269cd636bd8b37e730c6e0c8cf536b5"
     },
     "index.html": {
-      "hash": "1deefbdf602c1d0e16b4ad188361776c4c1887d280bc4ebe7da78b8d1dc8f69f",
-      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1d/1deefbdf602c1d0e16b4ad188361776c4c1887d280bc4ebe7da78b8d1dc8f69f"
+      "hash": "66c13537895015a4885f51b84dbe102a7890cc203c8ba4396a352e82d8ae73eb",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/66/66c13537895015a4885f51b84dbe102a7890cc203c8ba4396a352e82d8ae73eb"
     },
     "timeline.js": {
-      "hash": "8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c",
-      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8c/8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c"
+      "hash": "d2885d85ed782bc5050c0f3c9b85a6a120b61ffff900cf8f5e02ef3a3708636a",
+      "content": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/d2/d2885d85ed782bc5050c0f3c9b85a6a120b61ffff900cf8f5e02ef3a3708636a"
     }
   },
   "revisions": {
@@ -107,6 +107,25 @@
         "timeline.js": {
           "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/c6/c65c6f07c662fe9d69de7c4e1575096a35d98db7180e2296d76da883a6453306",
           "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8c/8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c"
+        }
+      }
+    },
+    "57570e12-4c00-425d-a6ac-0048ce29cf52": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796012421141,
+      "endedAt": 1796012421145,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/1d/1deefbdf602c1d0e16b4ad188361776c4c1887d280bc4ebe7da78b8d1dc8f69f",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/66/66c13537895015a4885f51b84dbe102a7890cc203c8ba4396a352e82d8ae73eb"
+        },
+        "timeline.js": {
+          "before": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/8c/8ca71c9f9b2c6059deb475adf938a15bafd33671c4d37971502fd98e671ed80c",
+          "after": "/root/.cache/hyperframes/history/25c34234-dcb3-422c-b499-057c09ebe98f/blobs/d2/d2885d85ed782bc5050c0f3c9b85a6a120b61ffff900cf8f5e02ef3a3708636a"
         }
       }
     }

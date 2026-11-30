@@ -37,8 +37,9 @@ for i, p in enumerate(P):
     elif k == "navy":
         run(["ffmpeg","-nostdin","-v","error","-y","-loop","1","-framerate","30","-t",d,"-i",f"{wd}/navy.png"]+ENC+["-frames:v",str(NF),f])
     elif k == "ustaz":
-        z = p["zoom"]; cw, ch = 1080/z, 1920/z; x0 = (1080-cw)/2; y0 = 0.30*(1920-ch)
-        vf = f"crop={cw:.2f}:{ch:.2f}:{x0:.2f}:{y0:.2f},scale=1080:1920:flags=lanczos,fps=30,format=yuv420p"
+        # smooth, continuous push-in / pull-out (never a jump) -- the speech itself is untouched
+        zexp = ("1+0.06*t/%s" % d) if p.get("dir", 0) == 0 else ("1.06-0.06*t/%s" % d)
+        vf = (f"scale=w='trunc(1080*({zexp})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.3,fps=30,format=yuv420p")
         run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{p['src']:.3f}","-t",d,"-i",ust,"-vf",vf]+ENC+["-frames:v",str(NF),f])
     elif k == "broll":
         fg = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=saturation=1.06:contrast=1.05:brightness=-0.04,"

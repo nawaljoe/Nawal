@@ -26,12 +26,11 @@ html,body{margin:0;background:transparent;width:1080px;height:1920px;overflow:hi
 .lt .role{font:600 28px/1.2 "Inter";color:var(--gold-lit);opacity:0}
 .lt .unit{font:500 22px/1.35 "Inter";color:rgba(255,255,255,.82);opacity:0}
 /* keyword chips (while Ustaz lists where the panel may start) */
-.chips{left:72px;top:330px;display:grid;gap:16px;justify-items:start}
 .chip{display:flex;align-items:center;gap:14px;background:var(--navy-a);border-left:4px solid var(--gold);border-radius:4px;padding:14px 28px 14px 22px;font:600 36px "Sora";opacity:0}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="root" data-start="0" data-duration="106.29" data-width="1080" data-height="1920"></div>
+<div id="root" data-composition-id="root" data-start="0" data-duration="117.612" data-width="1080" data-height="1920"></div>
 <script src="assets/gsap.min.js"></script>
 <script src="timeline.js"></script>
 <script>
@@ -61,13 +60,11 @@ html,body{margin:0;background:transparent;width:1080px;height:1920px;overflow:hi
   lower(G.lowerThirdMB, 930);
   lower(G.lowerThird, 1360);
 
-  // Keyword chips: where the panel may start asking.
-  const chips = el("chips","");
+  // Keyword chips: each chip has its own in/out time and row (stacked top-left under the logo).
   G.chips.forEach(k=>{
-    const c = el("chip",k.t,chips); c.classList.remove("abs");
-    tl.fromTo(c,{opacity:0,x:-24},{opacity:1,x:0,duration:.3,ease:E},k.s);
+    const c = el("chip",k.t); c.style.left="72px"; c.style.top=(330+(k.row||0)*82)+"px";
+    tl.fromTo(c,{opacity:0,x:-24},{opacity:1,x:0,duration:.3,ease:E},k.s).to(c,{opacity:0,duration:.2},k.e-.2);
   });
-  tl.to(chips,{opacity:0,duration:.2},G.chipsEnd);
 
   tl.set({}, {}, T.duration); // pin timeline length to the film
   window.__timelines = window.__timelines || {};
