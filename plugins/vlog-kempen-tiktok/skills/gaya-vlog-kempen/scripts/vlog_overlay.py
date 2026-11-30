@@ -2,7 +2,7 @@
 """Gaya vlog kempen: bakar tajuk hook merah, kapsyen bold, label konteks, sisip meme & kad penutup.
 
 Guna:  python3 vlog_overlay.py mentah.mp4 cues.json keluar.mp4
-Lihat contoh/cues.contoh.json untuk format. Hanya perlukan ffmpeg (libass) + font Inter/Montserrat.
+Lihat contoh/cues.contoh.json. Meme: nama dalam assets/meme (cth. "kucing_marah") atau laluan. SFX: assets/sfx (jana_sfx.py).
 """
 import json, subprocess, sys, tempfile, os
 
@@ -64,18 +64,32 @@ def main():
     if not have:
         txt = open(ass, encoding="utf-8").read().replace(FONT, FALLBACK); open(ass, "w", encoding="utf-8").write(txt)
 
-    inputs = ["-i", src]; chain = []; cur = "[0:v]"; amix = []
-    for i, x in enumerate(c.get("inserts", []), start=1):   # sisip meme/reaction: skrin penuh, 1-2s
-        inputs += ["-itsoffset", str(x["s"]), "-i", x["file"]]
-        d = x.get("e", x["s"] + 1.6)
-        chain.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[m{i}]")
-        chain.append(f"{cur}[m{i}]overlay=enable='between(t,{x['s']},{d})':eof_action=pass[o{i}]"); cur = f"[o{i}]"
-        if x.get("audio", True): amix.append(f"[{i}:a]atrim=0:{d-x['s']},adelay={int(x['s']*1000)}|{int(x['s']*1000)}[a{i}]")
+    ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+    def meme(f): return f if os.path.exists(f) else os.path.join(ASSETS, "meme", f if f.endswith(".mp4") else f + ".mp4")
+    def sfx(n): return n if os.path.exists(n) else os.path.join(ASSETS, "sfx", n if n.endswith(".wav") else n + ".wav")
+    # SFX: manual ("sfx":[{s,name,vol}]) + auto_sfx (boom pada hook, pop pada label, whoosh sebelum sisip)
+    S = [dict(x) for x in c.get("sfx", [])]
+    if c.get("auto_sfx"):
+        if c.get("hook"): S.append({"s": c["hook"].get("start", 0), "name": "boom", "vol": .8})
+        S += [{"s": x["s"], "name": "pop", "vol": .6} for x in c.get("labels", [])]
+        S += [{"s": max(0, x["s"] - .12), "name": "whoosh", "vol": .55} for x in c.get("inserts", [])]
+    inputs = ["-i", src]; chain = []; cur = "[0:v]"; amix = []; n = 0
+    for x in c.get("inserts", []):   # sisip meme/reaction: skrin penuh, 1-2s
+        n += 1; f = meme(x["file"]); d = x.get("e", x["s"] + 1.6)
+        inputs += ["-itsoffset", str(x["s"]), "-i", f]
+        chain.append(f"[{n}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[m{n}]")
+        chain.append(f"{cur}[m{n}]overlay=enable='between(t,{x['s']},{d})':eof_action=pass[o{n}]"); cur = f"[o{n}]"
+        if x.get("audio", True):
+            ms = int(x["s"] * 1000)
+            amix.append(f"[{n}:a]atrim=0:{d-x['s']},volume={x.get('vol',1.0)},adelay={ms}|{ms}[a{n}]")
+    for x in S:
+        n += 1; inputs += ["-i", sfx(x["name"])]; ms = int(x["s"] * 1000)
+        amix.append(f"[{n}:a]volume={x.get('vol',.7)},adelay={ms}|{ms},apad[a{n}]")
     chain.append(f"{cur}ass='{ass}'[v]")
-    fc = ";".join(chain + amix)
-    amap = ["-map", "0:a?"]
+    fc = ";".join(chain + amix); amap = ["-map", "0:a?"]
     if amix:
-        fc += ";[0:a]" + "".join(f"[a{i}]" for i in range(1, len(amix) + 1)) + f"amix=inputs={len(amix)+1}:normalize=0[a]"; amap = ["-map", "[a]"]
+        names = [m.split("[")[-1].rstrip("]") for m in amix]
+        fc += ";[0:a]" + "".join(f"[{a}]" for a in names) + f"amix=inputs={len(names)+1}:normalize=0:duration=first[a]"; amap = ["-map", "[a]"]
     body = os.path.join(tmp, "badan.mp4")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", *amap,
          "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", body])

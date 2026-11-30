@@ -1,5 +1,6 @@
 {
   "caption_style": "biru",
+  "auto_sfx": true,
   "hook": { "text": "Makcik kau\nbagi ketupat", "start": 0, "end": 3 },
   "captions": [
     { "s": 0.0, "e": 1.2, "t": "uncle" },
@@ -7,11 +8,9 @@
     { "s": 3.0, "e": 5.0, "t": "Semua kita mesti\nmahu kasi kita punya Waibee naik" },
     { "s": 6.0, "e": 7.4, "t": "mahu kahwin lagi 1", "style": "oren" }
   ],
-  "labels": [
-    { "s": 19.2, "e": 21.0, "t": "Aunty - you ulang balik\napa u cakap" },
-    { "s": 38.7, "e": 40.7, "t": "Perjumpaan pertama\nselepas Dak Nor berhijab" }
-  ],
-  "inserts": [ { "s": 4.0, "e": 5.6, "file": "kucing.mp4", "audio": true } ],
+  "labels": [ { "s": 9.0, "e": 11.0, "t": "Perjumpaan pertama\nselepas Dak Nor berhijab" } ],
+  "inserts": [ { "s": 4.0, "e": 5.8, "file": "kucing_eh_uncle" } ],
+  "sfx": [ { "s": 5.8, "name": "scratch", "vol": 0.6 }, { "s": 7.4, "name": "ding", "vol": 0.5 } ],
   "endcard": "poster.png",
   "endcard_dur": 2.3
 }

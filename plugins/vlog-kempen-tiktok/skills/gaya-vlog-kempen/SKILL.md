@@ -43,6 +43,35 @@ apa yang menolong penonton faham & ketawa. Jawab Nawal dalam BM santai.
 | Kad penutup | Poster/logo di tengah, latar hitam, ~2.3s |
 | Eksport | H.264, 30fps, CRF 18, AAC 192k, yuv420p |
 
+## Pustaka meme & SFX (dalam `assets/`)
+
+**Meme (`assets/meme/`, 720×1280, dengan bunyi asal)** — diekstrak daripada 4 sisip dalam video rujukan:
+`kucing_eh_uncle`, `kucing_aunty_ulang`, `kucing_marah`, `tauke_sapa_cakap_tu`.
+⚠️ Klip ni ada **teks merah/biru yang dah dibakar** daripada suntingan asal dan meme itu hak pihak
+ketiga — gunakan sebagai rujukan/latihan. Untuk video sebenar, simpan meme **bersih** sendiri
+(`assets/meme/<nama>.mp4`) lalu panggil ikut nama dalam `inserts`.
+
+Bila guna meme: selepas ayat lucu/dramatik, 1.5–2.5s, skrin penuh; kucing marah/terkejut untuk
+pertengkaran, reaksi "apa cakap tu?" untuk kenyataan pelik; letak kapsyen merah bergaya dialog.
+
+**SFX (`assets/sfx/*.wav`, dijana asli oleh `scripts/jana_sfx.py` — bebas hak cipta)**
+
+| Nama | Bunyi | Bila guna |
+|---|---|---|
+| `boom` | hentaman rendah | tajuk hook 0s, kenyataan dramatik |
+| `pop` | pop pendek | label konteks muncul |
+| `whoosh` | angin | tepat sebelum sisip meme / peralihan |
+| `scratch` | gesel rekod | jeda lucu selepas kenyataan pelik |
+| `ding` | loceng | "betul!", angka/fakta penting |
+| `tik` | klik kecil | kapsyen berturutan (jarang) |
+| `sedih` | nada turun | kecewa/ketawa pahit |
+
+`"auto_sfx": true` dalam `cues.json` = `boom` pada hook, `pop` pada setiap label, `whoosh` sebelum
+setiap sisip. Tambah manual: `"sfx":[{"s":5.8,"name":"scratch","vol":0.6}]`. Kekalkan SFX **jarang
+& perlahan** (vol 0.5–0.8) — rujukan memang hampir tiada muzik/SFX selain bunyi meme. Pek ni
+ialah penghampiran saya (audio rujukan tak boleh diasing); tukar dengan SFX kegemaran Nawal
+dengan letak fail ber-nama sama dalam `assets/sfx/`.
+
 ## Cara guna (skrip siap)
 
 ```bash
@@ -52,7 +81,7 @@ python3 plugins/vlog-kempen-tiktok/skills/gaya-vlog-kempen/scripts/vlog_overlay.
 ```
 
 `cues.json` ada: `hook`, `captions[{s,e,t,style?}]`, `labels[{s,e,t}]`, `inserts[{s,e,file,audio?}]`,
-`endcard`, `endcard_dur`. Skrip menjana fail ASS (libass) + overlay ffmpeg; font jatuh ke Inter
+`sfx[{s,name,vol}]`, `auto_sfx`, `endcard`, `endcard_dur`. `inserts[].file` boleh nama meme (cth. `kucing_marah`) atau laluan. Skrip menjana fail ASS (libass) + overlay ffmpeg; font jatuh ke Inter
 jika Montserrat tiada (`GAYA_FONT` untuk tukar). Potongan/jump cut & blur muka dibuat dahulu
 (ffmpeg `trim/concat`, `boxblur`/`pixelize` dengan `enable='between(t,a,b)'`).
 
