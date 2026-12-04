@@ -40,9 +40,8 @@ class Corrector:
             L[...,c]=(L[...,c]-s.ms[c])*(ts/max(s.ss[c],1e-3))+tm
         L[...,0]=np.clip(L[...,0],0,100); return np.clip(lab2srgb(L),0,1)
 # ---------- Meja ----------
-DESK=np.array([(830,1305),(1080,1240),(1080,1920),(0,1920),(0,1840),(500,1795),(760,1765),(900,1752),(1000,1702),
-               (1050,1622),(1046,1560),(1000,1500),(940,1440),(880,1380),(840,1332)],np.int32)
-_m=np.zeros((H,W),np.uint8); cv2.fillPoly(_m,[DESK],255); DM=cv2.GaussianBlur(_m,(0,0),2.2).astype(np.float32)/255.
+DESK=np.array([(0,1850),(500,1806),(760,1776),(900,1764),(1080,1758),(1080,1920),(0,1920)],np.int32)   # hanya tepi meja depan (tanpa sudut kanan)
+_m=np.zeros((H,W),np.uint8); cv2.fillPoly(_m,[DESK],255); DM=cv2.GaussianBlur(_m,(0,0),5).astype(np.float32)/255.
 # ---------- Latar ----------
 _h,_w=ZF.shape[:2]; _sc=1920/_h; _big=cv2.resize(ZF,(int(_w*_sc),1920),interpolation=cv2.INTER_CUBIC)
 _x0=(_big.shape[1]-1080)//2+120; BGFULL=(cv2.GaussianBlur(_big[:,_x0:_x0+1080],(0,0),22)*0.38/255.).astype(np.float32)
@@ -84,7 +83,7 @@ def place_ustazah(img,alpha,z):
     return (cv2.warpAffine(img,M,(W,H),flags=cv2.INTER_CUBIC),cv2.warpAffine(alpha,M,(W,H),flags=cv2.INTER_CUBIC),
             cv2.warpAffine(DM,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=1))
 def compose_ustazah(base,s2,a2,dm):
-    A=np.maximum(a2,dm); s2=s2*(1-0.14*dm[...,None])
+    A=np.maximum(a2,dm); s2=s2*(1-0.22*dm[...,None])
     sh=cv2.GaussianBlur(np.roll(A,14,axis=0),(0,0),20)*0.6
     return s2*A[...,None]+base*(1-sh[...,None])*(1-A[...,None])
 # ---------- Hook / flash (klip tampar, crop 9:16 'A') ----------
