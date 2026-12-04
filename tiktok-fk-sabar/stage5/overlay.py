@@ -43,8 +43,8 @@ def blur_veil(img,g):
     sm=cv2.resize(img,(W//8,H//8),interpolation=cv2.INTER_AREA)
     sm=cv2.GaussianBlur(sm,(0,0),5.0)
     bl=cv2.resize(sm,(W,H),interpolation=cv2.INTER_CUBIC)
-    veil=np.array([0.92,0.94,0.98],np.float32)
-    bl=bl*0.62+veil*0.38
+    veil=np.array([0.04,0.04,0.05],np.float32)
+    bl=bl*0.50+veil*0.50
     return img*(1-g)+bl*g
 # ---- kapsyen ----
 CAPS=json.load(open('caps2.json')); _cc={}

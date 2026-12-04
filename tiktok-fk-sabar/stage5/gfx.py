@@ -1,6 +1,6 @@
 import numpy as np, cv2, math
 W,H=1080,1920
-NAVY=(120,42,27); NAVYd=(74,26,18); YEL=(0,196,255); RED=(57,53,229); GRN=(125,182,46); INK=(74,27,18); WHITE=(255,255,255); GREY=(230,225,240)   # BGR
+NAVY=(246,246,246); NAVYd=(200,200,200); YEL=(0,196,255); RED=(57,53,229); GRN=(125,182,46); INK=(246,246,246); WHITE=(255,255,255); GREY=(230,225,240)   # BGR
 def ease(x): x=min(max(x,0.0),1.0); return 0.5-0.5*math.cos(math.pi*x)
 def eout(x): x=min(max(x,0.0),1.0); return 1-(1-x)**3
 def back(x):
@@ -90,7 +90,7 @@ def hands(cv,c,s,col=NAVY):
 def syukur(cv,c,s,col=NAVY):
     cv.arc((c[0],c[1]+10*s),42*s,10,170,col,int(10*s)); cv.line((c[0]-42*s,c[1]+16*s),(c[0]-52*s,c[1]-14*s),col,int(9*s)); cv.line((c[0]+42*s,c[1]+16*s),(c[0]+52*s,c[1]-14*s),col,int(9*s)); sparkle(cv,(c[0],c[1]-34*s),22*s)
 
-BGC=(255,246,240)
+BGC=(44,44,50)
 def crescent(cv,c,r,col=YEL):
     cv.circ(c,r,col,-1); cv.circ((c[0]+r*0.45,c[1]-r*0.1),r*0.8,BGC,-1)
 def masjid(cv,c,s,col=NAVY):

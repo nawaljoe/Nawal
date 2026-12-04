@@ -28,9 +28,9 @@ def pop(t,t0,d=0.35):
 def panel(L,t,h=720,cy=860,w=900):
     sc,al=pop(t,0.0,0.4); sc=0.92+0.08*min(sc,1.04) if al>0 else 0
     cvv=Cv(); x0=W/2-w/2*sc; x1=W/2+w/2*sc; y0=cy-h/2*sc; y1=cy+h/2*sc
-    sh=Cv(); sh.rrect(x0+6,y0+22,x1+6,y1+22,48,(40,20,10),150)
+    sh=Cv(); sh.rrect(x0+6,y0+22,x1+6,y1+22,48,(0,0,0),170)
     s_rgb,s_a=sh.rgba(); s_a=cv2.GaussianBlur(s_a,(0,0),22)[...,None]*al; L.over(np.zeros_like(s_rgb)+0.07,s_a*0.8)
-    cvv.rrect(x0,y0,x1,y1,48,(255,255,255),int(245*al))
+    cvv.rrect(x0-2,y0-2,x1+2,y1+2,50,(110,110,120),int(70*al)); cvv.rrect(x0,y0,x1,y1,48,(24,24,30),int(236*al))
     L.cv(cvv)
     return al
 # ---------- A1: 5 S ----------
@@ -43,7 +43,7 @@ def sc_5s(t,d):
         sc,al=pop(t,t0,0.4)
         if al<=0: continue
         c=Cv(); cy=860
-        c.circ((x,cy),68*max(sc,0.01),(255,246,240),-1); c.circ((x,cy),68*max(sc,0.01),(232,220,245),6)
+        c.circ((x,cy),68*max(sc,0.01),(44,44,50),-1); c.circ((x,cy),68*max(sc,0.01),(95,95,105),4)
         ic(c,(x,cy),1.0*max(sc,0.01)) 
         L.cv(c,al); L.sprite('l_'+lb,x,cy+112,max(sc,0.01)*0.8,al)
         if i<4:
@@ -107,7 +107,7 @@ def sc_flow(t,d):
 def sc_biar(t,d):
     L=Layer(); panel(L,t,h=800,cy=860)
     c=Cv()
-    cloud(c,(540,650),1.2,(215,205,215)); 
+    cloud(c,(540,650),1.2,(120,120,130)); 
     for i in range(7):
         x=430+i*38; y=(t*340+i*83)%200+700
         c.line((x,y),(x-6,y+22),NAVY,6,int(200*(1-(y-700)/200)))
@@ -117,7 +117,7 @@ def sc_biar(t,d):
     c2=Cv()
     if a1>0: cross(c2,(250,1165),30*s1,RED)
     L.cv(c2)
-    s2,a2=pop(t,max(d-1.0,1.0),0.4); L.sprite('islam',540,1010-300,s2,a2)
+    s2,a2=pop(t,max(d-1.0,1.0),0.4); L.sprite('islam',540,530,s2,a2)
     return L
 # ---------- A7: tanda kezaliman ----------
 def sc_tanda(t,d):
@@ -151,7 +151,7 @@ if __name__=='__main__':
     for name,d,ts in spec:
         row=[]
         for t in ts:
-            L=SCENES[name](t,d); bg=np.full((H,W,3),(0.86,0.88,0.93),np.float32)
+            L=SCENES[name](t,d); bg=np.full((H,W,3),(0.16,0.15,0.15),np.float32)
             o=L.c*L.a+bg*(1-L.a); row.append(cv2.resize((o*255).astype(np.uint8),(216,384)))
         rows.append(np.hstack(row))
     cv2.imwrite('scenes_sheet.png',cv2.cvtColor(np.vstack([np.hstack([rows[i],rows[i+1]]) for i in range(0,8,2)]+[np.hstack([rows[8],np.zeros_like(rows[8])])]),cv2.COLOR_RGB2BGR))
