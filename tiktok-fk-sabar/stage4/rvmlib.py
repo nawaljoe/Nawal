@@ -14,3 +14,12 @@ def matte(frames,state=None):
         r=sess.run(None,{'src':x,'r1i':st[0],'r2i':st[1],'r3i':st[2],'r4i':st[3]})
         st=list(r[2:6]); out.append(r[1][0,0])
     return out,st
+
+def matte_fg(frames,state=None):
+    """sama seperti matte() tetapi juga pulangkan anggaran warna latar depan (fgr) untuk buang kesan warna dinding di tepi."""
+    st=state or init_state(); al=[];fg=[]
+    for f in frames:
+        x=(f.astype(np.float32)/255).transpose(2,0,1)[None]
+        r=sess.run(None,{'src':x,'r1i':st[0],'r2i':st[1],'r3i':st[2],'r4i':st[3]})
+        st=list(r[2:6]); al.append(r[1][0,0]); fg.append(r[0][0].transpose(1,2,0))
+    return al,fg,st

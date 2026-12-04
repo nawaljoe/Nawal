@@ -50,19 +50,15 @@ CFADE=np.ones(607,np.float32); CFADE[:70]=np.linspace(0,1,70); CFADE[-170:]=np.l
 GRAD=np.ones(1920,np.float32); GRAD[1100:]=np.linspace(1,0.55,820)
 CTOP=225
 def smooth(x): x=min(max(x,0.0),1.0); return x*x*(3-2*x)
+_yy=np.linspace(0,1,H,dtype=np.float32)[:,None,None]
+_top=np.array([0.075,0.050,0.052],np.float32); _mid=np.array([0.155,0.105,0.095],np.float32); _bot=np.array([0.045,0.035,0.038],np.float32)
+_grad=np.where(_yy<0.45,_top+(_mid-_top)*(_yy/0.45),_mid+(_bot-_mid)*((_yy-0.45)/0.55))*np.ones((1,W,1),np.float32)
+_gy,_gx=np.mgrid[0:H,0:W]; _glow=np.exp(-(((_gx-540)/520.)**2+((_gy-1000)/700.)**2)*1.6).astype(np.float32)[...,None]
+BASEPLAIN=_grad+_glow*np.array([0.11,0.075,0.05],np.float32)
 def build_base(t,warm):
-    """Latar (Layer 1): klip Zaraa Ken Burns 100->110%, blur ringan, gelap, vignette; transisi blur/gelap 0.5s selepas hook."""
-    k=1.0+0.10*min(t/TOTAL,1.0)
-    cw,ch=int(1080*k),int(607*k)
-    c=cv2.resize(ZF,(cw,ch),interpolation=cv2.INTER_CUBIC)[(ch-607)//2:(ch-607)//2+607,(cw-1080)//2:(cw-1080)//2+1080].astype(np.float32)/255.
-    tr=smooth((t-HOOK)/0.5)
-    sig=lerp(0.0,2.2,tr)
-    if sig>0.05: c=cv2.GaussianBlur(c,(0,0),sig)
-    c=c*lerp(0.92,0.72,tr)*CVIG
-    base=BGFULL.copy()
-    base[CTOP:CTOP+607]=base[CTOP:CTOP+607]*(1-CFADE[:,None,None])+c*CFADE[:,None,None]
-    base*=GRAD[:,None,None]
-    if warm>0: base=np.clip(base*np.array([1+0.35*warm,1+0.22*warm,1+0.02*warm],np.float32)+0.05*warm,0,1)
+    """Latar bersih selepas hook (tiada klip drama): gradient gelap + cahaya hangat lembut di belakang ustazah; hangat & cerah di penutup."""
+    base=BASEPLAIN.copy()
+    if warm>0: base=np.clip(base*np.array([1+1.1*warm,1+0.8*warm,1+0.35*warm],np.float32)+0.05*warm,0,1)
     return base
 # ---------- Ustazah: zum smooth, berpijak di bawah-tengah ----------
 def zoom_for(t):
@@ -78,7 +74,9 @@ def zoom_for(t):
     if n=='S4b': return lerp(1.00,1.08,ease(u/d))
     return 1.0
 DROP=40
+ZBASE=1.15
 def place_ustazah(img,alpha,z):
+    z=z*ZBASE
     M=np.float32([[z,0,540-z*540],[0,z,1920-z*1920+DROP]])
     return (cv2.warpAffine(img,M,(W,H),flags=cv2.INTER_CUBIC),cv2.warpAffine(alpha,M,(W,H),flags=cv2.INTER_CUBIC),
             cv2.warpAffine(DM,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=1))

@@ -7,11 +7,14 @@ SEGD={s['name']:s for s in TL}
 FLASH_T0=src_to_out('S4a',89.02)       # pada "penderaan fizikal"
 def mask_clean(a):
     a=np.clip(a,0,1); a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3),np.uint8)),(0,0),1.2); return a
-def grab(ts,warm_n=15):
-    fr=read_frames(SRC,max(ts-warm_n/30,0),warm_n+1); al,_=matte(fr)
-    a=mask_clean(cv2.resize(al[-1],(W,H),interpolation=cv2.INTER_CUBIC))
-    s=cv2.resize(fr[-1],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255.
-    return s,a
+from rvmlib import matte_fg
+from refine import Refiner
+def grab(ts,warm_n=18):
+    fr=read_frames(SRC,max(ts-warm_n/30,0),warm_n+1); al,fg,_=matte_fg(fr); R=Refiner()
+    for i in range(len(fr)):
+        s=cv2.resize(fr[i],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255.
+        a,f=R(s,al[i],fg[i])
+    return f,a
 def warm_at(t):
     s=SEGD['S7']
     return smooth((t-s['o0'])/((s['o1']-s['o0'])*0.85)) if t>=s['o0'] else 0.0
@@ -34,7 +37,7 @@ def render_frame(t,src,alpha,corr,seed=0,guides=False):
         base=build_base(t,warm); z=zoom_for(t)
         s2,a2,dm=place_ustazah(corr(src),alpha,z)
         img=cinematic(compose_ustazah(base,s2,a2,dm),warm=warm*0.6,seed=seed)
-        if FLASH_T0<=t<FLASH_T0+1.0:     # flash klip tampar 1s, slow-mo 50%, gelap, tanpa audio
+        if False:     # flash klip tampar 1s, slow-mo 50%, gelap, tanpa audio
             u=(t-FLASH_T0); k=min(u/0.08,1,(1.0-u)/0.08); f=flash_frame(u)
             img=img*(1-k)+f*k
         ts=out_to_src(t)
