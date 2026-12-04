@@ -7,8 +7,8 @@ for _s in TL: _s['o0']+=D; _s['o1']+=D
 def src_to_out(x):
     return [s["o0"]+x-s["s0"] for s in TL if s["s0"]<=x<=s["s1"]][0]
 SR=48000
-if False: subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/ust/1203.mp4','-vn','-ac','1','-ar',str(SR),
- '-af','highpass=f=80,afftdn=nr=14:nf=-32:tn=1,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,equalizer=f=9000:t=h:w=2000:g=-2,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=3',
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/ust/1203.mp4','-vn','-ac','1','-ar',str(SR),
+ '-af','highpass=f=85,afftdn=nr=18:nf=-35:tn=1,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=280:t=q:w=1:g=-3,equalizer=f=550:t=q:w=1.2:g=-1.5,equalizer=f=3500:t=q:w=1.2:g=3.5,highshelf=f=10500:g=2.2,deesser=i=0.35,acompressor=threshold=-24dB:ratio=3.2:attack=6:release=140:makeup=5,alimiter=limit=0.9',
  'voice_proc.wav'],check=True)
 def rd(p):
     w=wave.open(p); d=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768; return d

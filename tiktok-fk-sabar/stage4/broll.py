@@ -4,7 +4,9 @@ from lib4 import *
 from render4 import active_caption
 EP='/tmp/ep/ep.mp4'
 # (mula_out, tamat_out, masa_sumber_episod, fokus_x)
-WIN=[(12.4,14.5,539.0),(25.3,27.4,590.6),(30.2,32.2,580.0),(38.8,40.9,566.0),(50.6,52.1,547.0),(65.4,67.3,563.0)]
+WIN=[(6.55,7.55,535.0),(10.05,11.05,531.0),(12.4,14.5,539.0),(15.55,16.55,581.0),(20.4,21.5,561.0),(22.55,23.55,545.0),
+ (25.3,27.4,590.6),(30.2,32.2,580.0),(38.8,40.9,566.0),(45.55,46.55,560.0),(50.6,52.1,547.0),(57.55,58.45,568.0),
+ (65.4,67.3,563.0),(71.05,71.95,552.0),(75.05,75.95,562.0)]
 def still(ts):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(ts),'-i',EP,'-frames:v','1','/tmp/ep/_s.png'],check=True)
     f=cv2.imread('/tmp/ep/_s.png')[438:842,0:720].copy()
@@ -47,6 +49,11 @@ def make(base,t,k,wi):
     out[y0:y0+chp,x0:x0+cwp]=out[y0:y0+chp,x0:x0+cwp]*(1-rm[...,None])+ci*rm[...,None]
     return base*(1-k)+out*k
 def decorate(img,t):
+    sg=seg_at(t); ts=sg['s0']+(t-sg['o0'])
+    if sg['name']=='S3b': blit(img,'t_sabar',1.0)
+    if sg['name']=='S5' and 112.0<=ts<117.5: blit(img,'t_zalim',1.0)
+    if sg['name']=='S7': blit(img,'t_help',1.0)
+    if sg['name']=='S6' and 142.72<=ts<144.9: blit(img,'arab',1.0)
     c=active_caption(t)
     if c and c[0] is not None:
         i,u=c; blit(img,f'cap{i:02d}',0.92+0.08*min(u/0.1,1),1.0)
