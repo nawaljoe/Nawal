@@ -1,16 +1,23 @@
-CUT LIST (sumber -> video akhir)
-Hook: episod 'Suamiku Anak Mak' ep7 part4 588.0-591.5s (+audio asal) -> 0.00-3.50s; tamparan ~2.65s
-Freeze reaksi Zara (latar kabur) + soalan ustazah: 1203.mp4 23.00-25.52s -> 3.50-6.10s
-Glitch TV + beep (klip rujukan) 0-1.05s -> 6.10-7.15s
-S2: 1203.mp4 78.12-83.70s -> 7.15-12.73s
-S3a: 1203.mp4 40.70-46.77s -> 12.73-18.80s
-S3b: 1203.mp4 63.60-69.93s -> 18.80-25.13s
-S4a: 1203.mp4 85.95-92.45s -> 25.13-31.63s
-S4b: 1203.mp4 96.24-105.60s -> 31.63-40.99s
-S5: 1203.mp4 108.70-123.00s -> 40.99-55.29s
-S6: 1203.mp4 134.65-152.50s -> 55.29-73.14s
-S7: 1203.mp4 177.10-184.30s -> 73.14-80.34s
-Grafik teks (ustazah dikaburkan): 15.25-17.35, 28.15-30.25, 33.05-35.05, 41.65-43.75, 68.25-70.15s
-Nama & jawatan: 7.45-12.55s
-Soundtrack: seruling 'Selesa' (0.6x) 7.15s-akhir bahagian ustazah
-Outro FK_OUTRO.mp4 0-10s -> 79.85-89.85s (crossfade 0.5s)
+SENARAI POTONGAN (garis masa video akhir)
+
+0.00-5.40   HOOK: klip drama 'Suamiku Anak Mak' (ep. 588.0-593.4s) hingga reaksi sedih Zara, freeze di akhir
+5.40-8.00   FREEZE reaksi Zara (kabur+gelap) + ustazah bertanya: 'apa beza sabar dengan dizalimi' (1203.mp4 23.0-25.45s)
+8.00-9.05   Glitch TV + beep
+
+9.05-30.57   USTAZAH (latar asal dikaburkan) sumber 0.00-21.52s
+30.57-56.97   USTAZAH (latar asal dikaburkan) sumber 21.96-48.36s
+56.97-88.73   USTAZAH (latar asal dikaburkan) sumber 49.10-80.86s
+88.73-91.59   USTAZAH (latar asal dikaburkan) sumber 81.38-84.24s
+91.59-114.31   USTAZAH (latar asal dikaburkan) sumber 85.60-108.32s
+114.31-190.31   USTAZAH (latar asal dikaburkan) sumber 108.94-184.94s
+
+GRAFIK (hanya ketika ustazah menunduk):
+15.35-18.35   5s
+29.65-32.91   vs
+48.91-50.81   emosi
+51.41-53.81   melulu
+87.97-89.75   biar
+114.31-115.67   kahwin
+174.47-176.07   galak
+
+189.81-199.80   OUTRO FK_OUTRO.mp4 (silang pudar 0.5s)

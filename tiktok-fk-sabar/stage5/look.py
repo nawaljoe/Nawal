@@ -16,12 +16,7 @@ def aware_blur(src,alpha,sig=15.0,sc=4):
     m=smooth(d,0.02,0.25); out=out*m+full*(1-m)
     return np.clip(cv2.resize(out,(W,H),interpolation=cv2.INTER_CUBIC),0,1)
 def grade_bg(b):
-    l=lum(b)[...,None]; b=l+(b-l)*0.88                 # kurangkan ketepuan sedikit
-    hi=np.clip(l-0.72,0,1)/0.28                       # sorotan tingkap -> bokeh bersinar
-    b=b*1.0+0.05*hi*np.array([1.0,0.95,0.86],np.float32)
-    b=b*np.array([1.015,1.0,0.975],np.float32)         # hangat lembut
-    b=b*0.66                                           # latar digelapkan (subjek kekal terang)
-    return np.clip(b,0,1)
+    return np.clip(b,0,1)          # latar: kabur sahaja, kecerahan/warna asal tidak diubah
 def grade_subject(f,alpha,gain=1.0):
     m=np.clip(alpha,0,1)
     f=f*np.array([1.025,1.0,0.97],np.float32)*1.045

@@ -56,10 +56,10 @@ def render_chunk(n0,n1,out):
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='--chunk':
         render_chunk(int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]); sys.exit(0)
-    CH=150; N0=int(round(T0*FPS)); N1=int(round(TOTAL*FPS)); os.makedirs('chunks3',exist_ok=True)
+    CH=150; N0=int(round(T0*FPS)); N1=int(round(TOTAL*FPS)); os.makedirs('chunks4',exist_ok=True)
     a=N0; k=0
     while a<N1:
-        b=min(a+CH,N1); f=f'chunks3/c{k:02d}.mp4'
+        b=min(a+CH,N1); f=f'chunks4/c{k:02d}.mp4'
         if not os.path.exists(f.replace('.mp4','.done')):
             for tr in range(4):
                 try:
