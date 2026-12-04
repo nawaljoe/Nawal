@@ -1,0 +1,11 @@
+CUT LIST (sumber -> video akhir)
+Hook: klip drama 'Suamiku Anak Mak' (TikTok, klip 587.9s+) 0.00-4.30s (freeze + teks pada 3.50s)
+S2: 1203.mp4 78.12-83.70s -> 4.30-9.88s
+S3a: 1203.mp4 40.70-46.77s -> 9.88-15.95s
+S3b: 1203.mp4 63.60-69.93s -> 15.95-22.28s
+S4a: 1203.mp4 85.95-92.45s -> 22.28-28.78s
+S4b: 1203.mp4 96.24-105.60s -> 28.78-38.14s
+S5: 1203.mp4 108.70-123.00s -> 38.14-52.44s
+S6: 1203.mp4 134.65-152.50s -> 52.44-70.29s
+S7: 1203.mp4 177.10-184.30s -> 70.29-77.49s
+Outro FK_OUTRO.mp4 0-10s -> 76.99-86.99s (crossfade 0.5s)
