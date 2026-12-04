@@ -5,7 +5,7 @@ KEY=np.exp(-(((_xx-180)/620.)**2+((_yy-620)/760.)**2)/2).astype(np.float32)[...,
 VIGN=(1-0.16*np.clip(np.sqrt(((_xx-540)/560.)**2+((_yy-940)/1050.)**2)-0.45,0,1)**1.3).astype(np.float32)[...,None]
 def smooth(x,lo,hi): t=np.clip((x-lo)/(hi-lo),0,1); return t*t*(3-2*t)
 def lum(x): return x@np.array([.2126,.7152,.0722],np.float32)
-def aware_blur(src,alpha,sig=9.0,sc=4):
+def aware_blur(src,alpha,sig=15.0,sc=4):
     """kaburan latar peka-matte: piksel subjek tidak 'berdarah' ke latar"""
     w=1-np.clip(cv2.dilate(alpha,np.ones((25,25),np.uint8)),0,1); w=cv2.GaussianBlur(w,(0,0),6)
     s=cv2.resize(src*w[...,None],(W//sc,H//sc),interpolation=cv2.INTER_AREA); ws=cv2.resize(w,(W//sc,H//sc),interpolation=cv2.INTER_AREA)
@@ -18,8 +18,9 @@ def aware_blur(src,alpha,sig=9.0,sc=4):
 def grade_bg(b):
     l=lum(b)[...,None]; b=l+(b-l)*0.88                 # kurangkan ketepuan sedikit
     hi=np.clip(l-0.72,0,1)/0.28                       # sorotan tingkap -> bokeh bersinar
-    b=b*1.05+0.015+0.10*hi*np.array([1.0,0.95,0.86],np.float32)
+    b=b*1.0+0.05*hi*np.array([1.0,0.95,0.86],np.float32)
     b=b*np.array([1.015,1.0,0.975],np.float32)         # hangat lembut
+    b=b*0.50                                           # latar digelapkan (subjek kekal terang)
     return np.clip(b,0,1)
 def grade_subject(f,alpha,gain=1.0):
     m=np.clip(alpha,0,1)
