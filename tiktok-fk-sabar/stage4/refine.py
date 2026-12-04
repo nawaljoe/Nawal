@@ -31,6 +31,12 @@ class Refiner:
         """src: float RGB 1080x1920; alpha_lo/fgr_lo: keluaran RVM 720x1280. Pulang (alpha_halus, warna_fg)."""
         a=cv2.resize(alpha_lo,(W,H),interpolation=cv2.INTER_CUBIC); a=np.clip(a,0,1)
         g=cv2.cvtColor(src,cv2.COLOR_RGB2GRAY)
+        # isi lubang tudung sisi leher kiri (RVM hilang tudung kelabu di atas dinding cerah)
+        m=(a>0.3).astype(np.uint8)
+        cl=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(81,81)))
+        reg=np.zeros((H,W),np.float32); reg[700:1150,300:640]=1; reg=cv2.GaussianBlur(reg,(0,0),15)
+        add=cv2.GaussianBlur(((cl>0)&(m==0)).astype(np.float32),(0,0),3)*reg
+        a=np.maximum(a,add)
         # guided filter pada 1/2 skala (laju), kemudian naik semula
         h2,w2=H//2,W//2
         af=guided(cv2.resize(g,(w2,h2),interpolation=cv2.INTER_AREA),cv2.resize(a,(w2,h2),interpolation=cv2.INTER_AREA),6,2e-4)
