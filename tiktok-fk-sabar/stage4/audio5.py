@@ -17,6 +17,13 @@ for s in TL:
     a=v[int(s['s0']*SR):int(s['s1']*SR)].copy()
     a[:FD]*=np.linspace(0,1,FD); a[-FD:]*=np.linspace(1,0,FD)
     i=int(s['o0']*SR); out[i:i+len(a)]+=a
+# audio hook dari episod asal (suara pelakon), 588.0-591.5s
+subprocess.run(['ffmpeg','-y','-loglevel','error','-ss','588.0','-t','3.5','-i','/tmp/ep/ep.mp4','-vn','-ac','1','-ar',str(SR),'-af','highpass=f=70','hook_ep.wav'],check=True)
+hk=rd('hook_ep.wav')
+ref=np.sqrt(np.mean(out[int(50*SR):int(60*SR)]**2))+1e-9   # aras purata suara ustazah
+hk=hk*(ref/(np.sqrt(np.mean(hk**2))+1e-9))*1.0
+F=int(0.02*SR); hk[:F]*=np.linspace(0,1,F); hk[-F:]*=np.linspace(1,0,F)
+out[:len(hk)]+=hk
 voice=out.copy()
 out[:]=0
 def env(n,att,dec,sr=SR):
@@ -39,8 +46,8 @@ def whoosh(dur=0.7,up=True,g=0.5):
         c=300*(2**(k*0.9)); w=lfilter(*butter(2,[c/(SR/2),min(c*1.6,SR/2-1)/(SR/2)],'band'),nz)
         sweep=np.exp(-((t-(0.65 if up else 0.35))**2)/(2*0.2**2)); y+=w*sweep*(1/(k+1)**0.3)
     y*=np.sin(np.pi*np.clip(t,0,1))**1.5; return y/np.abs(y).max()*g
-put(whoosh(0.5,True,0.35),0.0)
-put(slap(),FREEZE0-0.02)
+put(whoosh(0.4,True,0.18),0.0)
+put(slap()*0.8,2.62)
 put(bass(55,1.6,0.85),FREEZE0)
 put(whoosh(0.6,True,0.45),HOOK-0.45)
 put(bass(50,1.5,0.8),src_to_out(ISLAM_T)-0.03)
