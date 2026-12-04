@@ -106,3 +106,20 @@ def masjid(cv,c,s,col=NAVY):
         cv.rrect(x+dx-6*s,y-10*s,x+dx+6*s,y+52*s,2*s,col,255)
         cv.poly([(x+dx-8*s,y-10*s),(x+dx+8*s,y-10*s),(x+dx,y-32*s)],col)
         cv.circ((x+dx,y-36*s),3*s,YEL,-1)
+
+_HM={}
+def doa(cv,c,s,col=NAVY):
+    """tangan menadah doa (siluet dari rujukan pengguna) + bintang"""
+    x,y=c
+    w=int(112*s); 
+    if w<4: return
+    if w not in _HM:
+        m=cv2.imread('/tmp/claude-0/s/163973637040/scratchpad/work/ref/hands_mask.png',0)
+        h=max(int(w*m.shape[0]/m.shape[1]),2); _HM[w]=cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA)
+    m=_HM[w]; h=m.shape[0]; x0=int(x-w/2); y0=int(y-h/2+4*s)
+    X0,Y0=max(x0,0),max(y0,0); X1,Y1=min(x0+w,W),min(y0+h,H)
+    if X1<=X0 or Y1<=Y0: return
+    mm=m[Y0-y0:Y1-y0,X0-x0:X1-x0]; reg=cv.im[Y0:Y1,X0:X1]
+    a=np.maximum(reg[...,3],mm)
+    for k in range(3): reg[...,k]=np.where(mm>0,col[k],reg[...,k])
+    reg[...,3]=a

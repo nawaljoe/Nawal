@@ -20,7 +20,7 @@ def grade_bg(b):
     hi=np.clip(l-0.72,0,1)/0.28                       # sorotan tingkap -> bokeh bersinar
     b=b*1.0+0.05*hi*np.array([1.0,0.95,0.86],np.float32)
     b=b*np.array([1.015,1.0,0.975],np.float32)         # hangat lembut
-    b=b*0.50                                           # latar digelapkan (subjek kekal terang)
+    b=b*0.66                                           # latar digelapkan (subjek kekal terang)
     return np.clip(b,0,1)
 def grade_subject(f,alpha,gain=1.0):
     m=np.clip(alpha,0,1)

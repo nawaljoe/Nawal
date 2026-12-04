@@ -41,7 +41,7 @@ def render_chunk(n0,n1,out):
     st=time.time(); n=n0
     while n<n1:
         t=n/FPS
-        sg=[s for s in TL if s['o0']-1e-6<=t<s['o1']][0]
+        sg=[s for s in TL if round(s['o0']*FPS)<=n<round(s['o1']*FPS)][0]
         a=max(n,int(round(sg['o0']*FPS))); b=min(n1,int(round(sg['o1']*FPS)))
         ts=sg['s0']+(a/FPS-sg['o0'])
         warm=read_frames(SRC,max(ts-18/FPS,0),18); _,_,state=matte_fg(warm); R=Refiner()
@@ -54,11 +54,18 @@ def render_chunk(n0,n1,out):
         n=b; print(f"{out} {n}/{n1} ({time.time()-st:.0f}s)",flush=True)
     p.stdin.close(); p.wait()
 if __name__=='__main__':
-    CH=600; N0=int(round(T0*FPS)); N1=int(round(TOTAL*FPS)); os.makedirs('chunks',exist_ok=True)
+    if len(sys.argv)>1 and sys.argv[1]=='--chunk':
+        render_chunk(int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]); sys.exit(0)
+    CH=150; N0=int(round(T0*FPS)); N1=int(round(TOTAL*FPS)); os.makedirs('chunks3',exist_ok=True)
     a=N0; k=0
     while a<N1:
-        b=min(a+CH,N1); f=f'chunks/c{k:02d}.mp4'
+        b=min(a+CH,N1); f=f'chunks3/c{k:02d}.mp4'
         if not os.path.exists(f.replace('.mp4','.done')):
-            render_chunk(a,b,f); open(f.replace('.mp4','.done'),'w').write('ok')
+            for tr in range(4):
+                try:
+                    subprocess.run([sys.executable,'story_base.py','--chunk',str(a),str(b),f],timeout=700,check=True); break
+                except Exception as e: print('RETRY',f,tr,e,flush=True)
+            else: raise SystemExit('FAILED '+f)
+            open(f.replace('.mp4','.done'),'w').write('ok')
         a=b; k+=1
     print('ALLDONE')

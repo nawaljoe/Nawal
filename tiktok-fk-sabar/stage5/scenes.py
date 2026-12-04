@@ -37,7 +37,7 @@ def panel(L,t,h=720,cy=860,w=900):
 def sc_5s(t,d):
     L=Layer(); panel(L,t,h=560,cy=860)
     sc,al=pop(t,0.25); L.sprite('t5s',540,665,sc,al)
-    xs=[195,367,540,713,885]; icons=[masjid,hourglass,syukur,smiley,hands]; labs=['solat','sabar','syukur','senyum','sentuhan']
+    xs=[195,367,540,713,885]; icons=[masjid,hourglass,doa,smiley,hands]; labs=['solat','sabar','syukur','senyum','sentuhan']
     for i,(x,ic,lb) in enumerate(zip(xs,icons,labs)):
         t0=cue('5s',i,0.9+i*max((d-1.6)/5,0.3))
         sc,al=pop(t,t0,0.4)
