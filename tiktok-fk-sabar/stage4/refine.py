@@ -7,6 +7,26 @@ def guided(I,p,r,eps):
 def smoothstep(x,lo,hi): t=np.clip((x-lo)/(hi-lo),0,1); return t*t*(3-2*t)
 class Refiner:
     def __init__(s): s.prev=None; s.prev_gray=None
+    def _edge_fix(s,src,af):
+        H,W=af.shape
+        # jalur tepi (~28px kedua-dua sisi kontur) pada skala separa untuk laju
+        m=(af>0.5).astype(np.uint8); k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(57,57))
+        band=((cv2.dilate(m,k)-cv2.erode(m,k))>0).astype(np.float32); band=cv2.GaussianBlur(band,(0,0),6)
+        hsv=cv2.cvtColor(np.clip(src*255,0,255).astype(np.uint8),cv2.COLOR_RGB2HSV).astype(np.float32)
+        S,V=hsv[...,1]/255.,hsv[...,2]/255.
+        # (1) belakang kerusi hitam: gelap + neutral (baju biru gelap tepu tinggi, jadi dikekalkan)
+        chair=smoothstep(0.26-V,0.0,0.12)*smoothstep(0.55-S,0.0,0.25)
+        mh=cv2.resize(m,(W//2,H//2),interpolation=cv2.INTER_NEAREST); kh=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(81,81))
+        wide=((cv2.dilate(mh,kh)-cv2.erode(mh,kh))>0).astype(np.float32); wide=cv2.resize(cv2.GaussianBlur(wide,(0,0),8),(W,H),interpolation=cv2.INTER_LINEAR)
+        chair=cv2.GaussianBlur(chair,(0,0),1.5)
+        af=af*(1-0.98*chair*wide)
+        # (2) licinkan kontur hanya di kawasan bukan-kulit (tudung/lengan baju), jari dikekalkan
+        ycc=cv2.cvtColor(np.clip(src*255,0,255).astype(np.uint8),cv2.COLOR_RGB2YCrCb)
+        skin=((ycc[...,1]>135)&(ycc[...,1]<175)&(ycc[...,2]>80)&(ycc[...,2]<125)).astype(np.float32)
+        skin=cv2.GaussianBlur(cv2.dilate(skin,np.ones((25,25),np.uint8)),(0,0),8)
+        sm=cv2.GaussianBlur(af,(0,0),4.0); sm=smoothstep(sm,0.28,0.72)
+        w=band*(1-skin)
+        return af*(1-w)+sm*w
     def __call__(s,src,alpha_lo,fgr_lo,W=1080,H=1920):
         """src: float RGB 1080x1920; alpha_lo/fgr_lo: keluaran RVM 720x1280. Pulang (alpha_halus, warna_fg)."""
         a=cv2.resize(alpha_lo,(W,H),interpolation=cv2.INTER_CUBIC); a=np.clip(a,0,1)
@@ -16,7 +36,9 @@ class Refiner:
         af=guided(cv2.resize(g,(w2,h2),interpolation=cv2.INTER_AREA),cv2.resize(a,(w2,h2),interpolation=cv2.INTER_AREA),6,2e-4)
         af=np.clip(cv2.resize(af,(W,H),interpolation=cv2.INTER_CUBIC),0,1)
         # buang 'halo': mampatkan jalur separa lut sinar ke arah dalam, kemudian lembutkan
-        af=smoothstep(af,0.10,0.92); af=cv2.GaussianBlur(af,(0,0),1.1)
+        af=smoothstep(af,0.10,0.92)
+        af=s._edge_fix(src,af)
+        af=cv2.GaussianBlur(af,(0,0),1.1)
         # penstabilan masa: kawasan yang tak bergerak dipurata dengan frame lepas (kurang kelip di tepi tudung)
         if s.prev is not None:
             diff=cv2.GaussianBlur(np.abs(g-s.prev_gray),(0,0),3); w=np.clip(1-diff/0.04,0,1)*0.55

@@ -10,7 +10,8 @@ REF=ZF.astype(np.float32)/255.
 def ease(x): x=min(max(x,0.0),1.0); return 0.5-0.5*math.cos(math.pi*x)
 def lerp(a,b,t): return a+(b-a)*t
 # ---------- Garis masa (sumber 1203.mp4 -> video akhir) ----------
-HOOK=2.0
+HOOK=4.3
+FREEZE0=HOOK-0.8
 ISLAM_T=82.45   # dikemas kini dari perkataan 'Islam' (Whisper) dalam 'Tapi Islam tak ajar macam tu'
 SEGS=[  # nama, src0, src1
  ('S2',78.12,83.70),('S3a',40.70,46.77),('S3b',63.60,69.93),('S4a',85.95,92.45),('S4b',96.24,105.60),
@@ -85,7 +86,7 @@ def compose_ustazah(base,s2,a2,dm):
     sh=cv2.GaussianBlur(np.roll(A,14,axis=0),(0,0),20)*0.6
     return s2*A[...,None]+base*(1-sh[...,None])*(1-A[...,None])
 # ---------- Hook / flash (klip tampar, crop 9:16 'A') ----------
-CLIP='/tmp/claude-0/s/163973637040/scratchpad/work/D1b_clean_native.mp4'; CLIP0=589.9
+CLIP='/tmp/claude-0/s/163973637040/scratchpad/work/D1c_lead_clean.mp4'; CLIP0=587.9
 _cap=None
 def clip_frame(src_t):
     global _cap
@@ -97,12 +98,18 @@ def crop_916(img,cx,zoom=1.0,cy=None):
     M=np.float32([[W/cw,0,-(cx-cw/2)*W/cw],[0,H/ch,-(cy-ch/2)*H/ch]])
     out=cv2.warpAffine(img,M,(W,H),flags=cv2.INTER_CUBIC)
     bl=cv2.GaussianBlur(out,(0,0),2.0); return np.clip(out+0.55*(out-bl),0,1)
+def crop_top(img,cx,zoom):
+    """crop 9:16 selaras ke atas (buang jalur sari kata di bawah klip); zoom 1.22 => tinggi 330px dari 404px"""
+    h=img.shape[0]; return crop_916(img,cx,zoom,cy=h/zoom/2)
+def hook_cx(t):
+    # 0-1.1s Zara bercakap | 1.1s kamera potong ke Haris | ~3.05s kamera potong ke Zara berpaling
+    if t<1.1: return 270
+    if t<3.05: return 255+55*ease((t-1.5)/1.3)
+    return 400+35*ease((t-3.05)/0.45)
 def hook_frame(t):
-    if t<1.2:
-        # 0-0.72s: Haris (kamera potong ke Zaraa pada ~591.05s); selepas itu ikut Zaraa
-        cx=270+60*ease((t-0.25)/0.45) if t<0.72 else 395+40*ease((t-0.72)/0.48)
-        return crop_916(clip_frame(590.3+t),cx,lerp(1.0,1.05,t/1.2))
-    u=(t-1.2)/0.8; f=crop_916(ZF.astype(np.float32)/255.,410,lerp(1.12,1.24,ease(u)),cy=192)
+    if t<FREEZE0:
+        return crop_top(clip_frame(588.0+t),hook_cx(t),lerp(1.22,1.30,t/FREEZE0))
+    u=(t-FREEZE0)/0.8; f=crop_916(ZF.astype(np.float32)/255.,410,lerp(1.12,1.24,ease(u)),cy=192)
     g=f.mean(2,keepdims=True); f=g+(f-g)*0.85          # desaturate sikit
     return f*0.80                                      # gelapkan 20%
 def flash_frame(u):

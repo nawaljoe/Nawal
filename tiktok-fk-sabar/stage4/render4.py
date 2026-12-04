@@ -27,10 +27,10 @@ def active_caption(t):
 def render_frame(t,src,alpha,corr,seed=0,guides=False):
     if t<HOOK:
         img=hook_frame(t).astype(np.float32)
-        if t>=1.2:
+        if t>=FREEZE0:
             img=cinematic(img,0,seed,grain=0.008,vig=0.15)
-            blit(img,'hook',pop_scale(t-1.2))
-            if t<1.27: img=np.clip(img+0.55*(1-(t-1.2)/0.07),0,1)      # kilat putih ketika "bass hit"
+            blit(img,'hook',pop_scale(t-FREEZE0))
+            if t<FREEZE0+0.07: img=np.clip(img+0.55*(1-(t-FREEZE0)/0.07),0,1)      # kilat putih ketika "bass hit"
         else: img=cinematic(img,0,seed,grain=0.008,vig=0.15)
     else:
         s=seg_at(t); warm=warm_at(t)
