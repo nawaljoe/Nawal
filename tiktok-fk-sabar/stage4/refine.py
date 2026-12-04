@@ -25,6 +25,10 @@ class Refiner:
         skin=((ycc[...,1]>135)&(ycc[...,1]<175)&(ycc[...,2]>80)&(ycc[...,2]<125)).astype(np.float32)
         skin=cv2.GaussianBlur(cv2.dilate(skin,np.ones((25,25),np.uint8)),(0,0),8)
         sm=cv2.GaussianBlur(af,(0,0),4.0); sm=smoothstep(sm,0.28,0.72)
+        # sebelah kiri (lengan/tudung): kontur dilicinkan lebih kuat
+        L=np.clip((660-np.arange(W,dtype=np.float32))/120,0,1)[None,:]
+        sm2=cv2.GaussianBlur(af,(0,0),10.0); sm2=smoothstep(sm2,0.38,0.62)
+        sm=sm*(1-L)+sm2*L
         w=band*(1-skin)
         return af*(1-w)+sm*w
     def __call__(s,src,alpha_lo,fgr_lo,W=1080,H=1920):
@@ -47,7 +51,7 @@ class Refiner:
         af=cv2.GaussianBlur(af,(0,0),1.1)
         # penstabilan masa: kawasan yang tak bergerak dipurata dengan frame lepas (kurang kelip di tepi tudung)
         if s.prev is not None:
-            diff=cv2.GaussianBlur(np.abs(g-s.prev_gray),(0,0),3); w=np.clip(1-diff/0.04,0,1)*0.55
+            diff=cv2.GaussianBlur(np.abs(g-s.prev_gray),(0,0),3); w=np.clip(1-diff/0.06,0,1)*0.72
             af=af*(1-w)+s.prev*w
         s.prev=af; s.prev_gray=g
         # warna tepi: gunakan anggaran fgr RVM di jalur separa-lutsinar (buang bleed dinding putih)
