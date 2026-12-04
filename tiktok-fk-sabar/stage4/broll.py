@@ -4,9 +4,7 @@ from lib4 import *
 from render4 import active_caption
 EP='/tmp/ep/ep.mp4'
 # (mula_out, tamat_out, masa_sumber_episod, fokus_x)
-WIN=[(6.55,7.55,'g01'),(10.05,11.05,'g02'),(12.4,14.5,'g03'),(15.55,16.55,'g04'),(20.4,21.5,'g05'),(22.55,23.55,'g06'),
- (25.3,27.4,'g07'),(30.2,32.2,'g08'),(38.8,40.9,'g09'),(45.55,46.55,'g10'),(50.6,52.1,'g11'),(57.55,58.45,'g12'),
- (65.4,67.3,'g13'),(71.05,71.95,'g14')]
+WIN=[(12.4,14.5,'g03'),(25.3,27.4,'g07'),(30.2,32.2,'g08'),(38.8,40.9,'g09'),(65.4,67.3,'g13')]
 def still(ts):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(ts),'-i',EP,'-frames:v','1','/tmp/ep/_s.png'],check=True)
     f=cv2.imread('/tmp/ep/_s.png')[438:842,0:720].copy()
@@ -63,6 +61,10 @@ if __name__=='__main__':
             out=make(base,t,1.0,wi)
             out=decorate(out,t)           # sari kata, kredit, jenama di atas B-roll
             out=base*(1-k)+np.clip(out,0,1)*k
+            f=cv2.cvtColor((np.clip(out,0,1)*255).astype(np.uint8),cv2.COLOR_RGB2BGR)
+        elif 4.6<=t<=9.7:
+            base=cv2.cvtColor(f,cv2.COLOR_BGR2RGB).astype(np.float32)/255.; img=base.copy(); blit(img,'nama',1.0,1.0)
+            k=min(1,(t-4.6)/0.3,(9.7-t)/0.3); k=k*k*(3-2*k); out=base*(1-k)+img*k
             f=cv2.cvtColor((np.clip(out,0,1)*255).astype(np.uint8),cv2.COLOR_RGB2BGR)
         p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait()
