@@ -4,16 +4,15 @@ from lib4 import *
 from render4 import active_caption
 EP='/tmp/ep/ep.mp4'
 # (mula_out, tamat_out, masa_sumber_episod, fokus_x)
-WIN=[(6.55,7.55,535.0),(10.05,11.05,531.0),(12.4,14.5,539.0),(15.55,16.55,581.0),(20.4,21.5,561.0),(22.55,23.55,545.0),
- (25.3,27.4,590.6),(30.2,32.2,580.0),(38.8,40.9,566.0),(45.55,46.55,560.0),(50.6,52.1,547.0),(57.55,58.45,568.0),
- (65.4,67.3,563.0),(71.05,71.95,552.0),(75.05,75.95,562.0)]
+WIN=[(6.55,7.55,'g01'),(10.05,11.05,'g02'),(12.4,14.5,'g03'),(15.55,16.55,'g04'),(20.4,21.5,'g05'),(22.55,23.55,'g06'),
+ (25.3,27.4,'g07'),(30.2,32.2,'g08'),(38.8,40.9,'g09'),(45.55,46.55,'g10'),(50.6,52.1,'g11'),(57.55,58.45,'g12'),
+ (65.4,67.3,'g13'),(71.05,71.95,'g14')]
 def still(ts):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(ts),'-i',EP,'-frames:v','1','/tmp/ep/_s.png'],check=True)
     f=cv2.imread('/tmp/ep/_s.png')[438:842,0:720].copy()
     m=np.zeros(f.shape[:2],np.uint8); m[22:92,580:716]=255; m=cv2.dilate(m,np.ones((5,5),np.uint8))
     f=cv2.inpaint(f,m,4,cv2.INPAINT_TELEA)[0:330]
     return cv2.cvtColor(f,cv2.COLOR_BGR2RGB).astype(np.float32)/255.
-STILLS=[still(w[2]) for w in WIN]
 CW,CH=984,451
 def rr_mask(w,h,r):
     m=np.zeros((h,w),np.float32); cv2.rectangle(m,(r,0),(w-r,h),1,-1); cv2.rectangle(m,(0,r),(w,h-r),1,-1)
@@ -30,23 +29,11 @@ def card_layer(st,u,pop):
     g=im.mean(2,keepdims=True); im=g+(im-g)*0.9; im=np.clip(im*0.96,0,1)
     return im
 def make(base,t,k,wi):
-    """base: bingkai utama (float RGB) ; k: 0..1 kekuatan cutaway"""
-    t0,t1,_=WIN[wi]; u=np.clip((t-t0)/(t1-t0),0,1)
-    bg=cv2.GaussianBlur(base,(0,0),22)*0.38
-    card=card_layer(STILLS[wi],u,1)
-    pop=0.90+0.10*ease(min((t-t0)/0.25,1)) if t>=t0 else 0.90
-    s=pop; cwp,chp=int(CW*s),int(CH*s)
-    ci=cv2.resize(card,(cwp,chp)); rm=cv2.resize(RM,(cwp,chp))
-    cx,cy=540,905; x0,y0=cx-cwp//2,cy-chp//2
-    out=bg.copy()
-    # bayang
-    sh=np.zeros(base.shape[:2],np.float32); sh[y0+14:y0+14+chp,x0:x0+cwp]=rm; sh=cv2.GaussianBlur(sh,(0,0),26)*0.7
-    out*= (1-sh)[...,None]
-    # bingkai putih
-    bd=6; fm=cv2.resize(rr_mask(CW+2*bd*1,CH+2*bd,30),(cwp+int(2*bd*s),chp+int(2*bd*s)))
-    fx,fy=x0-int(bd*s),y0-int(bd*s); fh,fw=fm.shape
-    out[fy:fy+fh,fx:fx+fw]=out[fy:fy+fh,fx:fx+fw]*(1-fm[...,None])+np.array([0.95,0.95,0.93],np.float32)*fm[...,None]
-    out[y0:y0+chp,x0:x0+cwp]=out[y0:y0+chp,x0:x0+cwp]*(1-rm[...,None])+ci*rm[...,None]
+    """video ustazah dikaburkan & digelapkan supaya grafik jelas dilihat"""
+    t0,t1,cid=WIN[wi]
+    bg=cv2.GaussianBlur(base,(0,0),26)*0.42
+    out=bg.copy(); u=t-t0
+    blit(out,cid,pop_scale(u) if u<0.3 else 1.0,1.0)
     return base*(1-k)+out*k
 def decorate(img,t):
     sg=seg_at(t); ts=sg['s0']+(t-sg['o0'])
