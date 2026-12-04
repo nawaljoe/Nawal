@@ -1,11 +1,16 @@
 CUT LIST (sumber -> video akhir)
-Hook: klip drama 'Suamiku Anak Mak' (TikTok, klip 587.9s+) 0.00-4.30s (freeze + teks pada 3.50s)
-S2: 1203.mp4 78.12-83.70s -> 4.30-9.88s
-S3a: 1203.mp4 40.70-46.77s -> 9.88-15.95s
-S3b: 1203.mp4 63.60-69.93s -> 15.95-22.28s
-S4a: 1203.mp4 85.95-92.45s -> 22.28-28.78s
-S4b: 1203.mp4 96.24-105.60s -> 28.78-38.14s
-S5: 1203.mp4 108.70-123.00s -> 38.14-52.44s
-S6: 1203.mp4 134.65-152.50s -> 52.44-70.29s
-S7: 1203.mp4 177.10-184.30s -> 70.29-77.49s
-Outro FK_OUTRO.mp4 0-10s -> 76.99-86.99s (crossfade 0.5s)
+Hook: episod 'Suamiku Anak Mak' ep7 part4 588.0-591.5s (+audio asal) -> 0.00-3.50s; tamparan ~2.65s
+Freeze reaksi Zara (latar kabur) + soalan ustazah: 1203.mp4 23.00-25.52s -> 3.50-6.10s
+Glitch TV + beep (klip rujukan) 0-1.05s -> 6.10-7.15s
+S2: 1203.mp4 78.12-83.70s -> 7.15-12.73s
+S3a: 1203.mp4 40.70-46.77s -> 12.73-18.80s
+S3b: 1203.mp4 63.60-69.93s -> 18.80-25.13s
+S4a: 1203.mp4 85.95-92.45s -> 25.13-31.63s
+S4b: 1203.mp4 96.24-105.60s -> 31.63-40.99s
+S5: 1203.mp4 108.70-123.00s -> 40.99-55.29s
+S6: 1203.mp4 134.65-152.50s -> 55.29-73.14s
+S7: 1203.mp4 177.10-184.30s -> 73.14-80.34s
+Grafik teks (ustazah dikaburkan): 15.25-17.35, 28.15-30.25, 33.05-35.05, 41.65-43.75, 68.25-70.15s
+Nama & jawatan: 7.45-12.55s
+Soundtrack: seruling 'Selesa' (0.6x) 7.15s-akhir bahagian ustazah
+Outro FK_OUTRO.mp4 0-10s -> 79.85-89.85s (crossfade 0.5s)
