@@ -37,7 +37,6 @@ def decorate(img,t):
     sg=seg_at(t); ts=sg['s0']+(t-sg['o0'])
     if sg['name']=='S3b': blit(img,'t_sabar',1.0)
     if sg['name']=='S5' and 112.0<=ts<117.5: blit(img,'t_zalim',1.0)
-    if sg['name']=='S7': blit(img,'t_help',1.0)
     if sg['name']=='S6' and 142.72<=ts<144.9: blit(img,'arab',1.0)
     c=active_caption(t)
     if c and c[0] is not None:
@@ -47,10 +46,13 @@ if __name__=='__main__':
     src='main_silent.mp4'; cap=cv2.VideoCapture(src); n=int(cap.get(7))
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-',
       '-c:v','libx264','-crf','16','-preset','veryfast','-pix_fmt','yuv420p','main_broll.mp4'],stdin=subprocess.PIPE)
-    FD=0.18
+    FD=0.18; S7=cv2.VideoCapture('s7_nohelp.mp4')
     for i in range(n):
         ok,f=cap.read()
         if not ok: break
+        if i>=2109:
+            ok2,f2=S7.read()
+            if ok2: f=f2
         t=i/30.; wi=None
         for j,(a,b,_) in enumerate(WIN):
             if a-FD<=t<=b+FD: wi=j

@@ -43,7 +43,7 @@ def render_frame(t,src,alpha,corr,seed=0,guides=False):
         ts=out_to_src(t)
         if s['name']=='S3b': blit(img,'t_sabar',pop_scale(t-s['o0']))
         if s['name']=='S5' and 112.0<=ts<117.5: blit(img,'t_zalim',pop_scale(ts-112.0))
-        if s['name']=='S7': blit(img,'t_help',pop_scale(t-s['o0']))
+        pass  # t_help dibuang
         if s['name']=='S6' and 142.72<=ts<144.9: blit(img,'arab',pop_scale(ts-142.72))
         c=active_caption(t)
         if c and not (c[0] is None):
