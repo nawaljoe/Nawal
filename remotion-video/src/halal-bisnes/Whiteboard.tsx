@@ -4,9 +4,9 @@
 import React, { useMemo } from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
 
-export const INK = "#14171F";
-export const GOLD = "#C9A24B";
-export const GREEN = "#1F7A4D";
+export const INK = "#F6F3EA";
+export const GOLD = "#F5D56E";
+export const GREEN = "#9FE3B4";
 
 // ---- bentuk asas ----
 const circ = (cx: number, cy: number, r: number) =>
@@ -53,8 +53,9 @@ const measure = (d: string) => {
   return { p, L: p.getTotalLength() };
 };
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const SKIN = "#E9B994";
-const SKIN_D = "#C48F68";
+const HAND_SCALE = 0.62;
+const TIP_X = 64;
+const TIP_Y = 72;
 
 const Hand: React.FC<{ frame: number; timed: Timed[]; titles: Title[]; frames: number }> = ({ frame, timed, titles, frames }) => {
   const meas = useMemo(() => timed.map((t) => measure(t.e.d)), [timed.length]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -123,23 +124,10 @@ const Hand: React.FC<{ frame: number; timed: Timed[]; titles: Title[]; frames: n
   }
   if (!pos) return null;
   const jx = Math.sin(frame * 0.9) * 1.1, jy = Math.cos(frame * 1.3) * 1.1;
+  void col;
   return (
-    <g transform={`translate(${pos[0] + jx} ${pos[1] + jy}) rotate(52) scale(0.9)`} style={{ filter: "drop-shadow(0 12px 12px rgba(0,0,0,0.22))" }}>
-      {/* lengan baju + lengan */}
-      <path d="M300 -46 L470 -58 L470 82 L300 70 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="2" />
-      <path d="M455 -62 L980 -80 L980 110 L455 88 Z" fill="#25345F" />
-      <path d="M455 -62 L455 88" stroke="#1A2547" strokeWidth="8" />
-      {/* pen */}
-      <path d="M0 0 L30 -8 L30 8 Z" fill={col} />
-      <rect x="28" y="-10" width="190" height="20" rx="5" fill="#1B2236" />
-      <rect x="176" y="-10" width="11" height="20" fill="#C9A24B" />
-      {/* tapak tangan */}
-      <path d="M128 -34 C 175 -58 270 -56 312 -22 C 338 8 326 62 280 84 C 220 104 150 78 126 44 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="2.5" />
-      {/* jari telunjuk (atas pen) */}
-      <path d="M62 -26 C 62 -36 160 -42 190 -34 L190 -2 C 150 -2 86 0 66 -4 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="2.5" strokeLinejoin="round" />
-      {/* ibu jari (bawah pen) */}
-      <path d="M84 6 C 84 -2 150 2 186 4 L192 34 C 150 42 100 38 88 28 Z" fill="#EFC3A0" stroke={SKIN_D} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M196 -4 L260 -2 M200 24 L266 26" stroke={SKIN_D} strokeWidth="2" strokeLinecap="round" />
+    <g transform={`translate(${pos[0] + jx} ${pos[1] + jy}) scale(${HAND_SCALE}) translate(${-TIP_X} ${-TIP_Y})`} style={{ filter: "drop-shadow(0 14px 14px rgba(0,0,0,0.35))" }}>
+      <image href={staticFile("halal-bisnes/hand.png")} x="0" y="0" width="600" height="2240" />
     </g>
   );
 };
@@ -170,7 +158,7 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
       { d: `${circ(425, 515, 22)} ${circ(555, 515, 22)}`, w: 1.5 },
       { d: `${rect(450, 390, 50, 50)} M450 410 H500`, w: 1.5, c: GREEN },
       { d: "M650 560 H910 M650 560 V260", w: 2 },
-      { d: `${rect(690, 500, 44, 60)} ${rect(755, 440, 44, 120)} ${rect(820, 370, 44, 190)}`, w: 3, c: GOLD, fill: "rgba(201,162,75,0.35)" },
+      { d: `${rect(690, 500, 44, 60)} ${rect(755, 440, 44, 120)} ${rect(820, 370, 44, 190)}`, w: 3, c: GOLD, fill: "rgba(245,213,110,0.35)" },
       { d: arrow([[675, 470], [760, 395], [815, 410], [905, 290]], 26), w: 3, c: GREEN, sw: 9 },
     ],
     titles: [
@@ -185,8 +173,8 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
       { d: `M75 320 V540 H245 V320 ${rect(130, 420, 70, 120)} ${rect(88, 350, 28, 28)}`, w: 3 },
       { d: arrow([[295, 520], [345, 440], [375, 470], [445, 360]], 24), w: 2.5, c: GREEN, sw: 9 },
       { d: "M530 360 H650 V520 Q650 565 610 565 H570 Q530 565 530 520 Z M560 360 H620", w: 3 },
-      { d: "M585 440 a34 34 0 1 0 28 56 a27 27 0 1 1 -28 -56", w: 2, c: GOLD, fill: "rgba(201,162,75,0.55)" },
-      { d: circ(590, 300, 28), w: 1.5, c: GOLD, fill: "rgba(201,162,75,0.35)" },
+      { d: "M585 440 a34 34 0 1 0 28 56 a27 27 0 1 1 -28 -56", w: 2, c: GOLD, fill: "rgba(245,213,110,0.55)" },
+      { d: circ(590, 300, 28), w: 1.5, c: GOLD, fill: "rgba(245,213,110,0.35)" },
       { d: arrow([[675, 470], [765, 470]]), w: 1.5, c: GOLD },
       { d: `${person(815, 400, 0.9)} ${person(870, 420, 0.8)} ${person(920, 400, 0.9)}`, w: 3 },
     ],
@@ -205,7 +193,7 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
       { d: worker(560, 410), w: 3 },
       { d: arrow([[330, 610], [480, 610], [600, 610]]), w: 1, c: GREEN },
       { d: arrow([[665, 540], [725, 450], [775, 480], [890, 330]], 26), w: 3, c: GREEN, sw: 9 },
-      { d: `${circ(705, 575, 26)} ${circ(775, 575, 26)} ${circ(845, 575, 26)}`, w: 2, c: GOLD, fill: "rgba(201,162,75,0.4)" },
+      { d: `${circ(705, 575, 26)} ${circ(775, 575, 26)} ${circ(845, 575, 26)}`, w: 2, c: GOLD, fill: "rgba(245,213,110,0.4)" },
     ],
     titles: [
       { text: "PELUANG PEKERJAAN", y: 715, size: 58, color: INK, atFrac: 0.35 },
@@ -251,7 +239,10 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
       <defs>
         <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence baseFrequency="0.018" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.72" result="m" />
+          <feComposite in="d" in2="m" operator="in" />
         </filter>
       </defs>
       <g filter="url(#wob)" strokeLinecap="round" strokeLinejoin="round">

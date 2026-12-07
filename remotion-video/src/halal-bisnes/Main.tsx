@@ -57,13 +57,15 @@ const useZoom = () => {
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const H = TL.hook;
+  const H = TL.hook as { f0: number; f1: number; z1F: number; p2F: number; z2F: number };
   if (frame < H.f0 || frame >= H.f1) return null;
-  const inS = spring({ frame, fps, config: { damping: 18, stiffness: 160, mass: 0.7 } });
+  const phase2 = frame >= H.p2F;
+  const t0 = phase2 ? H.p2F : 0;
+  const inS = spring({ frame: frame - t0, fps, config: { damping: 18, stiffness: 160, mass: 0.7 } });
   const out = interpolate(frame, [H.f1 - 4, H.f1], [1, 0], { extrapolateLeft: "clamp" });
-  // "ZAKAT" dihentak ketika perkataan itu disebut
-  const z = spring({ frame: frame - H.zakatF, fps, config: { damping: 9, stiffness: 220, mass: 0.6 } });
-  const zOn = frame >= H.zakatF;
+  const zF = phase2 ? H.z2F : H.z1F;
+  const z = spring({ frame: frame - zF, fps, config: { damping: 9, stiffness: 220, mass: 0.6 } });
+  const zOn = frame >= zF;
   const line = (txt: string, size: number, color = "#fff", extra: React.CSSProperties = {}) => (
     <div
       style={{
@@ -80,18 +82,28 @@ const Hook: React.FC = () => {
       {txt}
     </div>
   );
+  const zakat = (size: number) =>
+    line("ZAKAT", size, zOn ? GOLD : "#fff", {
+      transform: zOn ? `scale(${1 + Math.max(0, 1 - z) * 0.35})` : "scale(0.92)",
+      marginTop: 4,
+      textShadow: zOn ? "0 0 38px rgba(233,196,106,0.55), 0 4px 22px rgba(0,0,0,0.55)" : "0 4px 22px rgba(0,0,0,0.55)",
+    });
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330, opacity: out }}>
-      <div style={{ textAlign: "center", transform: `translateY(${(1 - inS) * 40}px) scale(${0.94 + inS * 0.06})`, opacity: inS }}>
-        {line("HA, BAGI ORANG ISLAM,", 58)}
-        {line("BOLEH BAYAR", 64)}
-        {line("ZAKAT", 150, zOn ? GOLD : "#fff", {
-          transform: zOn ? `scale(${1 + Math.max(0, 1 - z) * 0.35})` : "scale(0.9)",
-          marginTop: 4,
-          textShadow: zOn
-            ? "0 0 38px rgba(233,196,106,0.55), 0 4px 22px rgba(0,0,0,0.55)"
-            : "0 4px 22px rgba(0,0,0,0.55)",
-        })}
+      <div style={{ textAlign: "center", transform: `translateY(${(1 - inS) * 40}px) scale(${0.94 + inS * 0.06})`, opacity: Math.min(1, inS * 1.5) }}>
+        {!phase2 ? (
+          <>
+            {line("BOLEH BAYAR", 84)}
+            {zakat(170)}
+          </>
+        ) : (
+          <>
+            {line("HA, BAGI ORANG ISLAM KAN,", 52)}
+            {line("BOLEH BAYAR", 70)}
+            {zakat(140)}
+            {line("DEKAT SITU", 52)}
+          </>
+        )}
       </div>
     </AbsoluteFill>
   );
@@ -164,15 +176,58 @@ const Subtitles: React.FC = () => {
   );
 };
 
+const Board: React.FC = () => (
+  <AbsoluteFill>
+    {/* bingkai kayu */}
+    <AbsoluteFill
+      style={{
+        background:
+          "repeating-linear-gradient(90deg, rgba(120,70,20,0.10) 0 3px, rgba(255,230,180,0.08) 3px 9px), linear-gradient(135deg,#E8BE84 0%,#D4A062 45%,#E6B87A 100%)",
+      }}
+    />
+    {/* papan hijau */}
+    <div
+      style={{
+        position: "absolute",
+        left: 58,
+        top: 58,
+        right: 58,
+        bottom: 168,
+        background: "radial-gradient(90% 70% at 50% 45%, #356B55 0%, #27553F 55%, #1B3F2F 100%)",
+        boxShadow: "inset 0 10px 30px rgba(0,0,0,0.55), inset 0 0 60px rgba(0,0,0,0.35), 0 0 0 4px rgba(120,80,30,0.65)",
+      }}
+    >
+      {/* kesan padam */}
+      <div style={{ position: "absolute", left: 120, top: 260, width: 620, height: 380, background: "radial-gradient(closest-side, rgba(255,255,255,0.07), transparent)", transform: "rotate(-8deg)" }} />
+      <div style={{ position: "absolute", right: 60, top: 980, width: 560, height: 360, background: "radial-gradient(closest-side, rgba(255,255,255,0.06), transparent)", transform: "rotate(10deg)" }} />
+    </div>
+    {/* rak kapur */}
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        right: 40,
+        bottom: 98,
+        height: 70,
+        borderRadius: 8,
+        background: "linear-gradient(180deg,#F0CC95 0%,#D6A566 60%,#B98448 100%)",
+        boxShadow: "0 8px 18px rgba(0,0,0,0.35)",
+      }}
+    >
+      <div style={{ position: "absolute", right: 120, top: -14, width: 120, height: 18, borderRadius: 4, background: "#F7F4EA", transform: "rotate(-6deg)", boxShadow: "0 3px 5px rgba(0,0,0,0.3)" }} />
+      <div style={{ position: "absolute", right: 250, top: -24, width: 150, height: 30, borderRadius: 4, background: "linear-gradient(180deg,#E8E2D0,#B8B09A)", boxShadow: "0 3px 5px rgba(0,0,0,0.3)" }} />
+    </div>
+  </AbsoluteFill>
+);
+
 export const Scene: React.FC<{ id: string; frames: number }> = ({ id, frames }) => {
   const frame = useCurrentFrame();
   const inA = interpolate(frame, [0, 9], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const outA = interpolate(frame, [frames - 9, frames], [1, 0], { extrapolateLeft: "clamp" });
-  // Whiteboard satu skrin penuh: kertas putih menutup video ustaz (suara ustaz kekal)
   return (
-    <AbsoluteFill style={{ opacity: inA * outA }}>
-      <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 40%, #FFFFFF 0%, #F6F4EE 100%)" }} />
-      <div style={{ position: "absolute", left: 0, top: 440, width: 1080, height: 934 }}>
+    <AbsoluteFill>
+      <Board />
+      <div style={{ position: "absolute", left: 0, top: 420, width: 1080, height: 934, opacity: inA * outA }}>
         <Whiteboard id={id} frames={frames} />
       </div>
     </AbsoluteFill>
