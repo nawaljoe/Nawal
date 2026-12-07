@@ -109,6 +109,43 @@ const Hook: React.FC = () => {
   );
 };
 
+const NameCard: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const N = TL.name;
+  if (frame < N.f0 || frame >= N.f1) return null;
+  const f = frame - N.f0;
+  const inS = spring({ frame: f, fps, config: { damping: 18, stiffness: 140, mass: 0.8 } });
+  const out = interpolate(frame, [N.f1 - 8, N.f1], [1, 0], { extrapolateLeft: "clamp" });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", paddingBottom: 600, paddingLeft: 60, opacity: out }}>
+      <div
+        style={{
+          display: "flex",
+          width: 900,
+          borderRadius: 18,
+          overflow: "hidden",
+          background: "rgba(14,30,63,0.9)",
+          boxShadow: "0 18px 50px rgba(0,0,0,0.45)",
+          transform: `translateX(${(1 - inS) * -140}px)`,
+          opacity: Math.min(1, inS * 1.5),
+        }}
+      >
+        <div style={{ width: 12, background: GOLD }} />
+        <div style={{ padding: "22px 30px 24px" }}>
+          <div style={{ fontFamily: "Sora", fontWeight: 700, fontSize: 44, lineHeight: 1.15, color: "#fff" }}>Mohamad Yusof bin Mahmod</div>
+          <div style={{ fontFamily: "Inter", fontWeight: 600, fontSize: 31, color: GOLD, marginTop: 8 }}>Auditor Syariah</div>
+          <div style={{ fontFamily: "Inter", fontWeight: 500, fontSize: 27, lineHeight: 1.3, color: "rgba(255,255,255,0.92)", marginTop: 4 }}>
+            Unit Penguatkuasaan dan Pemantauan,
+            <br />
+            Bahagian Pengurusan Halal, JAINJ
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const QuestionCard: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -298,6 +335,7 @@ export const HalalBisnes: React.FC = () => {
       {k > 0 && <AbsoluteFill style={{ opacity: k, background: "radial-gradient(ellipse 70% 55% at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.7) 100%)" }} />}
       <Hook />
       <QuestionCard />
+      <NameCard />
       {!inBeep && !inHook && frame < TL.end.f0 && <Subtitles />}
       <EndCard />
       {!inBeep && (

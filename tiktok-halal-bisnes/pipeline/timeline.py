@@ -26,7 +26,7 @@ def in_kept(t):
     return any(s["kind"] == "talk" and s["src0"] - 0.08 <= t < s["src1"] for s in segs)
 
 # ---- subtitle -------------------------------------------------------------------------
-FIX = {"pejilat": "sijil", "petikai": "pertikai", "tercema": "tercemar", "jatuh": "Jabatan", "teruskan": "kami"}
+FIX = {"pejilat": "sijil", "petikai": "pertikai", "tercema": "tercemar", "jatuh": "Jabatan"}
 HL = {"sijil", "halal", "pasaran", "pelanggan", "jualan", "zakat", "pengesahan", "kerja"}
 SKIP = {"aa", "aaa", "haa", "mungkin_x"}
 toks = []
@@ -106,7 +106,7 @@ for k, (sid, a) in enumerate(BOUNDS):
     scenes.append(dict(id=sid, f0=to_frame(a), f1=to_frame(b)))
 block = dict(f0=scenes[0]["f0"], f1=scenes[-1]["f1"])
 # jeda panjang ustaz sebelum ayat/frasa baharu (dikesan daripada tenaga audio): papan disembunyikan, video ustaz disorot
-PAUSES = [(30.78, 31.34), (49.75, 50.45), (54.53, 55.08)]
+PAUSES = []   # pengguna mahu animasi penuh tanpa selingan muka ustaz di tengah
 beats = []
 for a, b in PAUSES:
     f0 = to_frame(a + 0.06); f1 = to_frame(b - 0.06, side="before")
@@ -118,6 +118,7 @@ hook = dict(f0=H1["f0"], f1=H2["f1"], z1F=H1["f0"] + round((26.05 - H1["src0"]) 
             z2F=H2["f0"] + round((28.36 - H2["src0"]) * FPS) - 2)
 beep = dict(f0=BP["f0"], f1=BP["f1"])
 card = dict(f0=ID["f0"], f1=ID["f0"] + 50)
+name = dict(f0=card["f1"] + 4, f1=block["f0"] - 4)
 end_f0 = to_frame(89.70)
 end = dict(f0=end_f0, f1=TOTAL)
 
@@ -147,7 +148,7 @@ for a, b in zip(edges, edges[1:]):
         s0, s1, oy = pat[k % len(pat)]; k += 1
         shots.append(dict(f0=round(a + j * step), f1=round(a + (j + 1) * step), s0=s0, s1=s1, oy=oy))
 
-json.dump(dict(fps=FPS, total=TOTAL, hook=hook, beep=beep, card=card, end=end, scenes=scenes, block=block, beats=beats, cues=out_cues, shots=shots),
+json.dump(dict(fps=FPS, total=TOTAL, hook=hook, beep=beep, card=card, name=name, end=end, scenes=scenes, block=block, beats=beats, cues=out_cues, shots=shots),
           open(OUT, "w"), ensure_ascii=False, indent=1)
 print("beats:", beats); print("cues:", len(out_cues), "scenes:", [(s["id"], s["f0"], s["f1"]) for s in scenes])
 for c in out_cues: print(c["f0"], c["f1"], "".join(p[0] if not p[1] else f"*{p[0].strip()}* " for p in c["parts"]))
