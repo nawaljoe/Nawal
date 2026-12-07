@@ -118,7 +118,7 @@ const NameCard: React.FC = () => {
   const inS = spring({ frame: f, fps, config: { damping: 18, stiffness: 140, mass: 0.8 } });
   const out = interpolate(frame, [N.f1 - 8, N.f1], [1, 0], { extrapolateLeft: "clamp" });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", paddingBottom: 600, paddingLeft: 60, opacity: out }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-start", paddingBottom: 690, paddingLeft: 60, opacity: out }}>
       <div
         style={{
           display: "flex",
@@ -185,7 +185,7 @@ const Subtitles: React.FC = () => {
   if (!cue) return null;
   const a = interpolate(frame, [cue.f0, cue.f0 + 3, cue.f1 - 3, cue.f1], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 395 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 480 }}>
       <div
         style={{
           maxWidth: 880,
