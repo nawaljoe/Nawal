@@ -274,19 +274,28 @@ export const HalalBisnes: React.FC = () => {
   const { scale, oy, ty } = useZoom();
   const inBeep = frame >= TL.beep.f0 && frame < TL.beep.f1;
   const inHook = frame < TL.hook.f1;
+  // jeda panjang ustaz: papan hilang sekejap, video ustaz disorot (zum perlahan + vinyet)
+  const beat = (TL.beats as { f0: number; f1: number }[]).find((b) => frame >= b.f0 - 4 && frame < b.f1 + 4);
+  const bo = beat ? interpolate(frame, [beat.f0 - 4, beat.f0, beat.f1, beat.f1 + 4], [1, 0, 0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const k = 1 - bo;
+  const prog = beat ? Math.max(0, Math.min(1, (frame - beat.f0 + 4) / (beat.f1 - beat.f0 + 8))) : 0;
+  const zs = scale * bo + (1.07 + 0.05 * prog) * k;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: inBeep ? undefined : `translateY(${ty}px) scale(${scale})`, transformOrigin: `50% ${oy}%` }}>
+      <AbsoluteFill style={{ transform: inBeep ? undefined : `translateY(${ty * bo}px) scale(${zs})`, transformOrigin: `50% ${oy}%` }}>
         <OffthreadVideo src={staticFile("halal-bisnes/base.mp4")} muted />
       </AbsoluteFill>
-      <Sequence from={TL.block.f0} durationInFrames={TL.block.f1 - TL.block.f0}>
-        <BoardBlock frames={TL.block.f1 - TL.block.f0} />
-      </Sequence>
-      {(TL.scenes as { id: string; f0: number; f1: number }[]).map((s) => (
-        <Sequence key={s.id} from={s.f0} durationInFrames={s.f1 - s.f0}>
-          <Scene id={s.id[0]} frames={s.f1 - s.f0} />
+      <AbsoluteFill style={{ opacity: bo }}>
+        <Sequence from={TL.block.f0} durationInFrames={TL.block.f1 - TL.block.f0}>
+          <BoardBlock frames={TL.block.f1 - TL.block.f0} />
         </Sequence>
-      ))}
+        {(TL.scenes as { id: string; f0: number; f1: number }[]).map((s) => (
+          <Sequence key={s.id} from={s.f0} durationInFrames={s.f1 - s.f0}>
+            <Scene id={s.id[0]} frames={s.f1 - s.f0} />
+          </Sequence>
+        ))}
+      </AbsoluteFill>
+      {k > 0 && <AbsoluteFill style={{ opacity: k, background: "radial-gradient(ellipse 70% 55% at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.7) 100%)" }} />}
       <Hook />
       <QuestionCard />
       {!inBeep && !inHook && frame < TL.end.f0 && <Subtitles />}

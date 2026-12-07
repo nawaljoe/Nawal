@@ -105,6 +105,12 @@ for k, (sid, a) in enumerate(BOUNDS):
     b = BOUNDS[k + 1][1] if k + 1 < len(BOUNDS) else END_FACE
     scenes.append(dict(id=sid, f0=to_frame(a), f1=to_frame(b)))
 block = dict(f0=scenes[0]["f0"], f1=scenes[-1]["f1"])
+# jeda panjang ustaz sebelum ayat/frasa baharu (dikesan daripada tenaga audio): papan disembunyikan, video ustaz disorot
+PAUSES = [(30.78, 31.34), (49.75, 50.45), (54.53, 55.08)]
+beats = []
+for a, b in PAUSES:
+    f0 = to_frame(a + 0.06); f1 = to_frame(b - 0.06, side="before")
+    if f1 - f0 >= 12 and block["f0"] < f0 < block["f1"]: beats.append(dict(f0=f0, f1=f1))
 
 # ---- hook, beep, kad, penutup --------------------------------------------------------
 H1 = segs[0]; H2 = segs[1]; BP = segs[2]; ID = segs[3]
@@ -141,9 +147,9 @@ for a, b in zip(edges, edges[1:]):
         s0, s1, oy = pat[k % len(pat)]; k += 1
         shots.append(dict(f0=round(a + j * step), f1=round(a + (j + 1) * step), s0=s0, s1=s1, oy=oy))
 
-json.dump(dict(fps=FPS, total=TOTAL, hook=hook, beep=beep, card=card, end=end, scenes=scenes, block=block, cues=out_cues, shots=shots),
+json.dump(dict(fps=FPS, total=TOTAL, hook=hook, beep=beep, card=card, end=end, scenes=scenes, block=block, beats=beats, cues=out_cues, shots=shots),
           open(OUT, "w"), ensure_ascii=False, indent=1)
-print("cues:", len(out_cues), "scenes:", [(s["id"], s["f0"], s["f1"]) for s in scenes])
+print("beats:", beats); print("cues:", len(out_cues), "scenes:", [(s["id"], s["f0"], s["f1"]) for s in scenes])
 for c in out_cues: print(c["f0"], c["f1"], "".join(p[0] if not p[1] else f"*{p[0].strip()}* " for p in c["parts"]))
 
 # ---- SRT (tanpa outro) ------------------------------------------------------------------

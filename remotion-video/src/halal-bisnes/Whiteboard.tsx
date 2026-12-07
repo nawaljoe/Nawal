@@ -1,9 +1,9 @@
 // Animasi whiteboard: pen penanda hitam melukis garisan (stroke-dashoffset) + tulisan tangan (wipe).
 // Setiap babak ialah senarai elemen {d, w, ...}; masa lukisan diagihkan mengikut "berat" supaya
 // lukisan siap sebelum babak tamat dan sentiasa muncul serentak dengan dialog.
-import React, { useMemo } from "react";
+import React from "react";
 import { MAP_SIL, MAP_BORDERS, MAP_FILLS, MAP_PINS } from "./mapdata";
-import { Easing, interpolate, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
+import { Easing, interpolate, useCurrentFrame, Img, staticFile } from "remotion";
 
 export const INK = "#F6F3EA";
 export const GOLD = "#F5D56E";
@@ -41,97 +41,10 @@ type El = {
   fill?: string; // warna isi (muncul selepas lukis)
   dash?: boolean;
   gap?: number; // jeda sebelum elemen ini (berat)
+  lp?: "bob" | "pulse" | "flow"; // gerakan berterusan selepas siap dilukis
 };
 type Title = { text: string; y: number; size: number; color: string; atFrac: number };
 
-
-// ---- Tangan memegang pen penanda: hujung pen mengikut titik lukisan sebenar (getPointAtLength) ----
-type Timed = { e: El; start: number; dur: number };
-const SVGNS = "http://www.w3.org/2000/svg";
-const measure = (d: string) => {
-  const p = document.createElementNS(SVGNS, "path");
-  p.setAttribute("d", d);
-  return { p, L: p.getTotalLength() };
-};
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const HAND_SCALE = 0.62;
-const TIP_X = 64;
-const TIP_Y = 72;
-
-const Hand: React.FC<{ frame: number; timed: Timed[]; titles: Title[]; frames: number }> = ({ frame, timed, titles, frames }) => {
-  const meas = useMemo(() => timed.map((t) => measure(t.e.d)), [timed.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  type Ev = { s: number; e: number; c: string; at: (p: number) => [number, number] };
-  const evs: Ev[] = [
-    ...timed.map((t, i) => ({
-      s: t.start,
-      e: t.start + t.dur,
-      c: t.e.c ?? INK,
-      at: (p: number): [number, number] => {
-        const pt = meas[i].p.getPointAtLength(ease(clamp01(p)) * meas[i].L);
-        return [pt.x, pt.y];
-      },
-    })),
-    ...titles.map((tt) => {
-      const s0 = tt.atFrac * frames;
-      const tw = tt.text.length * tt.size * 0.63;
-      const x0 = 480 - tw / 2;
-      return {
-        s: s0,
-        e: s0 + TITLE_FR,
-        c: tt.color,
-        at: (p: number): [number, number] => [x0 + clamp01(p) * tw, tt.y - tt.size * 0.3 + Math.sin(p * 16) * 6],
-      };
-    }),
-  ].sort((a, b) => a.s - b.s);
-  const first = evs[0];
-  const lastEnd = Math.max(...evs.map((x) => x.e));
-  const lastEv = evs.find((x) => x.e === lastEnd)!;
-  const OFF: [number, number] = [520, 470];
-  let pos: [number, number] | null = null;
-  let col = INK;
-  if (frame < first.s) {
-    const k = clamp01((frame - (first.s - 14)) / 14);
-    if (k > 0) {
-      const p0 = first.at(0);
-      const kk = Easing.out(Easing.cubic)(k);
-      pos = [p0[0] + OFF[0] * (1 - kk), p0[1] + OFF[1] * (1 - kk)];
-      col = first.c;
-    }
-  } else if (frame > lastEnd) {
-    const k = clamp01((frame - lastEnd) / 16);
-    if (k < 1) {
-      const p1 = lastEv.at(1);
-      const kk = Easing.in(Easing.cubic)(k);
-      pos = [p1[0] + OFF[0] * kk, p1[1] + OFF[1] * kk];
-      col = lastEv.c;
-    }
-  } else {
-    for (let i = 0; i < evs.length; i++) {
-      const ev = evs[i];
-      if (frame >= ev.s && frame <= ev.e) {
-        pos = ev.at((frame - ev.s) / Math.max(1, ev.e - ev.s));
-        col = ev.c;
-        break;
-      }
-      const nx = evs[i + 1];
-      if (nx && frame > ev.e && frame < nx.s) {
-        const k = ease(clamp01((frame - ev.e) / Math.max(1, nx.s - ev.e)));
-        const a = ev.at(1), b = nx.at(0);
-        pos = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * 18];
-        col = nx.c;
-        break;
-      }
-    }
-  }
-  if (!pos) return null;
-  const jx = Math.sin(frame * 0.9) * 1.1, jy = Math.cos(frame * 1.3) * 1.1;
-  void col;
-  return (
-    <g transform={`translate(${pos[0] + jx} ${pos[1] + jy}) scale(${HAND_SCALE}) translate(${-TIP_X} ${-TIP_Y})`} style={{ filter: "drop-shadow(0 14px 14px rgba(0,0,0,0.35))" }}>
-      <image href={staticFile("halal-bisnes/hand.png")} x="0" y="0" width="600" height="2240" />
-    </g>
-  );
-};
 
 const factory = (x: number, yb: number, k = 1) =>
   `M${x} ${yb} V${yb - 160 * k} L${x + 80 * k} ${yb - 110 * k} V${yb - 160 * k} L${x + 160 * k} ${yb - 110 * k} V${yb - 160 * k} L${x + 240 * k} ${yb - 110 * k} V${yb} Z M${x + 175 * k} ${yb - 130 * k} V${yb - 235 * k} H${x + 220 * k} V${yb - 110 * k} ${rect(x + 95 * k, yb - 60 * k, 50 * k, 60 * k)}`;
@@ -149,17 +62,18 @@ const route = (sx: number, sy: number, tx: number, ty: number, bend: number, hea
 };
 
 type Fill = { d: string; c: string; atFrac: number };
-type Scene = { els: El[]; titles: Title[]; fills?: Fill[] };
+type Scene = { els: El[]; titles: Title[]; fills?: Fill[]; smoke?: [number, number][] };
 const mp = MAP_PINS;
 const ELEMENTS: Record<string, Scene> = {
   // P — pasaran sekitar kilang / premis
   P: {
+    smoke: [[547, 282]],
     els: [
       { d: "M110 400 a370 190 0 1 0 740 0 a370 190 0 1 0 -740 0", w: 4, c: GOLD, sw: 5 },
       { d: factory(350, 520, 1), w: 4 },
       { d: `${house(150, 500, 1)} ${house(255, 530, 0.8)}`, w: 3 },
       { d: `${house(660, 500, 1)} ${house(770, 530, 0.8)}`, w: 3 },
-      { d: `${person(470, 220, 0.5)} ${person(520, 220, 0.5)}`, w: 1.5, c: GREEN },
+      { d: `${person(470, 220, 0.5)} ${person(520, 220, 0.5)}`, w: 1.5, c: GREEN, lp: "bob" },
     ],
     titles: [
       { text: "PASARAN SEKITAR KILANG", y: 720, size: 56, color: INK, atFrac: 0.25 },
@@ -168,16 +82,17 @@ const ELEMENTS: Record<string, Scene> = {
   },
   // A — PASARAN LEBIH LUAS (peta Malaysia dijejak daripada rekaan pengguna, tanpa teks)
   A: {
+    smoke: [[207, 338]],
     els: [
       { d: factory(40, 540, 0.85), w: 3 },
       ...MAP_SIL.map((d) => ({ d, w: 4 })),
       { d: MAP_BORDERS, w: 4, sw: 2, c: "rgba(246,243,234,0.75)" },
-      { d: Object.values(mp).map(([x, y]) => circ(x, y, 9)).join(" "), w: 1.5, c: GOLD, fill: GOLD },
-      { d: route(250, 470, mp.kl[0], mp.kl[1], -30), w: 1.5, c: GOLD, sw: 6 },
-      { d: route(250, 480, mp.jb[0], mp.jb[1], 50), w: 1.5, c: GOLD, sw: 6 },
-      { d: route(250, 450, mp.sw[0], mp.sw[1], -150), w: 3, c: GOLD, sw: 6 },
-      { d: route(250, 440, mp.sb[0], mp.sb[1], -230), w: 3, c: GOLD, sw: 6 },
-      { d: route(250, 430, mp.kd[0], mp.kd[1], -80), w: 2, c: GOLD, sw: 6 },
+      { d: Object.values(mp).map(([x, y]) => circ(x, y, 9)).join(" "), w: 1.5, c: GOLD, fill: GOLD, lp: "pulse" },
+      { d: route(250, 470, mp.kl[0], mp.kl[1], -30), w: 1.5, c: GOLD, sw: 6, lp: "flow" },
+      { d: route(250, 480, mp.jb[0], mp.jb[1], 50), w: 1.5, c: GOLD, sw: 6, lp: "flow" },
+      { d: route(250, 450, mp.sw[0], mp.sw[1], -150), w: 3, c: GOLD, sw: 6, lp: "flow" },
+      { d: route(250, 440, mp.sb[0], mp.sb[1], -230), w: 3, c: GOLD, sw: 6, lp: "flow" },
+      { d: route(250, 430, mp.kd[0], mp.kd[1], -80), w: 2, c: GOLD, sw: 6, lp: "flow" },
     ],
     fills: MAP_FILLS.map((f) => ({ ...f, atFrac: 0.5 })),
     titles: [{ text: "PASARAN LEBIH LUAS", y: 700, size: 64, color: INK, atFrac: 0.55 }],
@@ -185,14 +100,14 @@ const ELEMENTS: Record<string, Scene> = {
   // B — PELANGGAN & JUALAN
   B: {
     els: [
-      { d: person(130, 240, 1.4), w: 3 },
+      { d: person(130, 240, 1.4), w: 3, lp: "bob" },
       { d: arrow([[235, 390], [300, 390]]), w: 1, c: GOLD },
       { d: "M320 300 H365 L405 470 H570 L610 340 H378", w: 3 },
       { d: `${circ(425, 515, 22)} ${circ(555, 515, 22)}`, w: 1.5 },
       { d: `${rect(450, 390, 50, 50)} M450 410 H500`, w: 1.5, c: GREEN },
       { d: "M650 560 H910 M650 560 V260", w: 2 },
-      { d: `${rect(690, 500, 44, 60)} ${rect(755, 440, 44, 120)} ${rect(820, 370, 44, 190)}`, w: 3, c: GOLD, fill: "rgba(245,213,110,0.35)" },
-      { d: arrow([[675, 470], [760, 395], [815, 410], [905, 290]], 26), w: 3, c: GREEN, sw: 9 },
+      { d: `${rect(690, 500, 44, 60)} ${rect(755, 440, 44, 120)} ${rect(820, 370, 44, 190)}`, w: 3, c: GOLD, fill: "rgba(245,213,110,0.35)", lp: "pulse" },
+      { d: arrow([[675, 470], [760, 395], [815, 410], [905, 290]], 26), w: 3, c: GREEN, sw: 9, lp: "flow" },
     ],
     titles: [
       { text: "PELANGGAN BAHARU", y: 715, size: 56, color: INK, atFrac: 0.3 },
@@ -204,12 +119,12 @@ const ELEMENTS: Record<string, Scene> = {
     els: [
       { d: "M50 320 H270 L250 260 H70 Z M110 320 v-60 M170 320 v-60", w: 2 },
       { d: `M75 320 V540 H245 V320 ${rect(130, 420, 70, 120)} ${rect(88, 350, 28, 28)}`, w: 3 },
-      { d: arrow([[295, 520], [345, 440], [375, 470], [445, 360]], 24), w: 2.5, c: GREEN, sw: 9 },
+      { d: arrow([[295, 520], [345, 440], [375, 470], [445, 360]], 24), w: 2.5, c: GREEN, sw: 9, lp: "flow" },
       { d: "M530 360 H650 V520 Q650 565 610 565 H570 Q530 565 530 520 Z M560 360 H620", w: 3 },
-      { d: "M585 440 a34 34 0 1 0 28 56 a27 27 0 1 1 -28 -56", w: 2, c: GOLD, fill: "rgba(245,213,110,0.55)" },
+      { d: "M585 440 a34 34 0 1 0 28 56 a27 27 0 1 1 -28 -56", w: 2, c: GOLD, fill: "rgba(245,213,110,0.55)", lp: "pulse" },
       { d: circ(590, 300, 28), w: 1.5, c: GOLD, fill: "rgba(245,213,110,0.35)" },
       { d: arrow([[675, 470], [765, 470]]), w: 1.5, c: GOLD },
-      { d: `${person(815, 400, 0.9)} ${person(870, 420, 0.8)} ${person(920, 400, 0.9)}`, w: 3 },
+      { d: `${person(815, 400, 0.9)} ${person(870, 420, 0.8)} ${person(920, 400, 0.9)}`, w: 3, lp: "bob" },
     ],
     titles: [
       { text: "BAGI ORANG ISLAM", y: 715, size: 58, color: INK, atFrac: 0.3 },
@@ -218,14 +133,15 @@ const ELEMENTS: Record<string, Scene> = {
   },
   // D — PELUANG PEKERJAAN
   D: {
+    smoke: [[237, 338]],
     els: [
       { d: "M50 560 V400 L125 450 V400 L200 450 V400 L275 450 V560 Z M215 450 V340 H260 V450", w: 3 },
-      { d: worker(380, 410), w: 3 },
-      { d: worker(470, 410), w: 3 },
-      { d: worker(560, 410), w: 3 },
+      { d: worker(380, 410), w: 3, lp: "bob" },
+      { d: worker(470, 410), w: 3, lp: "bob" },
+      { d: worker(560, 410), w: 3, lp: "bob" },
       { d: arrow([[330, 610], [480, 610], [600, 610]]), w: 1, c: GREEN },
-      { d: arrow([[665, 540], [725, 450], [775, 480], [890, 330]], 26), w: 3, c: GREEN, sw: 9 },
-      { d: `${circ(705, 575, 26)} ${circ(775, 575, 26)} ${circ(845, 575, 26)}`, w: 2, c: GOLD, fill: "rgba(245,213,110,0.4)" },
+      { d: arrow([[665, 540], [725, 450], [775, 480], [890, 330]], 26), w: 3, c: GREEN, sw: 9, lp: "flow" },
+      { d: `${circ(705, 575, 26)} ${circ(775, 575, 26)} ${circ(845, 575, 26)}`, w: 2, c: GOLD, fill: "rgba(245,213,110,0.4)", lp: "pulse" },
     ],
     titles: [
       { text: "PELUANG PEKERJAAN", y: 715, size: 58, color: INK, atFrac: 0.4 },
@@ -234,13 +150,14 @@ const ELEMENTS: Record<string, Scene> = {
   },
   // Q — kongsi projek & kerja
   Q: {
+    smoke: [[198, 370]],
     els: [
       { d: factory(40, 560, 0.8), w: 3 },
       { d: `${house(340, 560, 0.9)} ${house(470, 560, 0.9)} ${house(600, 560, 0.9)}`, w: 3 },
-      { d: `${clip(352, 330, 0.9)} ${clip(482, 330, 0.9)} ${clip(612, 330, 0.9)}`, w: 2, c: GREEN },
+      { d: `${clip(352, 330, 0.9)} ${clip(482, 330, 0.9)} ${clip(612, 330, 0.9)}`, w: 2, c: GREEN, lp: "bob" },
       { d: arrow([[250, 470], [320, 470]]), w: 1, c: GOLD },
-      { d: `${circ(820, 360, 100)} ${circ(820, 360, 66)} ${circ(820, 360, 32)}`, w: 4, c: GOLD, sw: 7 },
-      { d: arrow([[600, 215], [810, 350]], 26), w: 2, c: GREEN, sw: 9 },
+      { d: `${circ(820, 360, 100)} ${circ(820, 360, 66)} ${circ(820, 360, 32)}`, w: 4, c: GOLD, sw: 7, lp: "pulse" },
+      { d: arrow([[600, 215], [810, 350]], 26), w: 2, c: GREEN, sw: 9, lp: "flow" },
     ],
     titles: [
       { text: "KONGSI PROJEK & KERJA", y: 715, size: 56, color: INK, atFrac: 0.2 },
@@ -253,9 +170,9 @@ const ELEMENTS: Record<string, Scene> = {
       { d: `${rect(55, 420, 150, 140)} M55 450 H205 M105 420 V450 M155 420 V450`, w: 2.5 },
       { d: arrow([[225, 490], [285, 490]]), w: 1, c: GOLD },
       { d: `${rect(300, 120, 240, 440)} ${rect(330, 190, 40, 40)} M395 210 H505 ${rect(330, 300, 40, 40)} M395 320 H505 ${rect(330, 410, 40, 40)} M395 430 H505`, w: 4 },
-      { d: "M338 210 L350 224 L368 196 M338 320 L350 334 L368 306 M338 430 L350 444 L368 416", w: 2, c: GREEN, sw: 9 },
+      { d: "M338 210 L350 224 L368 196 M338 320 L350 334 L368 306 M338 430 L350 444 L368 416", w: 2, c: GREEN, sw: 9, lp: "pulse" },
       { d: "M720 130 L850 175 V300 C850 385 795 430 720 465 C645 430 590 385 590 300 V175 Z", w: 4 },
-      { d: "M655 300 L705 350 L790 235", w: 2, c: GREEN, sw: 16 },
+      { d: "M655 300 L705 350 L790 235", w: 2, c: GREEN, sw: 16, lp: "pulse" },
     ],
     titles: [
       { text: "PENGESAHAN HALAL", y: 735, size: 58, color: INK, atFrac: 0.4 },
@@ -267,12 +184,12 @@ const ELEMENTS: Record<string, Scene> = {
     els: [
       { d: `M60 560 V400 H320 V560 Z M60 400 H320 M95 400 V560 M145 400 V560 M235 400 V560 M285 400 V560 ${rect(165, 470, 50, 90)} M120 400 a70 70 0 0 1 140 0`, w: 5 },
       { d: `M190 330 V285 ${circ(190, 272, 12)}`, w: 1, c: GOLD },
-      { d: `${person(420, 300, 1.2)} ${clip(455, 365, 0.7)}`, w: 3 },
+      { d: `${person(420, 300, 1.2)} ${clip(455, 365, 0.7)}`, w: 3, lp: "bob" },
       { d: arrow([[330, 480], [395, 480]]), w: 1, c: GOLD },
       { d: "M560 560 H920 M600 560 V620 M880 560 V620", w: 2 },
-      { d: `${person(630, 390, 0.8)} ${person(740, 390, 0.8)} ${person(850, 390, 0.8)}`, w: 3 },
-      { d: `${circ(740, 240, 62)}`, w: 2, c: GOLD, sw: 7 },
-      { d: "M712 240 L734 264 L774 212", w: 1.5, c: GREEN, sw: 14 },
+      { d: `${person(630, 390, 0.8)} ${person(740, 390, 0.8)} ${person(850, 390, 0.8)}`, w: 3, lp: "bob" },
+      { d: `${circ(740, 240, 62)}`, w: 2, c: GOLD, sw: 7, lp: "pulse" },
+      { d: "M712 240 L734 264 L774 212", w: 1.5, c: GREEN, sw: 14, lp: "pulse" },
     ],
     titles: [
       { text: "JABATAN AGAMA ISLAM", y: 690, size: 54, color: INK, atFrac: 0.03 },
@@ -284,12 +201,10 @@ const ELEMENTS: Record<string, Scene> = {
 };
 
 const ease = Easing.inOut(Easing.cubic);
-const TITLE_FR = 20;
 
 export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frames }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const { els, titles, fills } = ELEMENTS[id];
+  const { els, titles, fills, smoke } = ELEMENTS[id];
   const drawEnd = frames * 0.7; // lukisan siap pada 70% babak
   const totalW = els.reduce((s, e) => s + (e.w ?? 1) + (e.gap ?? 0), 0);
   let acc = 0;
@@ -299,9 +214,10 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
     const dur = ((e.w ?? 1) / totalW) * drawEnd * 0.95;
     return { e, start, dur };
   });
-  void fps;
+  const drift = 1 + 0.035 * (frame / frames); // zum perlahan sepanjang babak
+  const clampI = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   return (
-    <svg viewBox="0 0 960 900" width="100%" height="100%" style={{ opacity: 1, overflow: "visible" }}>
+    <svg viewBox="0 0 960 900" width="100%" height="100%" style={{ opacity: 1, overflow: "visible", transform: `scale(${drift})`, transformOrigin: "50% 45%" }}>
       <defs>
         <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence baseFrequency="0.018" numOctaves="2" seed="7" result="n" />
@@ -314,16 +230,21 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
       {fills && (
         <g filter="url(#wob)">
           {fills.map((f, i) => (
-            <path key={i} d={f.d} fill={f.c} opacity={interpolate(frame, [f.atFrac * frames, f.atFrac * frames + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+            <path key={i} d={f.d} fill={f.c} opacity={interpolate(frame, [f.atFrac * frames, f.atFrac * frames + 14], [0, 1], clampI)} />
           ))}
         </g>
       )}
       <g filter="url(#wob)" strokeLinecap="round" strokeLinejoin="round">
         {timed.map(({ e, start, dur }, i) => {
-          const p = ease(interpolate(frame, [start, start + dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-          const fillOp = e.fill ? interpolate(frame, [start + dur, start + dur + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+          const p = ease(interpolate(frame, [start, start + dur], [0, 1], clampI));
+          const fillOp = e.fill ? interpolate(frame, [start + dur, start + dur + 8], [0, 1], clampI) : 0;
+          const live = interpolate(frame, [start + dur, start + dur + 12], [0, 1], clampI); // gerakan bermula selepas siap
+          const t = frame - (start + dur);
+          let tf: string | undefined;
+          if (e.lp === "bob") tf = `translateY(${Math.sin(t / 7 + i * 1.7) * 7 * live}px)`;
+          if (e.lp === "pulse") tf = `scale(${1 + Math.sin(t / 9 + i) * 0.06 * live})`;
           return (
-            <g key={i}>
+            <g key={i} style={{ transform: tf, transformBox: "fill-box", transformOrigin: "50% 50%" }}>
               {e.fill && <path d={e.d} fill={e.fill} stroke="none" opacity={fillOp} />}
               <path
                 d={e.d}
@@ -334,36 +255,61 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
                 strokeDasharray="1 1"
                 strokeDashoffset={1 - p}
               />
+              {e.lp === "flow" && live > 0 && (
+                <path
+                  d={e.d}
+                  pathLength={1}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth={(e.sw ?? 6) + 2}
+                  opacity={0.9 * live}
+                  strokeDasharray="0.09 0.91"
+                  strokeDashoffset={-((t / 48) % 1)}
+                />
+              )}
             </g>
           );
         })}
       </g>
-      {titles.map((t, i) => {
-        const s0 = t.atFrac * frames;
-        const tw = t.text.length * t.size * 0.63;
+      {smoke &&
+        frame > drawEnd * 0.3 &&
+        smoke.flatMap(([sx, sy], j) =>
+          [0, 1, 2].map((k) => {
+            const u = (frame / 55 + k / 3 + j * 0.2) % 1;
+            return (
+              <circle key={`${j}-${k}`} cx={sx + Math.sin(u * 6 + k) * 9} cy={sy - u * 80} r={7 + u * 16} fill="none" stroke={INK} strokeWidth={3} opacity={(1 - u) * 0.55} />
+            );
+          }),
+        )}
+      {titles.map((tt, i) => {
+        const size = Math.min(tt.size, 820 / (tt.text.length * 0.7));
+        const s0 = tt.atFrac * frames;
+        const tw = tt.text.length * size * 0.7;
         const x0 = 480 - tw / 2;
-        const pr = interpolate(frame, [s0, s0 + TITLE_FR], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        const pr = interpolate(frame, [s0, s0 + 14], [0, 1], clampI);
+        const rise = (1 - ease(pr)) * 14;
         return (
           <g key={i}>
             <clipPath id={`tc${id}${i}`}>
-              <rect x={x0 - 12} y={t.y - t.size} width={pr * (tw + 24)} height={t.size * 1.4} />
+              <rect x={x0 - 14} y={tt.y - size * 1.05} width={pr * (tw + 28)} height={size * 1.5} />
             </clipPath>
             <text
               x="480"
-              y={t.y}
+              y={tt.y + rise}
               textAnchor="middle"
-              fontFamily="PermanentMarker, Sora, sans-serif"
-              fontSize={t.size}
-              fill={t.color}
+              fontFamily="Sora, sans-serif"
+              fontWeight={700}
+              fontSize={size}
+              fill={tt.color}
               clipPath={`url(#tc${id}${i})`}
               letterSpacing="1"
+              style={{ filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.55))" }}
             >
-              {t.text}
+              {tt.text}
             </text>
           </g>
         );
       })}
-      <Hand frame={frame} timed={timed} titles={titles} frames={frames} />
       {id === "E" && (
         <foreignObject x="610" y="495" width="220" height="200" style={{ overflow: "visible" }}>
           <Img

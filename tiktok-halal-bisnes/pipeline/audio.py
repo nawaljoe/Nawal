@@ -24,13 +24,17 @@ def wr(p, a):
 # Beep (0.4 s) diambil daripada klip beep pengguna dan dibiarkan seperti asal; ia tidak melalui rantai suara.
 b0, b1 = TL["beep"]["f0"] / FPS, TL["beep"]["f1"] / FPS
 chain = (
-    "highpass=f=75,lowpass=f=14000,"
-    "afftdn=nr=9:nf=-34:tn=1,"                       # kurang hiss/bising bilik, lembut
-    "equalizer=f=220:t=q:w=1.0:g=-2.0,"               # kurang boominess
-    "equalizer=f=3200:t=q:w=1.2:g=2.2,"               # kejelasan
-    "equalizer=f=9000:t=h:w=1.0:g=1.2,"               # udara
+    "highpass=f=90,lowpass=f=15000,"
+    "afftdn=nr=14:nf=-38:tn=1,"                      # buang bising bilik / hiss
+    "agate=threshold=0.012:ratio=2.2:attack=6:release=180:range=0.25,"   # senyapkan bising antara perkataan
+    "equalizer=f=180:t=q:w=1.0:g=-3.0,"               # kurang boominess
+    "equalizer=f=400:t=q:w=1.2:g=-1.5,"               # kurang 'kotak'
+    "equalizer=f=2800:t=q:w=1.0:g=3.5,"               # kejelasan sebutan
+    "equalizer=f=5200:t=q:w=1.2:g=2.5,"               # kehadiran konsonan
+    "equalizer=f=9500:t=h:w=1.0:g=1.5,"               # udara
     "deesser=i=0.35:m=0.5:f=0.5,"
-    "acompressor=threshold=0.08:ratio=2.6:attack=12:release=160:makeup=2.0"
+    "acompressor=threshold=0.05:ratio=3.6:attack=8:release=140:makeup=5.0,"
+    "alimiter=limit=0.9:level=disabled"
 )
 run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{WD}/voice_raw.wav", "-af", chain, "-ar", str(SR),
      "-ac", "1", f"{WD}/voice_clean_all.wav"])
@@ -118,7 +122,7 @@ w = int(0.12 * SR)
 venv = np.sqrt(np.convolve(V ** 2, np.ones(w) / w, mode="same"))
 venv = np.convolve(venv / (venv.max() + 1e-9), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
 duck = 1 - 0.72 * np.clip(venv * 3.2, 0, 1)
-M = M / (np.abs(M).max() + 1e-9) * 0.16 * duck
+M = M / (np.abs(M).max() + 1e-9) * 0.12 * duck
 
 def finalize(bed, name):
     L = V + S * 0.9 + bed; R = V + S * 0.9 * 0.92 + bed * 0.97
@@ -126,7 +130,7 @@ def finalize(bed, name):
     st = np.stack([L, R])
     wr(f"{WD}/{name}_pre.wav", st)
     run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{WD}/{name}_pre.wav",
-         "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,alimiter=limit=0.84", "-ar", str(SR), f"{WD}/{name}.wav"])
+         "-af", "loudnorm=I=-11.5:TP=-1.0:LRA=6,alimiter=limit=0.9:level=disabled", "-ar", str(SR), f"{WD}/{name}.wav"])
 finalize(M, "mix_music")
 finalize(np.zeros(N), "mix_nomusic")
 print("audio siap")
