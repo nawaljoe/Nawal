@@ -17,9 +17,9 @@ SR = 16000
 HOOKS = [(25.56, 26.50), (26.80, 29.26)]   # "Boleh bayar zakat." + "Haa, bagi orang Islam kan, boleh bayar zakat dekat situ."
 IDLE = (0.00, 0.93)            # ustaz diam, bunyi bilik sahaja (kad soalan)
 # (mula, tamat) rakaman yang disimpan, mengikut turutan. Jeda panjang dibuang.
-KEEP = [  # (menembusi diakhiri ~3.62: potongan pertama dilanjutkan ke 3.66 supaya "-si" tidak terpotong)
+KEEP = [  # ("menembusi" tamat ~3.7; selepasnya ialah "aaa" (dibuang). Ekor "-si" dibiar susut sepenuhnya, jeda bunyi bilik 0.14 s, dan "sempadan" dibuka awal supaya "s" tidak terpotong)
     # Setiap potongan disahkan dengan Whisper "verbatim" pada audio akhir (tiada "aa/aaa/emm" tinggal).
-    (0.93, 3.66), (4.60, 7.95),       # Baik, sijil halal ni kelebihannya ialah boleh menembusi [aaa] sempadan ... dekat situ
+    (0.93, 3.74), (4.28, 4.42), (4.50, 7.95),       # Baik, sijil halal ni kelebihannya ialah boleh menembusi [aaa] sempadan ... dekat situ
     (7.98, 9.98), (10.92, 14.80),     # Mungkin ... dah biasa dengan [aaa] pasaran ... premis
     (14.80, 19.62),                   # Maka dengan sijil halal ... meluas lagi
     (19.66, 25.05),                   # Bila dapat pergi ... jualan boleh meningkat

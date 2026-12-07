@@ -26,7 +26,7 @@ b0, b1 = TL["beep"]["f0"] / FPS, TL["beep"]["f1"] / FPS
 chain = (
     "highpass=f=90,lowpass=f=15000,"
     "afftdn=nr=14:nf=-38:tn=1,"                      # buang bising bilik / hiss
-    "agate=threshold=0.012:ratio=2.2:attack=6:release=180:range=0.25,"   # senyapkan bising antara perkataan
+    "agate=threshold=0.006:ratio=1.8:attack=6:release=320:range=0.4,"   # senyapkan bising antara perkataan
     "equalizer=f=180:t=q:w=1.0:g=-3.0,"               # kurang boominess
     "equalizer=f=400:t=q:w=1.2:g=-1.5,"               # kurang 'kotak'
     "equalizer=f=2800:t=q:w=1.0:g=3.5,"               # kejelasan sebutan
