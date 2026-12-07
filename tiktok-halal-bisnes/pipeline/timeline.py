@@ -46,7 +46,7 @@ while i < len(W):
         toks.append(dict(t="syubhah", s=s, e=nxt["e"], p=re.sub(r"[^,.?]", "", nxt["w"]))); i += 2; continue
     if low in ("tuan", "-tuan", "perempuan") and 8.0 < s < 9.5: i += 1; continue   # tidak pasti, ditinggalkan
     if low == "dipengusikan":
-        toks.append(dict(t="…", s=s, e=e, p="")); i += 1; continue                  # tidak pasti
+        toks.append(dict(t="dipengerusikan", s=s, e=e, p="")); i += 1; continue         # disahkan pengguna
     if s in (29.02, 29.1) and low in ("di", "situ"): i += 1; continue               # halusinasi Whisper
     if low == "apa" and s in (33.9, 46.12):
         if s == 46.12: i += 1; continue
