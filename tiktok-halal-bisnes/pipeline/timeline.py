@@ -97,16 +97,19 @@ for a, b in zip(out_cues, out_cues[1:]):
 out_cues = [c for c in out_cues if c["f1"] - c["f0"] >= 6]
 
 # ---- babak whiteboard (masa sumber) ---------------------------------------------------
-SCENES = [("A", 14.90, 19.55), ("B", 19.80, 24.95), ("C", 25.20, 28.90), ("D", 35.25, 40.9), ("E", 51.2, 62.9)]
+# berturutan tanpa muka ustaz: muka hanya di awal (hook/kad/pengenalan) dan di hujung (penutup)
+BOUNDS = [("P", 7.98), ("A", 14.80), ("B", 19.66), ("C", 25.10), ("D", 29.70), ("Q", 41.98), ("E", 48.80), ("F", 63.00)]
+END_FACE = 85.62
 scenes = []
-for sid, a, b in SCENES:
-    f0 = to_frame(a); f1 = to_frame(b, side="before")
-    scenes.append(dict(id=sid, f0=f0, f1=f1))
+for k, (sid, a) in enumerate(BOUNDS):
+    b = BOUNDS[k + 1][1] if k + 1 < len(BOUNDS) else END_FACE
+    scenes.append(dict(id=sid, f0=to_frame(a), f1=to_frame(b)))
+block = dict(f0=scenes[0]["f0"], f1=scenes[-1]["f1"])
 
 # ---- hook, beep, kad, penutup --------------------------------------------------------
-H = segs[0]; BP = segs[1]; ID = segs[2]
-zakat_src = 28.36
-hook = dict(f0=H["f0"], f1=H["f1"], zakatF=H["f0"] + round((zakat_src - H["src0"]) * FPS) - 2)
+H1 = segs[0]; H2 = segs[1]; BP = segs[2]; ID = segs[3]
+hook = dict(f0=H1["f0"], f1=H2["f1"], z1F=H1["f0"] + round((26.05 - H1["src0"]) * FPS) - 2, p2F=H2["f0"],
+            z2F=H2["f0"] + round((28.36 - H2["src0"]) * FPS) - 2)
 beep = dict(f0=BP["f0"], f1=BP["f1"])
 card = dict(f0=ID["f0"], f1=ID["f0"] + 50)
 end_f0 = to_frame(89.70)
@@ -114,8 +117,8 @@ end = dict(f0=end_f0, f1=TOTAL)
 
 # ---- zum -------------------------------------------------------------------------------
 shots = []
-shots.append(dict(f0=0, f1=hook["zakatF"], s0=1.08, s1=1.11, oy=26))
-shots.append(dict(f0=hook["zakatF"], f1=hook["f1"], s0=1.11, s1=1.16, oy=26))
+shots.append(dict(f0=0, f1=hook["p2F"], s0=1.08, s1=1.14, oy=26))
+shots.append(dict(f0=hook["p2F"], f1=hook["f1"], s0=1.11, s1=1.16, oy=26))
 shots.append(dict(f0=card["f0"], f1=card["f0"] + 30, s0=1.0, s1=1.03, oy=30))
 bounds = {card["f0"] + 30}
 for s in scenes: bounds |= {s["f0"], s["f1"]}
@@ -138,7 +141,7 @@ for a, b in zip(edges, edges[1:]):
         s0, s1, oy = pat[k % len(pat)]; k += 1
         shots.append(dict(f0=round(a + j * step), f1=round(a + (j + 1) * step), s0=s0, s1=s1, oy=oy))
 
-json.dump(dict(fps=FPS, total=TOTAL, hook=hook, beep=beep, card=card, end=end, scenes=scenes, cues=out_cues, shots=shots),
+json.dump(dict(fps=FPS, total=TOTAL, hook=hook, beep=beep, card=card, end=end, scenes=scenes, block=block, cues=out_cues, shots=shots),
           open(OUT, "w"), ensure_ascii=False, indent=1)
 print("cues:", len(out_cues), "scenes:", [(s["id"], s["f0"], s["f1"]) for s in scenes])
 for c in out_cues: print(c["f0"], c["f1"], "".join(p[0] if not p[1] else f"*{p[0].strip()}* " for p in c["parts"]))
@@ -148,6 +151,6 @@ def ts(f):
     ms = round(f / FPS * 1000); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 with open(OUT.replace(".json", ".srt"), "w") as fh:
-    fh.write(f"1\n{ts(hook['f0'])} --> {ts(hook['f1'])}\nHa, bagi orang Islam kan, boleh bayar zakat dekat situ.\n\n")
-    for n, c in enumerate(out_cues, 2):
+    fh.write(f"1\n{ts(hook['f0'])} --> {ts(hook['p2F'])}\nBoleh bayar zakat.\n\n2\n{ts(hook['p2F'])} --> {ts(hook['f1'])}\nHa, bagi orang Islam kan, boleh bayar zakat dekat situ.\n\n")
+    for n, c in enumerate(out_cues, 3):
         fh.write(f"{n}\n{ts(c['f0'])} --> {ts(c['f1'])}\n{''.join(p[0] for p in c['parts']).strip()}\n\n")

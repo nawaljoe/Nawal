@@ -14,7 +14,7 @@ FPS = 30
 SR = 16000
 
 # ---- EDL (saat dalam sumber) -------------------------------------------------------------
-HOOK = (26.62, 29.24)          # "Haa, bagi orang Islam kan, boleh bayar zakat dekat situ."
+HOOKS = [(25.56, 26.50), (26.80, 29.26)]   # "Boleh bayar zakat." + "Haa, bagi orang Islam kan, boleh bayar zakat dekat situ."
 IDLE = (0.00, 0.93)            # ustaz diam, bunyi bilik sahaja (kad soalan)
 # (mula, tamat) rakaman yang disimpan, mengikut turutan. Jeda panjang dibuang.
 KEEP = [
@@ -56,7 +56,7 @@ for i, (a, b) in enumerate(KEEP):
     a2 = a if i == 0 else snap(a)
     b2 = snap(b)
     keep.append((q(a2), q(b2)))
-hook = (q(snap(HOOK[0])), q(snap(HOOK[1])))
+hooks = [(q(snap(a)), q(snap(b))) for a, b in HOOKS]
 
 # ---- urutan keluaran ---------------------------------------------------------------------
 BEEP_FR = 12
@@ -66,13 +66,13 @@ def add(kind, s0, s1):
     global f
     n = round((s1 - s0) * FPS) if s1 is not None else BEEP_FR
     segs.append(dict(kind=kind, src0=s0, src1=s1, f0=f, f1=f + n)); f += n
-add("hook", *hook)
+for h in hooks: add("hook", *h)
 add("beep", None, None)
 add("idle", *IDLE)
 for a, b in keep: add("talk", a, b)
 TOTAL = f
 
-json.dump(dict(fps=FPS, total=TOTAL, segs=segs, hook=hook, keep=keep), open(f"{WD}/edl.json", "w"), indent=1)
+json.dump(dict(fps=FPS, total=TOTAL, segs=segs, hooks=hooks, keep=keep), open(f"{WD}/edl.json", "w"), indent=1)
 
 # ---- video: potong + grade ---------------------------------------------------------------
 GRADE = ("scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:3:3,"

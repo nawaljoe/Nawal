@@ -82,11 +82,12 @@ def put(x, t0):
     i = int(t0 * SR)
     if i < 0 or i >= N: return
     m = min(len(x), N - i); S[i:i + m] += x[:m]
-put(impact(), TL["hook"]["zakatF"] / FPS)                   # hentakan halus pada "zakat"
+put(impact(), TL["hook"]["z1F"] / FPS)                      # hentakan halus pada "zakat" (1)
+put(impact(0.45), TL["hook"]["z2F"] / FPS)                  # dan (2)
 for s in TL["scenes"]:
-    put(whoosh(0.42, True), s["f0"] / FPS - 0.05)           # kad whiteboard masuk
-    put(whoosh(0.32, False, 0.22), s["f1"] / FPS - 0.28)    # kad keluar
+    put(whoosh(0.30, True, 0.20 if s["f0"] > TL["block"]["f0"] else 0.32), s["f0"] / FPS - 0.12)   # padam + lukis papan
     put(tick(), s["f0"] / FPS + 0.55)
+put(whoosh(0.32, False, 0.22), TL["block"]["f1"] / FPS - 0.28)
 put(whoosh(0.35, True, 0.22), TL["card"]["f0"] / FPS - 0.02)   # kad soalan pop-up
 put(chime(), TL["end"]["f0"] / FPS + 0.1)
 

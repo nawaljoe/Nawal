@@ -2,6 +2,7 @@
 // Setiap babak ialah senarai elemen {d, w, ...}; masa lukisan diagihkan mengikut "berat" supaya
 // lukisan siap sebelum babak tamat dan sentiasa muncul serentak dengan dialog.
 import React, { useMemo } from "react";
+import { MAP_SIL, MAP_BORDERS, MAP_FILLS, MAP_PINS } from "./mapdata";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
 
 export const INK = "#F6F3EA";
@@ -132,22 +133,54 @@ const Hand: React.FC<{ frame: number; timed: Timed[]; titles: Title[]; frames: n
   );
 };
 
-const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
-  // A — PASARAN LEBIH LUAS
+const factory = (x: number, yb: number, k = 1) =>
+  `M${x} ${yb} V${yb - 160 * k} L${x + 80 * k} ${yb - 110 * k} V${yb - 160 * k} L${x + 160 * k} ${yb - 110 * k} V${yb - 160 * k} L${x + 240 * k} ${yb - 110 * k} V${yb} Z M${x + 175 * k} ${yb - 130 * k} V${yb - 235 * k} H${x + 220 * k} V${yb - 110 * k} ${rect(x + 95 * k, yb - 60 * k, 50 * k, 60 * k)}`;
+const house = (x: number, yb: number, k = 1) =>
+  `M${x} ${yb} V${yb - 70 * k} L${x + 45 * k} ${yb - 112 * k} L${x + 90 * k} ${yb - 70 * k} V${yb} Z ${rect(x + 33 * k, yb - 45 * k, 24 * k, 45 * k)}`;
+const clip = (x: number, y: number, k = 1) =>
+  `${rect(x, y, 60 * k, 76 * k)} M${x + 14 * k} ${y + 22 * k} H${x + 46 * k} M${x + 14 * k} ${y + 40 * k} H${x + 46 * k} M${x + 14 * k} ${y + 58 * k} H${x + 34 * k} M${x + 22 * k} ${y} V${y - 8 * k} H${x + 38 * k} V${y}`;
+const route = (sx: number, sy: number, tx: number, ty: number, bend: number, head = 18) => {
+  const mx = (sx + tx) / 2, my = (sy + ty) / 2;
+  const dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy);
+  const cx = mx + (-dy / L) * bend, cy = my + (dx / L) * bend;
+  const a = Math.atan2(ty - cy, tx - cx);
+  const ex = tx - 14 * Math.cos(a), ey = ty - 14 * Math.sin(a);
+  return curveArrow(`M${sx} ${sy} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, [+ex.toFixed(1), +ey.toFixed(1)], [cx, cy], head);
+};
+
+type Fill = { d: string; c: string; atFrac: number };
+type Scene = { els: El[]; titles: Title[]; fills?: Fill[] };
+const mp = MAP_PINS;
+const ELEMENTS: Record<string, Scene> = {
+  // P — pasaran sekitar kilang / premis
+  P: {
+    els: [
+      { d: "M110 400 a370 190 0 1 0 740 0 a370 190 0 1 0 -740 0", w: 4, c: GOLD, sw: 5 },
+      { d: factory(350, 520, 1), w: 4 },
+      { d: `${house(150, 500, 1)} ${house(255, 530, 0.8)}`, w: 3 },
+      { d: `${house(660, 500, 1)} ${house(770, 530, 0.8)}`, w: 3 },
+      { d: `${person(470, 220, 0.5)} ${person(520, 220, 0.5)}`, w: 1.5, c: GREEN },
+    ],
+    titles: [
+      { text: "PASARAN SEKITAR KILANG", y: 720, size: 56, color: INK, atFrac: 0.25 },
+      { text: "ATAU PREMIS", y: 795, size: 56, color: GOLD, atFrac: 0.82 },
+    ],
+  },
+  // A — PASARAN LEBIH LUAS (peta Malaysia dijejak daripada rekaan pengguna, tanpa teks)
   A: {
     els: [
-      { d: "M60 560 V400 L140 450 V400 L220 450 V400 L300 450 V560 Z", w: 3 },
-      { d: "M240 450 V330 H290 V450 M262 305 c-20 -25 25 -40 0 -65 c-15 -20 20 -30 15 -50", w: 2 },
-      { d: `${rect(130, 500, 44, 60)} ${rect(80, 480, 28, 28)} ${rect(230, 490, 40, 30)}`, w: 1.5 },
-      { d: `${rect(345, 500, 70, 60)} M345 522 H415 M370 500 V522`, w: 1.5, c: GREEN },
-      { d: curveArrow("M335 470 C 430 400 520 370 600 335", [602, 334], [560, 352]), w: 2.5, c: GOLD, sw: 9 },
-      { d: "M650 120 L690 110 L715 150 L700 200 L725 260 L745 330 L725 395 L690 420 L668 380 L676 330 L650 270 L638 200 Z", w: 3 },
-      { d: "M780 250 L850 215 L915 235 L935 300 L910 370 L850 400 L795 370 L775 310 Z", w: 3 },
-      { d: `${circ(700, 205, 9)} ${circ(722, 335, 9)} ${circ(852, 305, 9)} ${circ(690, 150, 9)}`, w: 1.5, c: GOLD, fill: GOLD },
-      { d: curveArrow("M740 330 C 780 270 800 290 825 300", [828, 302], [815, 296], 18), w: 2, c: GOLD, dash: true },
-      { d: curveArrow("M690 260 C 700 235 710 225 704 214", [703, 212], [704, 220], 14), w: 1.2, c: GOLD, dash: true },
+      { d: factory(40, 540, 0.85), w: 3 },
+      ...MAP_SIL.map((d) => ({ d, w: 4 })),
+      { d: MAP_BORDERS, w: 4, sw: 2, c: "rgba(246,243,234,0.75)" },
+      { d: Object.values(mp).map(([x, y]) => circ(x, y, 9)).join(" "), w: 1.5, c: GOLD, fill: GOLD },
+      { d: route(250, 470, mp.kl[0], mp.kl[1], -30), w: 1.5, c: GOLD, sw: 6 },
+      { d: route(250, 480, mp.jb[0], mp.jb[1], 50), w: 1.5, c: GOLD, sw: 6 },
+      { d: route(250, 450, mp.sw[0], mp.sw[1], -150), w: 3, c: GOLD, sw: 6 },
+      { d: route(250, 440, mp.sb[0], mp.sb[1], -230), w: 3, c: GOLD, sw: 6 },
+      { d: route(250, 430, mp.kd[0], mp.kd[1], -80), w: 2, c: GOLD, sw: 6 },
     ],
-    titles: [{ text: "PASARAN LEBIH LUAS", y: 740, size: 64, color: INK, atFrac: 0.72 }],
+    fills: MAP_FILLS.map((f) => ({ ...f, atFrac: 0.5 })),
+    titles: [{ text: "PASARAN LEBIH LUAS", y: 700, size: 64, color: INK, atFrac: 0.55 }],
   },
   // B — PELANGGAN & JUALAN
   B: {
@@ -163,10 +196,10 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
     ],
     titles: [
       { text: "PELANGGAN BAHARU", y: 715, size: 56, color: INK, atFrac: 0.3 },
-      { text: "POTENSI JUALAN MENINGKAT", y: 785, size: 48, color: GOLD, atFrac: 0.66 },
+      { text: "JUALAN MENINGKAT", y: 790, size: 56, color: GOLD, atFrac: 0.7 },
     ],
   },
-  // C — ZAKAT / MANFAAT
+  // C — ZAKAT (bagi orang Islam, boleh bayar zakat)
   C: {
     els: [
       { d: "M50 320 H270 L250 260 H70 Z M110 320 v-60 M170 320 v-60", w: 2 },
@@ -179,9 +212,8 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
       { d: `${person(815, 400, 0.9)} ${person(870, 420, 0.8)} ${person(920, 400, 0.9)}`, w: 3 },
     ],
     titles: [
-      { text: "PERNIAGAAN BERKEMBANG", y: 690, size: 54, color: INK, atFrac: 0.35 },
-      { text: "LEBIH BANYAK MANFAAT", y: 745, size: 46, color: GOLD, atFrac: 0.68 },
-      { text: "KEPADA MASYARAKAT", y: 798, size: 46, color: GOLD, atFrac: 0.76 },
+      { text: "BAGI ORANG ISLAM", y: 715, size: 58, color: INK, atFrac: 0.3 },
+      { text: "BOLEH BAYAR ZAKAT", y: 790, size: 58, color: GOLD, atFrac: 0.64 },
     ],
   },
   // D — PELUANG PEKERJAAN
@@ -196,8 +228,23 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
       { d: `${circ(705, 575, 26)} ${circ(775, 575, 26)} ${circ(845, 575, 26)}`, w: 2, c: GOLD, fill: "rgba(245,213,110,0.4)" },
     ],
     titles: [
-      { text: "PELUANG PEKERJAAN", y: 715, size: 58, color: INK, atFrac: 0.35 },
-      { text: "EKONOMI TEMPATAN", y: 785, size: 50, color: GOLD, atFrac: 0.72 },
+      { text: "PELUANG PEKERJAAN", y: 715, size: 58, color: INK, atFrac: 0.4 },
+      { text: "ANAK-ANAK TEMPATAN", y: 790, size: 54, color: GOLD, atFrac: 0.62 },
+    ],
+  },
+  // Q — kongsi projek & kerja
+  Q: {
+    els: [
+      { d: factory(40, 560, 0.8), w: 3 },
+      { d: `${house(340, 560, 0.9)} ${house(470, 560, 0.9)} ${house(600, 560, 0.9)}`, w: 3 },
+      { d: `${clip(352, 330, 0.9)} ${clip(482, 330, 0.9)} ${clip(612, 330, 0.9)}`, w: 2, c: GREEN },
+      { d: arrow([[250, 470], [320, 470]]), w: 1, c: GOLD },
+      { d: `${circ(820, 360, 100)} ${circ(820, 360, 66)} ${circ(820, 360, 32)}`, w: 4, c: GOLD, sw: 7 },
+      { d: arrow([[600, 215], [810, 350]], 26), w: 2, c: GREEN, sw: 9 },
+    ],
+    titles: [
+      { text: "KONGSI PROJEK & KERJA", y: 715, size: 56, color: INK, atFrac: 0.2 },
+      { text: "ITULAH SASARANNYA", y: 790, size: 56, color: GOLD, atFrac: 0.7 },
     ],
   },
   // E — KEYAKINAN HALAL
@@ -215,6 +262,25 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
       { text: "KEYAKINAN PENGGUNA", y: 795, size: 50, color: GOLD, atFrac: 0.7 },
     ],
   },
+  // F — Jabatan Agama Islam Negeri Johor: wakil datang, disahkan dalam mesyuarat
+  F: {
+    els: [
+      { d: `M60 560 V400 H320 V560 Z M60 400 H320 M95 400 V560 M145 400 V560 M235 400 V560 M285 400 V560 ${rect(165, 470, 50, 90)} M120 400 a70 70 0 0 1 140 0`, w: 5 },
+      { d: `M190 330 V285 ${circ(190, 272, 12)}`, w: 1, c: GOLD },
+      { d: `${person(420, 300, 1.2)} ${clip(455, 365, 0.7)}`, w: 3 },
+      { d: arrow([[330, 480], [395, 480]]), w: 1, c: GOLD },
+      { d: "M560 560 H920 M600 560 V620 M880 560 V620", w: 2 },
+      { d: `${person(630, 390, 0.8)} ${person(740, 390, 0.8)} ${person(850, 390, 0.8)}`, w: 3 },
+      { d: `${circ(740, 240, 62)}`, w: 2, c: GOLD, sw: 7 },
+      { d: "M712 240 L734 264 L774 212", w: 1.5, c: GREEN, sw: 14 },
+    ],
+    titles: [
+      { text: "JABATAN AGAMA ISLAM", y: 690, size: 54, color: INK, atFrac: 0.03 },
+      { text: "NEGERI JOHOR", y: 750, size: 54, color: GOLD, atFrac: 0.17 },
+      { text: "WAKIL & MESYUARAT", y: 810, size: 50, color: INK, atFrac: 0.42 },
+      { text: "KEWIBAWAAN MENGESAHKAN", y: 868, size: 46, color: GOLD, atFrac: 0.78 },
+    ],
+  },
 };
 
 const ease = Easing.inOut(Easing.cubic);
@@ -223,7 +289,7 @@ const TITLE_FR = 20;
 export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { els, titles } = ELEMENTS[id];
+  const { els, titles, fills } = ELEMENTS[id];
   const drawEnd = frames * 0.7; // lukisan siap pada 70% babak
   const totalW = els.reduce((s, e) => s + (e.w ?? 1) + (e.gap ?? 0), 0);
   let acc = 0;
@@ -235,7 +301,7 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
   });
   void fps;
   return (
-    <svg viewBox="0 0 960 830" width="100%" height="100%" style={{ opacity: 1, overflow: "visible" }}>
+    <svg viewBox="0 0 960 900" width="100%" height="100%" style={{ opacity: 1, overflow: "visible" }}>
       <defs>
         <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence baseFrequency="0.018" numOctaves="2" seed="7" result="n" />
@@ -245,6 +311,13 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
           <feComposite in="d" in2="m" operator="in" />
         </filter>
       </defs>
+      {fills && (
+        <g filter="url(#wob)">
+          {fills.map((f, i) => (
+            <path key={i} d={f.d} fill={f.c} opacity={interpolate(frame, [f.atFrac * frames, f.atFrac * frames + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+          ))}
+        </g>
+      )}
       <g filter="url(#wob)" strokeLinecap="round" strokeLinejoin="round">
         {timed.map(({ e, start, dur }, i) => {
           const p = ease(interpolate(frame, [start, start + dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));

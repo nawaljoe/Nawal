@@ -220,14 +220,23 @@ const Board: React.FC = () => (
   </AbsoluteFill>
 );
 
+const BoardBlock: React.FC<{ frames: number }> = ({ frames }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 10, frames - 10, frames], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <Board />
+    </AbsoluteFill>
+  );
+};
+
 export const Scene: React.FC<{ id: string; frames: number }> = ({ id, frames }) => {
   const frame = useCurrentFrame();
   const inA = interpolate(frame, [0, 9], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const outA = interpolate(frame, [frames - 9, frames], [1, 0], { extrapolateLeft: "clamp" });
   return (
     <AbsoluteFill>
-      <Board />
-      <div style={{ position: "absolute", left: 0, top: 420, width: 1080, height: 934, opacity: inA * outA }}>
+      <div style={{ position: "absolute", left: 0, top: 300, width: 1080, height: 1012, opacity: inA * outA }}>
         <Whiteboard id={id} frames={frames} />
       </div>
     </AbsoluteFill>
@@ -270,6 +279,9 @@ export const HalalBisnes: React.FC = () => {
       <AbsoluteFill style={{ transform: inBeep ? undefined : `translateY(${ty}px) scale(${scale})`, transformOrigin: `50% ${oy}%` }}>
         <OffthreadVideo src={staticFile("halal-bisnes/base.mp4")} muted />
       </AbsoluteFill>
+      <Sequence from={TL.block.f0} durationInFrames={TL.block.f1 - TL.block.f0}>
+        <BoardBlock frames={TL.block.f1 - TL.block.f0} />
+      </Sequence>
       {(TL.scenes as { id: string; f0: number; f1: number }[]).map((s) => (
         <Sequence key={s.id} from={s.f0} durationInFrames={s.f1 - s.f0}>
           <Scene id={s.id[0]} frames={s.f1 - s.f0} />
@@ -302,6 +314,7 @@ export const WhiteboardPreview: React.FC = () => {
         const n = s.f1 - s.f0; const from = at; at += n + 6;
         return (
           <Sequence key={s.id} from={from} durationInFrames={n + 6}>
+            <Board />
             <Scene id={s.id[0]} frames={n} />
           </Sequence>
         );
