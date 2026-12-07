@@ -1,7 +1,7 @@
 // Animasi whiteboard: pen penanda hitam melukis garisan (stroke-dashoffset) + tulisan tangan (wipe).
 // Setiap babak ialah senarai elemen {d, w, ...}; masa lukisan diagihkan mengikut "berat" supaya
 // lukisan siap sebelum babak tamat dan sentiasa muncul serentak dengan dialog.
-import React from "react";
+import React, { useMemo } from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
 
 export const INK = "#14171F";
@@ -42,6 +42,107 @@ type El = {
   gap?: number; // jeda sebelum elemen ini (berat)
 };
 type Title = { text: string; y: number; size: number; color: string; atFrac: number };
+
+
+// ---- Tangan memegang pen penanda: hujung pen mengikut titik lukisan sebenar (getPointAtLength) ----
+type Timed = { e: El; start: number; dur: number };
+const SVGNS = "http://www.w3.org/2000/svg";
+const measure = (d: string) => {
+  const p = document.createElementNS(SVGNS, "path");
+  p.setAttribute("d", d);
+  return { p, L: p.getTotalLength() };
+};
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const SKIN = "#E9B994";
+const SKIN_D = "#C48F68";
+
+const Hand: React.FC<{ frame: number; timed: Timed[]; titles: Title[]; frames: number }> = ({ frame, timed, titles, frames }) => {
+  const meas = useMemo(() => timed.map((t) => measure(t.e.d)), [timed.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  type Ev = { s: number; e: number; c: string; at: (p: number) => [number, number] };
+  const evs: Ev[] = [
+    ...timed.map((t, i) => ({
+      s: t.start,
+      e: t.start + t.dur,
+      c: t.e.c ?? INK,
+      at: (p: number): [number, number] => {
+        const pt = meas[i].p.getPointAtLength(ease(clamp01(p)) * meas[i].L);
+        return [pt.x, pt.y];
+      },
+    })),
+    ...titles.map((tt) => {
+      const s0 = tt.atFrac * frames;
+      const tw = tt.text.length * tt.size * 0.63;
+      const x0 = 480 - tw / 2;
+      return {
+        s: s0,
+        e: s0 + TITLE_FR,
+        c: tt.color,
+        at: (p: number): [number, number] => [x0 + clamp01(p) * tw, tt.y - tt.size * 0.3 + Math.sin(p * 16) * 6],
+      };
+    }),
+  ].sort((a, b) => a.s - b.s);
+  const first = evs[0];
+  const lastEnd = Math.max(...evs.map((x) => x.e));
+  const lastEv = evs.find((x) => x.e === lastEnd)!;
+  const OFF: [number, number] = [520, 470];
+  let pos: [number, number] | null = null;
+  let col = INK;
+  if (frame < first.s) {
+    const k = clamp01((frame - (first.s - 14)) / 14);
+    if (k > 0) {
+      const p0 = first.at(0);
+      const kk = Easing.out(Easing.cubic)(k);
+      pos = [p0[0] + OFF[0] * (1 - kk), p0[1] + OFF[1] * (1 - kk)];
+      col = first.c;
+    }
+  } else if (frame > lastEnd) {
+    const k = clamp01((frame - lastEnd) / 16);
+    if (k < 1) {
+      const p1 = lastEv.at(1);
+      const kk = Easing.in(Easing.cubic)(k);
+      pos = [p1[0] + OFF[0] * kk, p1[1] + OFF[1] * kk];
+      col = lastEv.c;
+    }
+  } else {
+    for (let i = 0; i < evs.length; i++) {
+      const ev = evs[i];
+      if (frame >= ev.s && frame <= ev.e) {
+        pos = ev.at((frame - ev.s) / Math.max(1, ev.e - ev.s));
+        col = ev.c;
+        break;
+      }
+      const nx = evs[i + 1];
+      if (nx && frame > ev.e && frame < nx.s) {
+        const k = ease(clamp01((frame - ev.e) / Math.max(1, nx.s - ev.e)));
+        const a = ev.at(1), b = nx.at(0);
+        pos = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * 18];
+        col = nx.c;
+        break;
+      }
+    }
+  }
+  if (!pos) return null;
+  const jx = Math.sin(frame * 0.9) * 1.1, jy = Math.cos(frame * 1.3) * 1.1;
+  return (
+    <g transform={`translate(${pos[0] + jx} ${pos[1] + jy}) rotate(52) scale(0.9)`} style={{ filter: "drop-shadow(0 12px 12px rgba(0,0,0,0.22))" }}>
+      {/* lengan baju + lengan */}
+      <path d="M300 -46 L470 -58 L470 82 L300 70 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="2" />
+      <path d="M455 -62 L980 -80 L980 110 L455 88 Z" fill="#25345F" />
+      <path d="M455 -62 L455 88" stroke="#1A2547" strokeWidth="8" />
+      {/* pen */}
+      <path d="M0 0 L30 -8 L30 8 Z" fill={col} />
+      <rect x="28" y="-10" width="190" height="20" rx="5" fill="#1B2236" />
+      <rect x="176" y="-10" width="11" height="20" fill="#C9A24B" />
+      {/* tapak tangan */}
+      <path d="M128 -34 C 175 -58 270 -56 312 -22 C 338 8 326 62 280 84 C 220 104 150 78 126 44 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="2.5" />
+      {/* jari telunjuk (atas pen) */}
+      <path d="M62 -26 C 62 -36 160 -42 190 -34 L190 -2 C 150 -2 86 0 66 -4 Z" fill={SKIN} stroke={SKIN_D} strokeWidth="2.5" strokeLinejoin="round" />
+      {/* ibu jari (bawah pen) */}
+      <path d="M84 6 C 84 -2 150 2 186 4 L192 34 C 150 42 100 38 88 28 Z" fill="#EFC3A0" stroke={SKIN_D} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M196 -4 L260 -2 M200 24 L266 26" stroke={SKIN_D} strokeWidth="2" strokeLinecap="round" />
+    </g>
+  );
+};
 
 const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
   // A — PASARAN LEBIH LUAS
@@ -129,6 +230,7 @@ const ELEMENTS: Record<string, { els: El[]; titles: Title[] }> = {
 };
 
 const ease = Easing.inOut(Easing.cubic);
+const TITLE_FR = 20;
 
 export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frames }) => {
   const frame = useCurrentFrame();
@@ -143,11 +245,9 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
     const dur = ((e.w ?? 1) / totalW) * drawEnd * 0.95;
     return { e, start, dur };
   });
-  const pop = interpolate(frame, [0, 10], [0, 1], { extrapolateRight: "clamp" });
-  const exit = interpolate(frame, [frames - 8, frames], [1, 0], { extrapolateLeft: "clamp" });
   void fps;
   return (
-    <svg viewBox="0 0 960 830" width="100%" height="100%" style={{ opacity: 1 }}>
+    <svg viewBox="0 0 960 830" width="100%" height="100%" style={{ opacity: 1, overflow: "visible" }}>
       <defs>
         <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence baseFrequency="0.018" numOctaves="2" seed="7" result="n" />
@@ -167,22 +267,22 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
                 fill="none"
                 stroke={e.c ?? INK}
                 strokeWidth={e.sw ?? 6}
-                strokeDasharray={e.dash ? "0.02 0.02" : "1 1"}
-                strokeDashoffset={e.dash ? 0 : 1 - p}
-                opacity={e.dash ? (p > 0 ? 1 : 0) : 1}
-                style={e.dash ? { clipPath: undefined } : undefined}
+                strokeDasharray="1 1"
+                strokeDashoffset={1 - p}
               />
             </g>
           );
         })}
       </g>
       {titles.map((t, i) => {
-        const s = t.atFrac * frames;
-        const w = interpolate(frame, [s, s + 14], [0, 960], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        const s0 = t.atFrac * frames;
+        const tw = t.text.length * t.size * 0.63;
+        const x0 = 480 - tw / 2;
+        const pr = interpolate(frame, [s0, s0 + TITLE_FR], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
         return (
           <g key={i}>
             <clipPath id={`tc${id}${i}`}>
-              <rect x="0" y={t.y - t.size} width={w} height={t.size * 1.4} />
+              <rect x={x0 - 12} y={t.y - t.size} width={pr * (tw + 24)} height={t.size * 1.4} />
             </clipPath>
             <text
               x="480"
@@ -199,6 +299,7 @@ export const Whiteboard: React.FC<{ id: string; frames: number }> = ({ id, frame
           </g>
         );
       })}
+      <Hand frame={frame} timed={timed} titles={titles} frames={frames} />
       {id === "E" && (
         <foreignObject x="610" y="495" width="220" height="200" style={{ overflow: "visible" }}>
           <Img
