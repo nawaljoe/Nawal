@@ -149,7 +149,7 @@ const TitleCard: React.FC = () => {
   );
 };
 
-export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean }> = ({ hideText, hideLogo }) => {
+export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean; hideCaption?: boolean }> = ({ hideText, hideLogo, hideCaption }) => {
   const frame = useCurrentFrame();
   const [h] = useState(() => delayRender("font"));
   useEffect(() => {
@@ -215,7 +215,7 @@ export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean }> = 
           {c.sfx !== "no" ? <Sequence from={4}><Audio src={staticFile("ustaz-broll/sfx/ding.wav")} volume={0.16} /></Sequence> : null}
         </Sequence>
       ))}
-      {hideText ? null : <Caption />}
+      {hideText || hideCaption ? null : <Caption />}
       {/* LAPISAN 7 — logo: jata Johor + Maju Johor (atas), tera air Fared Khalid (bawah) */}
       {hideLogo ? null : <Img src={staticFile("ustaz-broll/logo.png")} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, pointerEvents: "none" }} />}
     </AbsoluteFill>
