@@ -1,0 +1,1528 @@
+[
+ {
+  "f0": 0,
+  "f1": 33,
+  "words": [
+   {
+    "t": "Untuk",
+    "hl": false
+   },
+   {
+    "t": "permohonan",
+    "hl": false
+   },
+   {
+    "t": "ini",
+    "hl": false
+   },
+   {
+    "t": "bukanlah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 34,
+  "f1": 117,
+  "words": [
+   {
+    "t": "semata-mata",
+    "hl": false
+   },
+   {
+    "t": "kepada",
+    "hl": false
+   },
+   {
+    "t": "pelajar-pelajar",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 118,
+  "f1": 160,
+  "words": [
+   {
+    "t": "tahfiz",
+    "hl": false
+   },
+   {
+    "t": "ataupun",
+    "hl": false
+   },
+   {
+    "t": "guru-guru",
+    "hl": false
+   },
+   {
+    "t": "tahfiz",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 161,
+  "f1": 204,
+  "words": [
+   {
+    "t": "semata-mata",
+    "hl": false
+   },
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "kepada",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 205,
+  "f1": 279,
+  "words": [
+   {
+    "t": "mereka-mereka",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "pernah",
+    "hl": false
+   },
+   {
+    "t": "menghafaz",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 280,
+  "f1": 329,
+  "words": [
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "sekarang",
+    "hl": false
+   },
+   {
+    "t": "telah",
+    "hl": false
+   },
+   {
+    "t": "menjadi",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 334,
+  "f1": 392,
+  "words": [
+   {
+    "t": "telah",
+    "hl": false
+   },
+   {
+    "t": "bekerja",
+    "hl": false
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "bidang",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 393,
+  "f1": 459,
+  "words": [
+   {
+    "t": "profesional",
+    "hl": false
+   },
+   {
+    "t": "seperti",
+    "hl": false
+   },
+   {
+    "t": "peguam",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 460,
+  "f1": 528,
+  "words": [
+   {
+    "t": "doktor",
+    "hl": false
+   },
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "sebagainya",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "pernah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 529,
+  "f1": 577,
+  "words": [
+   {
+    "t": "menghafaz",
+    "hl": false
+   },
+   {
+    "t": "Quran",
+    "hl": false
+   },
+   {
+    "t": "pun",
+    "hl": false
+   },
+   {
+    "t": "boleh",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 578,
+  "f1": 623,
+  "words": [
+   {
+    "t": "juga",
+    "hl": false
+   },
+   {
+    "t": "untuk",
+    "hl": false
+   },
+   {
+    "t": "memohon",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 624,
+  "f1": 666,
+  "words": [
+   {
+    "t": "Untuk",
+    "hl": false
+   },
+   {
+    "t": "syarat",
+    "hl": false
+   },
+   {
+    "t": "ini",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 667,
+  "f1": 740,
+  "words": [
+   {
+    "t": "kita",
+    "hl": false
+   },
+   {
+    "t": "faham",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "hafiz-hafiz",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 740,
+  "f1": 796,
+  "words": [
+   {
+    "t": "Quran",
+    "hl": false
+   },
+   {
+    "t": "ini",
+    "hl": false
+   },
+   {
+    "t": "kebanyakannya",
+    "hl": false
+   },
+   {
+    "t": "daripada",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 797,
+  "f1": 822,
+  "words": [
+   {
+    "t": "kecil",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "hafaz",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 823,
+  "f1": 929,
+  "words": [
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "sebagaimana",
+    "hl": false
+   },
+   {
+    "t": "peraturan",
+    "hl": false
+   },
+   {
+    "t": "ataupun",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 929,
+  "f1": 969,
+  "words": [
+   {
+    "t": "keputusan",
+    "hl": false
+   },
+   {
+    "t": "Majlis",
+    "hl": false
+   },
+   {
+    "t": "Agama",
+    "hl": false
+   },
+   {
+    "t": "Islam",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 969,
+  "f1": 1040,
+  "words": [
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "menetapkan",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "mana",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1041,
+  "f1": 1102,
+  "words": [
+   {
+    "t": "pemohon",
+    "hl": false
+   },
+   {
+    "t": "untuk",
+    "hl": false
+   },
+   {
+    "t": "elaun",
+    "hl": true
+   },
+   {
+    "t": "ini",
+    "hl": false
+   },
+   {
+    "t": "hanyalah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1102,
+  "f1": 1187,
+  "words": [
+   {
+    "t": "bagi",
+    "hl": false
+   },
+   {
+    "t": "mereka",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "berumur",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1188,
+  "f1": 1243,
+  "words": [
+   {
+    "t": "18",
+    "hl": true
+   },
+   {
+    "t": "tahun",
+    "hl": true
+   },
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "ke",
+    "hl": false
+   },
+   {
+    "t": "atas",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1249,
+  "f1": 1293,
+  "words": [
+   {
+    "t": "Ke",
+    "hl": false
+   },
+   {
+    "t": "atas",
+    "hl": false
+   },
+   {
+    "t": "ini",
+    "hl": false
+   },
+   {
+    "t": "tak",
+    "hl": false
+   },
+   {
+    "t": "kisahlah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1294,
+  "f1": 1351,
+  "words": [
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "jadi",
+    "hl": false
+   },
+   {
+    "t": "atuk",
+    "hl": false
+   },
+   {
+    "t": "ke",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1351,
+  "f1": 1395,
+  "words": [
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "jadi",
+    "hl": false
+   },
+   {
+    "t": "apa",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1396,
+  "f1": 1455,
+  "words": [
+   {
+    "t": "60",
+    "hl": false
+   },
+   {
+    "t": "tahun",
+    "hl": false
+   },
+   {
+    "t": "70",
+    "hl": false
+   },
+   {
+    "t": "tahun",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1456,
+  "f1": 1481,
+  "words": [
+   {
+    "t": "pun",
+    "hl": false
+   },
+   {
+    "t": "masih",
+    "hl": false
+   },
+   {
+    "t": "boleh",
+    "hl": false
+   },
+   {
+    "t": "lagi",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1481,
+  "f1": 1576,
+  "words": [
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "dengan",
+    "hl": false
+   },
+   {
+    "t": "syarat",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "memohon",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 1576,
+  "f1": 1617,
+  "words": [
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "kita",
+    "hl": false
+   },
+   {
+    "t": "panggil",
+    "hl": false
+   },
+   {
+    "t": "untuk",
+    "hl": false
+   },
+   {
+    "t": "sesi",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1618,
+  "f1": 1659,
+  "words": [
+   {
+    "t": "penilaian",
+    "hl": true
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "datang",
+    "hl": false
+   },
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "lulus",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 1660,
+  "f1": 1724,
+  "words": [
+   {
+    "t": "sebagaimana",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "dinyatakan",
+    "hl": false
+   },
+   {
+    "t": "itulah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1725,
+  "f1": 1773,
+  "words": [
+   {
+    "t": "Dan",
+    "hl": false
+   },
+   {
+    "t": "selain",
+    "hl": false
+   },
+   {
+    "t": "daripada",
+    "hl": false
+   },
+   {
+    "t": "itu",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1774,
+  "f1": 1856,
+  "words": [
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "kena",
+    "hl": false
+   },
+   {
+    "t": "bermastautin",
+    "hl": true
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1857,
+  "f1": 1924,
+  "words": [
+   {
+    "t": "Ini",
+    "hl": false
+   },
+   {
+    "t": "syarat",
+    "hl": false
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "dinyatakanlah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1925,
+  "f1": 1965,
+  "words": [
+   {
+    "t": "Kadang-kadang",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "orang",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 1966,
+  "f1": 2012,
+  "words": [
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "tak",
+    "hl": false
+   },
+   {
+    "t": "bermastautin",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 2012,
+  "f1": 2065,
+  "words": [
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "maka",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "tak",
+    "hl": false
+   },
+   {
+    "t": "layak",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 2082,
+  "f1": 2170,
+  "words": [
+   {
+    "t": "Kecuali",
+    "hl": false
+   },
+   {
+    "t": "melainkan",
+    "hl": false
+   },
+   {
+    "t": "dengan",
+    "hl": false
+   },
+   {
+    "t": "kebenaran",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2171,
+  "f1": 2225,
+  "words": [
+   {
+    "t": "ataupun",
+    "hl": false
+   },
+   {
+    "t": "keputusan",
+    "hl": false
+   },
+   {
+    "t": "Majlis",
+    "hl": false
+   },
+   {
+    "t": "Agama",
+    "hl": false
+   },
+   {
+    "t": "Islam",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2226,
+  "f1": 2266,
+  "words": [
+   {
+    "t": "Maksudnya",
+    "hl": false
+   },
+   {
+    "t": "mungkin",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "tak",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2266,
+  "f1": 2329,
+  "words": [
+   {
+    "t": "bermastautin",
+    "hl": true
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "ada",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2330,
+  "f1": 2438,
+  "words": [
+   {
+    "t": "sumbangan",
+    "hl": true
+   },
+   {
+    "t": "semasa",
+    "hl": false
+   },
+   {
+    "t": "bukan",
+    "hl": false
+   },
+   {
+    "t": "sumbangan",
+    "hl": true
+   },
+   {
+    "t": "yang",
+    "hl": false
+   },
+   {
+    "t": "lama",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2440,
+  "f1": 2480,
+  "words": [
+   {
+    "t": "Dan",
+    "hl": false
+   },
+   {
+    "t": "mungkin",
+    "hl": false
+   },
+   {
+    "t": "dulu",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "pernah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2480,
+  "f1": 2559,
+  "words": [
+   {
+    "t": "wakil",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "pertandingan",
+    "hl": false
+   },
+   {
+    "t": "hafazan",
+    "hl": false
+   },
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "sebagainya",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2560,
+  "f1": 2618,
+  "words": [
+   {
+    "t": "Tapi",
+    "hl": false
+   },
+   {
+    "t": "sekarang",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "tak",
+    "hl": false
+   },
+   {
+    "t": "duduk",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2619,
+  "f1": 2680,
+  "words": [
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "secara",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2680,
+  "f1": 2757,
+  "words": [
+   {
+    "t": "rasminya",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "tak",
+    "hl": false
+   },
+   {
+    "t": "ada",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2758,
+  "f1": 2817,
+  "words": [
+   {
+    "t": "menyumbang",
+    "hl": false
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2818,
+  "f1": 2860,
+  "words": [
+   {
+    "t": "Itu",
+    "hl": false
+   },
+   {
+    "t": "kita",
+    "hl": false
+   },
+   {
+    "t": "akan",
+    "hl": false
+   },
+   {
+    "t": "bawa",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2860,
+  "f1": 2910,
+  "words": [
+   {
+    "t": "kepada",
+    "hl": false
+   },
+   {
+    "t": "pihak",
+    "hl": false
+   },
+   {
+    "t": "Majlis",
+    "hl": false
+   },
+   {
+    "t": "Agama",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2911,
+  "f1": 2962,
+  "words": [
+   {
+    "t": "Islam",
+    "hl": false
+   },
+   {
+    "t": "untuk",
+    "hl": false
+   },
+   {
+    "t": "dipertimbangkan",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 2965,
+  "f1": 3006,
+  "words": [
+   {
+    "t": "Tapi",
+    "hl": false
+   },
+   {
+    "t": "maksudnya",
+    "hl": false
+   },
+   {
+    "t": "kat",
+    "hl": false
+   },
+   {
+    "t": "situ",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3007,
+  "f1": 3060,
+  "words": [
+   {
+    "t": "selain",
+    "hl": false
+   },
+   {
+    "t": "daripada",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "umur",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3061,
+  "f1": 3092,
+  "words": [
+   {
+    "t": "18",
+    "hl": true
+   },
+   {
+    "t": "tahun",
+    "hl": true
+   },
+   {
+    "t": "ke",
+    "hl": false
+   },
+   {
+    "t": "atas",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3092,
+  "f1": 3142,
+  "words": [
+   {
+    "t": "bermastautin",
+    "hl": true
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3154,
+  "f1": 3230,
+  "words": [
+   {
+    "t": "maksudnya",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "berada",
+    "hl": false
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3230,
+  "f1": 3259,
+  "words": [
+   {
+    "t": "lah",
+    "hl": false
+   },
+   {
+    "t": "walaupun",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "bukan",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3259,
+  "f1": 3313,
+  "words": [
+   {
+    "t": "anak",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "dah",
+    "hl": false
+   },
+   {
+    "t": "lama",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3314,
+  "f1": 3400,
+  "words": [
+   {
+    "t": "bermastautin",
+    "hl": true
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "dan",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "ada",
+    "hl": false
+   },
+   {
+    "t": "sumbangan",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 3401,
+  "f1": 3439,
+  "words": [
+   {
+    "t": "Sumbangan",
+    "hl": true
+   },
+   {
+    "t": "ini",
+    "hl": false
+   },
+   {
+    "t": "maksudnya",
+    "hl": false
+   },
+   {
+    "t": "kalau",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3439,
+  "f1": 3470,
+  "words": [
+   {
+    "t": "mungkin",
+    "hl": false
+   },
+   {
+    "t": "jadi",
+    "hl": false
+   },
+   {
+    "t": "guru",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3474,
+  "f1": 3541,
+  "words": [
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "walaupun",
+    "hl": false
+   },
+   {
+    "t": "bukan",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3541,
+  "f1": 3581,
+  "words": [
+   {
+    "t": "orang",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "tapi",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "dah",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3581,
+  "f1": 3641,
+  "words": [
+   {
+    "t": "bermastautin",
+    "hl": true
+   },
+   {
+    "t": "di",
+    "hl": false
+   },
+   {
+    "t": "Johor",
+    "hl": false
+   },
+   {
+    "t": "selama",
+    "hl": false
+   },
+   {
+    "t": "5",
+    "hl": true
+   },
+   {
+    "t": "tahun",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "f0": 3641,
+  "f1": 3676,
+  "words": [
+   {
+    "t": "Itu",
+    "hl": false
+   },
+   {
+    "t": "syarat",
+    "hl": false
+   },
+   {
+    "t": "5",
+    "hl": true
+   },
+   {
+    "t": "tahun",
+    "hl": true
+   },
+   {
+    "t": "eh",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "f0": 3676,
+  "f1": 3727,
+  "words": [
+   {
+    "t": "Maka",
+    "hl": false
+   },
+   {
+    "t": "dia",
+    "hl": false
+   },
+   {
+    "t": "boleh",
+    "hl": false
+   },
+   {
+    "t": "memohon",
+    "hl": true
+   }
+  ]
+ }
+]

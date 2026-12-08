@@ -1,3 +1,6 @@
 tiktok-sijil-halal/output/*.mp4
 tiktok-sijil-halal/hyperframes/.hyperframes/
 __pycache__/
+
+remotion-video/public/ustaz-broll/
+remotion-video/out/
