@@ -66,8 +66,8 @@ const Caption: React.FC = () => {
   const op = interpolate(l, [0, 5], [0, 1], { extrapolateRight: "clamp" }) * interpolate(frame, [c.f1 - 4, c.f1], [1, 0], { extrapolateLeft: "clamp" });
   const ty = interpolate(l, [0, 7], [14, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 1385, height: 180, display: "flex", alignItems: "center", justifyContent: "center", opacity: op, transform: `translateY(${ty}px)` }}>
-      <div style={{ textAlign: "center", fontFamily: "SoraCap, sans-serif", fontWeight: 700, fontSize: 64, lineHeight: 1.22, color: "#fff", letterSpacing: -0.5, textShadow: "0 3px 18px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8)" }}>
+    <div style={{ position: "absolute", left: 70, right: 70, top: 1379, height: 150, display: "flex", alignItems: "center", justifyContent: "center", opacity: op, transform: `translateY(${ty}px)` }}>
+      <div style={{ textAlign: "center", fontFamily: "SoraCap, sans-serif", fontWeight: 700, fontSize: 58, lineHeight: 1.18, color: "#fff", letterSpacing: -0.5, textShadow: "0 3px 18px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.8)" }}>
         {c.words.map((w, i) => (
           <React.Fragment key={i}>
             {w.hl ? (
