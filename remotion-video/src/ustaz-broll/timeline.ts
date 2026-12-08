@@ -21,10 +21,10 @@ export const CLIP_LEN: Record<string, number> = {
 };
 
 export const SEGS: Seg[] = [
-  { clip: "IMG_8359", from: 2.0, to: 6.4, inAt: 0.1, focus: 0.62, zoom: [1.05, 1.12], pan: -14, why: "pelajar tahfiz" },
-  { clip: "IMG_8360", from: 6.4, to: 10.4, inAt: 0.2, focus: 0.6, zoom: [1.06, 1.12], pan: 12, why: "mereka yang pernah menghafaz" },
-  { clip: "IMG_8361", from: 10.4, to: 13.6, inAt: 0.05, focus: 0.7, zoom: [1.05, 1.1], pan: -10, why: "membaca/menghafaz Quran" },
-  { clip: "IMG_8356", from: 13.6, to: 19.8, inAt: 0.1, focus: 0.5, zoom: [1.06, 1.13], pan: 14, why: "bekerja bidang profesional" },
+  { clip: "IMG_8359", from: 0.0, to: 4.4, inAt: 0.1, focus: 0.62, zoom: [1.05, 1.12], pan: -14, why: "pelajar tahfiz (kad tajuk)" },
+  { clip: "IMG_8360", from: 4.4, to: 8.4, inAt: 0.2, focus: 0.6, zoom: [1.06, 1.12], pan: 12, why: "mereka yang pernah menghafaz" },
+  { clip: "IMG_8361", from: 8.4, to: 11.6, inAt: 0.05, focus: 0.7, zoom: [1.05, 1.1], pan: -10, why: "membaca/menghafaz Quran" },
+  { clip: "IMG_8356", from: 11.6, to: 17.6, inAt: 0.1, focus: 0.5, zoom: [1.06, 1.13], pan: 14, why: "bekerja bidang profesional" },
 
   { clip: "IMG_8362", from: 22.0, to: 31.0, inAt: 0.2, focus: 0.55, zoom: [1.04, 1.12], pan: -16, why: "hafiz-hafiz Quran dari kecil" },
   { clip: "IMG_1491", from: 31.0, to: 39.3, inAt: 0.1, focus: 0.5, zoom: [1.06, 1.14], pan: 12, why: "keputusan Majlis, umur 18 tahun" },

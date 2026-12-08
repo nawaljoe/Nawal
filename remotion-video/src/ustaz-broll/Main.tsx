@@ -123,6 +123,32 @@ const CalloutCard: React.FC<{ c: CalloutT }> = ({ c }) => {
   );
 };
 
+const TITLE: { t: string; bg: string; ul: string }[] = [
+  { t: "ORANG AWAM", bg: BLUE, ul: RED },
+  { t: "BOLEH MOHON", bg: BLUE, ul: RED },
+  { t: "ELAUN ISBAT?", bg: RED, ul: "#fff" },
+];
+const TITLE_IN = 14, TITLE_OUT = Math.round(6.2 * FPS);
+const TitleCard: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < TITLE_IN || frame >= TITLE_OUT) return null;
+  const out = interpolate(frame, [TITLE_OUT - 10, TITLE_OUT], [1, 0], { extrapolateLeft: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, transform: `translateY(${(1 - out) * -40}px)`, opacity: out }}>
+      {TITLE.map((l, i) => {
+        const k = frame - TITLE_IN - i * 5;
+        const s = spring({ frame: k, fps, config: { damping: 14, stiffness: 170, mass: 0.7 } });
+        return (
+          <div key={i} style={{ background: l.bg, borderBottom: `8px solid ${l.ul}`, borderRadius: 16, padding: "4px 38px 10px", fontFamily: "SoraCap, sans-serif", fontWeight: 700, fontSize: 108, lineHeight: 1.08, letterSpacing: -2, color: "#fff", whiteSpace: "nowrap", boxShadow: "0 14px 40px rgba(0,0,0,.45)", opacity: Math.min(1, Math.max(0, k / 4)), transform: `translateX(${(1 - s) * -110}px) scale(${0.94 + 0.06 * s})` }}>
+            {l.t}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean }> = ({ hideText, hideLogo }) => {
   const frame = useCurrentFrame();
   const [h] = useState(() => delayRender("font"));
@@ -173,6 +199,7 @@ export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean }> = 
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 640, background: "linear-gradient(180deg,rgba(10,6,5,0) 0%,rgba(10,6,5,.5) 100%)", pointerEvents: "none" }} />
       {/* LAPISAN 4 — sari kata */}
       {/* LAPISAN 5 — callout teks tema Johor */}
+      {hideText ? null : <TitleCard />}
       {hideText ? null : CALLOUTS.map((c, i) => <CalloutCard key={i} c={c} />)}
       {/* LAPISAN 6 — SFX (halus, di bawah suara) */}
       {groups.map((g, i) => (
@@ -181,6 +208,7 @@ export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean }> = 
           <Sequence from={Math.round(g.e * FPS) - TRANS - 2}><Audio src={staticFile("ustaz-broll/sfx/whoosh_out.wav")} volume={0.26} /></Sequence>
         </React.Fragment>
       ))}
+      <Sequence from={TITLE_IN}><Audio src={staticFile("ustaz-broll/sfx/hit.wav")} volume={0.36} /></Sequence>
       {CALLOUTS.map((c, i) => (
         <Sequence key={`c${i}`} from={Math.round(c.from * FPS)}>
           <Audio src={staticFile(`ustaz-broll/sfx/${c.sfx}.wav`)} volume={c.sfx === "hit" ? 0.34 : 0.28} />

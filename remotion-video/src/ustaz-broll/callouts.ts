@@ -5,7 +5,6 @@ export type Callout = {
   sfx: "pop" | "hit" | "no"; // bunyi masuk
 };
 export const CALLOUTS: Callout[] = [
-  { from: 0.2, to: 3.5, badge: "crescent", title: "SYARAT PERMOHONAN", sub: "Elaun · bukan pelajar tahfiz sahaja", sfx: "pop" },
   { from: 14.0, to: 18.4, badge: "check", title: "PROFESIONAL PUN BOLEH", sub: "Peguam · Doktor · Hafiz Quran", sfx: "pop" },
   { from: 37.0, to: 41.8, badge: "18+", title: "UMUR 18 TAHUN", sub: "dan ke atas", sfx: "hit" },
   { from: 46.0, to: 49.4, badge: "check", title: "60 · 70 TAHUN PUN BOLEH", sub: "dengan syarat lulus penilaian", sfx: "pop" },
