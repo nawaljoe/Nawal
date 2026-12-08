@@ -123,7 +123,7 @@ const CalloutCard: React.FC<{ c: CalloutT }> = ({ c }) => {
   );
 };
 
-export const UstazBroll: React.FC = () => {
+export const UstazBroll: React.FC<{ hideText?: boolean; hideLogo?: boolean }> = ({ hideText, hideLogo }) => {
   const frame = useCurrentFrame();
   const [h] = useState(() => delayRender("font"));
   useEffect(() => {
@@ -173,7 +173,7 @@ export const UstazBroll: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 640, background: "linear-gradient(180deg,rgba(10,6,5,0) 0%,rgba(10,6,5,.5) 100%)", pointerEvents: "none" }} />
       {/* LAPISAN 4 — sari kata */}
       {/* LAPISAN 5 — callout teks tema Johor */}
-      {CALLOUTS.map((c, i) => <CalloutCard key={i} c={c} />)}
+      {hideText ? null : CALLOUTS.map((c, i) => <CalloutCard key={i} c={c} />)}
       {/* LAPISAN 6 — SFX (halus, di bawah suara) */}
       {groups.map((g, i) => (
         <React.Fragment key={`g${i}`}>
@@ -187,9 +187,9 @@ export const UstazBroll: React.FC = () => {
           {c.sfx !== "no" ? <Sequence from={4}><Audio src={staticFile("ustaz-broll/sfx/ding.wav")} volume={0.16} /></Sequence> : null}
         </Sequence>
       ))}
-      <Caption />
+      {hideText ? null : <Caption />}
       {/* LAPISAN 7 — logo: jata Johor + Maju Johor (atas), tera air Fared Khalid (bawah) */}
-      <Img src={staticFile("ustaz-broll/logo.png")} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, pointerEvents: "none" }} />
+      {hideLogo ? null : <Img src={staticFile("ustaz-broll/logo.png")} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, pointerEvents: "none" }} />}
     </AbsoluteFill>
   );
 };
