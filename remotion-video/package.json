@@ -26,7 +26,10 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "gambar": "node scripts/pasang_gambar.mjs",
+    "bkj:dokumen": "node scripts/jana_dokumen.ts",
+    "bkj:render": "remotion render BKJ out/BKJ.mp4 --codec=h264 --crf=18"
   },
   "allowScripts": {
     "esbuild": false
