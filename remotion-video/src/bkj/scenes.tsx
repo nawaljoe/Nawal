@@ -372,14 +372,10 @@ export const Harapan: React.FC<T> = ({ t }) => {
       </div>
       {endP > 0 && (
         <AbsoluteFill style={{ opacity: endP }}>
-          <div style={{ position: "absolute", left: W / 2 - 150, top: 420 + (1 - easeOut(endP)) * 40, width: 300, height: 300, borderRadius: "50%", border: `4px dashed ${GOLD}`, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 8 }}>
-            <div style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 34, letterSpacing: 3, ...GOLD_TEXT }}>RUANG LOGO</div>
-            <div style={{ fontFamily: FONT_B, fontWeight: 600, fontSize: 18, letterSpacing: 2, color: "rgba(255,255,255,0.6)" }}>300×300 · PNG TELUS</div>
-          </div>
-          <div style={{ ...C, top: 800 }}><div style={{ fontFamily: FONT_B, fontWeight: 600, fontSize: 30, letterSpacing: 8, color: GOLD_LIGHT }}>KERAJAAN NEGERI</div></div>
-          <div style={{ ...C, top: 850 }}><Shine t={t} t0={204.4} style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 150, lineHeight: 1.1 }}>JOHOR</Shine></div>
-          <div style={{ ...C, top: 1040 }}><div style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 42, letterSpacing: 4, color: "#fff" }}>BANTUAN KASIH JOHOR</div></div>
-          <div style={{ ...C, top: 1110 }}><div style={{ fontFamily: FONT_B, fontWeight: 600, fontSize: 26, letterSpacing: 4, color: "rgba(255,255,255,0.75)" }}>HAL EHWAL AGAMA ISLAM NEGERI JOHOR</div></div>
+          <div style={{ ...C, top: 700 }}><div style={{ fontFamily: FONT_B, fontWeight: 600, fontSize: 30, letterSpacing: 8, color: GOLD_LIGHT }}>KERAJAAN NEGERI</div></div>
+          <div style={{ ...C, top: 750 }}><Shine t={t} t0={204.4} style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 150, lineHeight: 1.1 }}>JOHOR</Shine></div>
+          <div style={{ ...C, top: 940 }}><div style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 42, letterSpacing: 4, color: "#fff" }}>BANTUAN KASIH JOHOR</div></div>
+          <div style={{ ...C, top: 1010 }}><div style={{ fontFamily: FONT_B, fontWeight: 600, fontSize: 26, letterSpacing: 4, color: "rgba(255,255,255,0.75)" }}>HAL EHWAL AGAMA ISLAM NEGERI JOHOR</div></div>
         </AbsoluteFill>
       )}
     </Scene>

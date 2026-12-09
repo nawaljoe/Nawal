@@ -44,7 +44,7 @@ Letak fail di `public/bkj/gambar/ruang-01.jpg` … `ruang-13.jpg` (jpg/png/webp)
 | RUANG GAMBAR 11 | Fasa 5 senarai B (2:18) | 860×250 (landskap) → eksport 1720×500 | Pembantu TAJ, penyelia KAFA, pengurusan muallaf |
 | RUANG GAMBAR 12 | Peranan (2:43) | 860×400 (landskap) → eksport 1720×800 | Mendidik, mengajar Al-Quran, menguruskan masjid |
 | RUANG GAMBAR 13 | Penutup (3:15) | 640×800 (potret) → eksport 1280×1600 | Kebajikan rakyat / penerima BKJ |
-| RUANG LOGO | Kad penutup (3:24) | 300×300 PNG telus | Logo Kerajaan Negeri Johor / BKJ |
+| Outro FK | Disambung selepas 3:27 | FK_OUTRO.mp4 (10s) |
 
 ## 3. Senarai SFX mengikut timestamp
 
