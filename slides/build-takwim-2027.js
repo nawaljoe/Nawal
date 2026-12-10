@@ -1,7 +1,7 @@
 const pptxgen = require('pptxgenjs');
 const pres = new pptxgen();
 pres.layout = 'LAYOUT_16x9'; // 10 x 5.625
-pres.title = 'Perancangan Pelaksanaan Takwim 2027';
+pres.title = 'Perbincangan Penyelarasan Takwim 2027';
 const NAVY = '0B1E6B', DEEP = 'E9EDF8', RED = 'E3202B', WHITE = 'FFFFFF', CARD = 'C9D3F5', MUTED = '3A4670';
 const para = (o) => ({ line: { color: o.fill.color, width: 0 }, ...o });
 const shadow = () => ({ type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 });
@@ -44,14 +44,15 @@ s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 6.4, y: -0.9, w: 4.8, h: 1.9, fi
 s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 0.35, y: 0.35, w: 0.9, h: 0.3, fill: { color: RED } }));
 s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 1.05, y: 0.35, w: 0.45, h: 0.3, fill: { color: NAVY } }));
 s.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 1.0, w: 8.8, h: 2.6, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 12, offset: 4, angle: 90 } });
-s.addText('PERANCANGAN PELAKSANAAN', { x: 1.5, y: 1.3, w: 7.0, h: 0.5, fontFace: 'Arial', fontSize: 22, bold: true, color: WHITE, charSpacing: 2, margin: 0, isTextBox: true });
+s.addText('PERBINCANGAN PENYELARASAN', { x: 1.5, y: 1.3, w: 7.0, h: 0.5, fontFace: 'Arial', fontSize: 22, bold: true, color: WHITE, charSpacing: 2, margin: 0, isTextBox: true });
 s.addText('Takwim 2027', { x: 1.5, y: 1.85, w: 7.0, h: 1.4, fontFace: 'Arial', fontSize: 72, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
-s.addText('PORTFOLIO HAL EHWAL AGAMA ISLAM', { x: 0.6, y: 3.85, w: 8.8, h: 0.5, fontFace: 'Arial', fontSize: 26, bold: true, color: NAVY, margin: 0, isTextBox: true });
-s.addText('Negeri Johor', { x: 0.6, y: 4.4, w: 8.8, h: 0.55, fontFace: 'Arial', fontSize: 30, bold: true, color: RED, margin: 0, isTextBox: true });
+s.addText('PROGRAM / AKTIVITI PENGERUSI', { x: 0.6, y: 3.75, w: 8.0, h: 0.4, fontFace: 'Arial', fontSize: 24, bold: true, color: NAVY, margin: 0, isTextBox: true });
+s.addText('JAWATANKUASA HAL EHWAL AGAMA ISLAM', { x: 0.6, y: 4.15, w: 8.0, h: 0.4, fontFace: 'Arial', fontSize: 24, bold: true, color: NAVY, margin: 0, isTextBox: true });
+s.addText('Negeri Johor', { x: 0.6, y: 4.6, w: 8.0, h: 0.5, fontFace: 'Arial', fontSize: 28, bold: true, color: RED, margin: 0, isTextBox: true });
 s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
 s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
 addLogo(s);
-s.addNotes('Slide 1: Tajuk. Perancangan Pelaksanaan Takwim 2027, Portfolio Hal Ehwal Agama Islam Negeri Johor.');
+s.addNotes('Slide 1: Tajuk. Perbincangan Penyelarasan Takwim 2027 Program / Aktiviti Pengerusi Jawatankuasa Hal Ehwal Agama Islam Negeri Johor.');
 
 // ---------- Slide 2: Latar Belakang ----------
 const s2 = pres.addSlide();
