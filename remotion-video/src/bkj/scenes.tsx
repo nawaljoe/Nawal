@@ -267,7 +267,7 @@ export const Fasa5Intro: React.FC<T> = ({ t }) => (
   <Scene t={t} id="fasa5intro">
     <Pop t={t} t0={130.6} style={{ position: "absolute", left: 60, top: 470, width: 860, height: 210, borderRadius: 34, background: "linear-gradient(160deg,rgba(255,255,255,0.16),rgba(255,255,255,0.06))", border: `3px solid ${GOLD}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, boxShadow: "0 0 50px rgba(242,193,78,0.35)" }}>
       <div style={{ fontFamily: FONT_B, fontWeight: 600, fontSize: 26, letterSpacing: 6, color: GOLD_LIGHT }}>PERUNTUKAN</div>
-      <div style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 92, ...GOLD_TEXT }}><Counter t={t} t0={130.8} n={24.8} dur={1.6} dec={1} prefix="RM " suffix=" juta" /></div>
+      <div style={{ fontFamily: FONT_H, fontWeight: 700, fontSize: 92, ...GOLD_TEXT }}><Counter t={t} t0={130.8} n={12377750} dur={1.6} prefix="RM" /></div>
     </Pop>
     <div style={{ position: "absolute", left: 110, top: 800, width: 860 }}>
       <Karaoke t={t} size={70} words={[["KALI", 130.5], ["NI,", 130.78], ["SENARAI", 131.36], ["PENERIMANYA", 131.68], ["LEBIH", 132.28, true], ["BANYAK", 132.62, true], ["LAGI!", 133.18, true]]} />

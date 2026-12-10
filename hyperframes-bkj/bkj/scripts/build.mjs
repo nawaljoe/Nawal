@@ -188,14 +188,10 @@ function phaseHeader(n, t0, t1, end, color) {
 }
 // 5 Fasa 2
 {
-  const e2 = nid("x"); J(`tl.fromTo('#${e2}',{opacity:0,y:16},{opacity:1,y:0,duration:.4},58.46);`);
-  const two = nid("y"); J(`tl.set('#${two}',{text:'1×'},58.46);`);
   scene("fasa2", [
-    sub(42.0, 57.5, `GOLONGAN <span style="color:${GOLD}">BERKHIDMAT</span> DALAM INSTITUSI AGAMA`, 26),
-    `<div id="${e2}" style="position:absolute;left:0;width:${W}px;top:322px;text-align:center;opacity:0;${B_}font-size:32px;letter-spacing:4px;color:${INK}">DISALURKAN SEBANYAK <span id="${two}" style="${H_}font-size:54px;color:${GOLD};text-shadow:0 0 28px ${GOLD}">1×</span></div>`,
+    sub(42.0, 53.9, `GOLONGAN <span style="color:${GOLD}">BERKHIDMAT</span> DALAM INSTITUSI AGAMA`, 26),
     slot(4, 240, 380, 42.4, 1, "left", 600, 400), F2_ROWS.map((r, i) => row(r, 800 + i * 84, 74)).join(""), total(F2_TOTAL.t, F2_TOTAL.n, "JUMLAH", 1312, 80),
   ].join(""));
-  J(`tl.call(()=>{document.getElementById('${two}').textContent='2×'},[],58.86);tl.call(()=>{document.getElementById('${two}').textContent='1×'},[],58.4);`);
   phaseHeader(2, 40.0, 41.4, 60.0, PHASE_COLOR[2]);
 }
 // 6 Fasa 3
@@ -269,7 +265,7 @@ phaseHeader(4, 80.65, 81.0, 108.2, PHASE_COLOR[4]);
 }
 // 12 Fasa 5
 scene("fasa5intro", [
-  (() => { const e = div(`left:60px;top:470px;width:860px;height:210px;border-radius:34px;background:#15206B;border:3px solid ${GOLD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 50px rgba(228,32,44,.35)`, `<div style="${B_}font-size:26px;letter-spacing:6px;color:#fff">PERUNTUKAN</div><div style="${H_}font-size:92px;${yel}">${counter(nid("c"), 130.8, 24.8, 1.6, 1, "RM ", " juta")}</div>`); pop(e.id, 130.6); return out(e); })(),
+  (() => { const e = div(`left:60px;top:470px;width:860px;height:210px;border-radius:34px;background:#15206B;border:3px solid ${GOLD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 50px rgba(228,32,44,.35)`, `<div style="${B_}font-size:26px;letter-spacing:6px;color:#fff">PERUNTUKAN</div><div style="${H_}font-size:92px;${yel}">${counter(nid("c"), 130.8, 12377750, 1.6, 0, "RM")}</div>`); pop(e.id, 130.6); return out(e); })(),
   karaoke(110, 800, 860, 70, [["KALI", 130.5], ["NI,", 130.78], ["SENARAI", 131.36], ["PENERIMANYA", 131.68], ["LEBIH", 132.28, true], ["BANYAK", 132.62, true], ["LAGI!", 133.18, true]]),
 ].join(""));
 scene("fasa5a", [slot(10, 270, 380, 133.9, -1, "left", 540, 360), F5A_ROWS.map((r, i) => row(r, 770 + i * 92, i === 5 ? 100 : 82)).join(""), F5_JENAZAH_CHIPS.map((c, i) => pill(c.t, 60 + i * 300, 1346, 260, 58, c.label.toUpperCase(), 18, true, ["spade", "person", "heart"][i])).join("")].join(""));
