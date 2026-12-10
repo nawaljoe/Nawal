@@ -7,6 +7,8 @@ const para = (o) => ({ line: { color: o.fill.color, width: 0 }, ...o });
 const shadow = () => ({ type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 });
 
 // ---------- helpers ----------
+const LOGO = require('path').join(__dirname, 'assets', 'logo-johor.png');
+const addLogo = (slide) => slide.addImage({ path: LOGO, x: 8.45, y: 0.2, w: 1.11, h: 0.55, altText: 'Jata Negeri Johor dan logo Maju Johor' });
 function frame(slide, title, noteText, bw = 7.6) {
   slide.background = { color: WHITE };
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP } }));
@@ -17,6 +19,7 @@ function frame(slide, title, noteText, bw = 7.6) {
   slide.addText(title, { x: 1.1, y: 0.75, w: bw - 0.8, h: 0.95, fontFace: 'Arial', fontSize: 30, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
+  addLogo(slide);
   slide.addNotes(noteText);
 }
 function card(slide, x, y, w, h, label, items) {
@@ -47,6 +50,7 @@ s.addText('PORTFOLIO HAL EHWAL AGAMA ISLAM', { x: 0.6, y: 3.85, w: 8.8, h: 0.5, 
 s.addText('Negeri Johor', { x: 0.6, y: 4.4, w: 8.8, h: 0.55, fontFace: 'Arial', fontSize: 30, bold: true, color: RED, margin: 0, isTextBox: true });
 s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
 s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
+addLogo(s);
 s.addNotes('Slide 1: Tajuk. Perancangan Pelaksanaan Takwim 2027, Portfolio Hal Ehwal Agama Islam Negeri Johor.');
 
 // ---------- Slide 2: Latar Belakang ----------
@@ -110,6 +114,7 @@ s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 1.05, y: 0.35, w: 0.45, h: 0.3,
 s8.addText('Terima Kasih', { x: 0.5, y: 1.6, w: 9.0, h: 2.4, fontFace: 'Arial', fontSize: 90, bold: true, color: NAVY, align: 'center', valign: 'middle', margin: 0, isTextBox: true });
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
+addLogo(s8);
 s8.addNotes('Slide 8: Penutup. Terima kasih.');
 
 // pptxgenjs writes a <a:pPr> for every run; a paragraph made of several runs must keep only the first one
