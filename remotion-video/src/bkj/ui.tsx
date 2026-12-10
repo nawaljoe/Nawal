@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, continueRender, delayRender, interpolateColors, staticFile } from "remotion";
 import { Icon } from "./Icons";
-import { GAMBAR } from "./gambar.generated";
+import { GAMBAR, LATAR } from "./gambar.generated";
 import { PHASE_COLOR, SCENES, SLOTS, WIPES, type IconName, type Row } from "./cues";
 import { FONT_B, FONT_H, GOLD, GOLD_LIGHT, H, NAVY, W, clamp, easeBack, easeInOut, easeOut, fmt, lerp, prog, rand } from "./util";
 
@@ -41,18 +41,20 @@ export const Stage: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ background: `linear-gradient(180deg,#050F2E 0%,#0A2260 52%,#061744 100%)`, overflow: "hidden" }}>
       <div style={{ position: "absolute", left: -300, top: -300 + Math.sin(t * 0.25) * 60, width: 1100, height: 1100, borderRadius: "50%", background: `radial-gradient(circle, ${accent}55 0%, transparent 65%)` }} />
       <div style={{ position: "absolute", right: -400, bottom: -250 + Math.cos(t * 0.2) * 70, width: 1200, height: 1200, borderRadius: "50%", background: "radial-gradient(circle, rgba(60,120,255,0.38) 0%, transparent 65%)" }} />
+      {LATAR && <Img src={staticFile(`bkj/${LATAR}`)} style={{ position: "absolute", inset: 0, width: W, height: H, objectFit: "cover" }} />}
+      {LATAR && <AbsoluteFill style={{ background: "linear-gradient(180deg,rgba(5,15,46,0.78),rgba(8,30,90,0.62))" }} />}
+      {/* cahaya serong lembut (ganti corak bintang) */}
+      {[0, 1].map((i) => (
+        <div key={i} style={{ position: "absolute", top: -300, height: H + 600, width: 260 + i * 120, left: ((t * (14 + i * 8) + i * 620) % (W + 900)) - 450, transform: "skewX(-22deg)", background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.055),transparent)" }} />
+      ))}
+      {/* gelombang berlapis (parallax) */}
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <pattern id="star" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform={`translate(${t * 7} ${t * 4})`}>
-            <g fill="none" stroke="#FFFFFF" strokeOpacity="0.075" strokeWidth="1.6">
-              <rect x="40" y="40" width="70" height="70" />
-              <rect x="40" y="40" width="70" height="70" transform="rotate(45 75 75)" />
-              <circle cx="75" cy="75" r="22" />
-              <path d="M0 0L14 14M150 0L136 14M0 150L14 136M150 150L136 136" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width={W} height={H} fill="url(#star)" />
+        {[{ y: 1330, a: 46, f: 0.006, sp: 0.5, o: 0.13 }, { y: 1450, a: 58, f: 0.0045, sp: -0.38, o: 0.17 }, { y: 1580, a: 70, f: 0.0035, sp: 0.28, o: 0.22 }].map((w, i) => {
+          let d = `M0 ${H}`;
+          for (let x = 0; x <= W; x += 24) d += ` L${x} ${w.y + Math.sin(x * w.f + t * w.sp + i * 2) * w.a + Math.sin(x * w.f * 2.3 - t * w.sp) * w.a * 0.35}`;
+          d += ` L${W} ${H}Z`;
+          return <path key={i} d={d} fill={i === 1 ? accent : "#5B8CFF"} fillOpacity={w.o} />;
+        })}
       </svg>
       {bokeh.map((b, i) => (
         <div key={i} style={{ position: "absolute", left: b.x + Math.sin(t * 0.15 + b.ph) * 80 - b.s / 2, top: ((b.y - t * b.sp * 3) % (H + 600) + H + 600) % (H + 600) - 300, width: b.s, height: b.s, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 68%)" }} />
@@ -102,7 +104,7 @@ export const Wipes: React.FC<{ t: number }> = ({ t }) => (
 // ---------- Stepper fasa (kesinambungan visual) ----------
 export const Stepper: React.FC<{ t: number }> = ({ t }) => {
   const sc = SCENES[sceneAt(t)];
-  const vis = prog(t, 19.1, 0.5) * (1 - prog(t, 188.6, 0.4));
+  const vis = prog(t, 20.0, 0.5) * (1 - prog(t, 201.0, 0.4));
   if (vis <= 0) return null;
   const cur = sc.phase;
   return (

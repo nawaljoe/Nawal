@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FPS, buildSfx } from "./cues";
 import { Stage, Stepper, Wipes } from "./ui";
-import { Bentuk, Fasa1, Fasa2, Fasa3, Fasa4A, Fasa4B, Fasa5A, Fasa5B, Fasa5Intro, Harapan, Headers, Hook, Kubur, Kubur4, Overview, Peranan, Ringkasan, Tauliah, Teaser4 } from "./scenes";
+import { Bentuk, Fasa1, Fasa2, Fasa3, Fasa4A, Fasa4B, Fasa5A, Fasa5B, Fasa5Intro, Harapan, Headers, Hook, Kubur, Kubur4, Overview, Peranan, Ringkasan, TidakElaun, Teaser4 } from "./scenes";
 
 const SFX = buildSfx();
 
@@ -14,7 +14,7 @@ export const BKJ: React.FC = () => {
     <AbsoluteFill style={{ background: "#050F2E" }}>
       <Stage t={t} />
       <Hook t={t} /><Kubur t={t} /><Overview t={t} /><Fasa1 t={t} /><Fasa2 t={t} /><Fasa3 t={t} />
-      <Teaser4 t={t} /><Tauliah t={t} /><Fasa4A t={t} /><Fasa4B t={t} /><Kubur4 t={t} />
+      <Teaser4 t={t} /><TidakElaun t={t} /><Fasa4A t={t} /><Fasa4B t={t} /><Kubur4 t={t} />
       <Fasa5Intro t={t} /><Fasa5A t={t} /><Fasa5B t={t} /><Ringkasan t={t} /><Peranan t={t} /><Bentuk t={t} /><Harapan t={t} />
       <Headers t={t} />
       <Stepper t={t} />
