@@ -120,7 +120,7 @@ export const SCENES: SceneDef[] = [
   { id: "kubur4", from: 108.2, to: 127.4, phase: 4, title: "FASA 4 – Penggali kubur", vo: "Dan yang ni mungkin ramai tak sangka… Sukarelawan penggali kubur pun turut menerima bantuan! Ya, hampir tiga ribu sukarelawan penggali kubur termasuk dalam kategori penerima Fasa 4. Mereka yang selama ni membantu masyarakat dalam urusan pengebumian pun turut kita hargai dan santuni.",
     visual: "Layar digelapkan + riser → jeda → 'SUKARELAWAN PENGGALI KUBUR' hentaman + RUANG GAMBAR 9; counter 2,997; teks 'turut kita hargai dan santuni' perkataan demi perkataan; bar JUMLAH FASA 4 66,238.", transition: "Whoosh wipe emas" },
   { id: "fasa5intro", from: 127.4, to: 133.4, phase: 5, title: "FASA 5", vo: "Haa, sekarang kita masuk pula Fasa 5. Kali ni, senarai penerimanya lebih banyak lagi!",
-    visual: "Splash 'FASA 5'; plat peruntukan RM12,377,750 (counter) + 'LEBIH BANYAK LAGI'.", transition: "Soft cut" },
+    visual: "Splash 'FASA 5'; plat peruntukan RM24.8 juta (counter) + 'LEBIH BANYAK LAGI'.", transition: "Soft cut" },
   { id: "fasa5a", from: 133.4, to: 150.4, phase: 5, title: "FASA 5 – Senarai A", vo: "Antaranya penerima Elaun Galakan Hafaz Al-Quran, pegawai masjid dan surau, guru Al-Quran, guru takmir serta penggerak DUN. Selain tu, … pengurusan jenazah yang terdiri daripada penggali kubur, pemandu jenazah dan pemandi jenazah.",
     visual: "RUANG GAMBAR 10; 6 kad penerima; kad 'Pengurusan Jenazah' dengan 3 cip (penggali kubur / pemandu / pemandi) mengikut sebutan.", transition: "Whoosh wipe emas" },
   { id: "fasa5b", from: 150.4, to: 164.3, phase: 5, title: "FASA 5 – Senarai B", vo: "Bukan tu sahaja. Pembantu Tadika Agama Johor, penyelia KAFA, penyelia Al-Quran, AJK masjid dan surau, serta mereka yang terlibat dalam pengurusan muallaf turut termasuk dalam senarai penerima Fasa 5.",
@@ -179,7 +179,7 @@ export function buildSfx(): Sfx[] {
   add(106.8, "riser", 0.5, "Riser sebelum penggali kubur"); add(111.16, "impact", 0.75, "SUKARELAWAN PENGGALI KUBUR");
   add(111.9, "pop", 0.4, "Ruang Gambar 9"); add(116.2, "click", 0.4, "Counter 2,997"); add(117.8, "sparkle", 0.45, "2,997 siap");
   add(125.66, "sparkle", 0.35, "'hargai dan santuni'"); add(F4_TOTAL.t, "impact", 0.55, "Jumlah Fasa 4 = 66,238");
-  add(130.6, "click", 0.4, "Peruntukan RM12,377,750"); add(132.28, "hit", 0.5, "'LEBIH BANYAK LAGI'");
+  add(130.6, "click", 0.4, "Peruntukan RM24.8 juta"); add(132.28, "hit", 0.5, "'LEBIH BANYAK LAGI'");
   add(133.9, "pop", 0.35, "Ruang Gambar 10");
   F5_JENAZAH_CHIPS.forEach((c) => add(c.t, "pop", 0.35, `Cip: ${c.label}`));
   add(150.6, "hit", 0.45, "'Bukan tu sahaja'"); add(151.0, "pop", 0.35, "Ruang Gambar 11");

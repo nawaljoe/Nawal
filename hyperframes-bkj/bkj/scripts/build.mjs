@@ -96,8 +96,14 @@ function total(t0, n, label, y, h = 100, x = 60, w = 860) {
 }
 const gambar = {};
 for (const f of fs.existsSync(path.join(root, "assets/gambar")) ? fs.readdirSync(path.join(root, "assets/gambar")) : []) { const m = f.match(/^ruang-?0*(\d+)\.(jpe?g|png|webp)$/i); if (m) gambar[+m[1]] = f; }
+const topVideos = [];
 function slot(n, x, y, t0, rot = 0, from = "up") {
-  const s = SLOTS.find((q) => q.n === n), { w, h } = s; const id = nid("p"), sid = nid("s"); const portrait = h > w;
+  const s = SLOTS.find((q) => q.n === n), { w, h } = s;
+  if (n === 9) { // video (bisu) mesti elemen peringkat atas, bukan di dalam babak
+    J(`tl.fromTo('#vid9',{scale:.5,opacity:0,rotation:${rot * 0.4}},{scale:1,opacity:1,rotation:${rot},duration:.75,ease:'back.out(1.3)'},${fx(t0)});tl.to('#vid9',{opacity:.22,duration:.4},121.0);`);
+    topVideos.push(`<video id="vid9" class="clip" src="assets/ruang9_video.mp4" muted playsinline data-start="${t0}" data-duration="15.5" data-media-start="2" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover;object-position:center 30%;border-radius:36px;opacity:0;box-shadow:0 0 0 6px #E4202C,0 0 0 12px #15206B,0 30px 40px rgba(20,34,107,.35)"></video>`);
+    return "";
+  } const id = nid("p"), sid = nid("s"); const portrait = h > w;
   const from_ = from === "left" ? "x:-500" : from === "right" ? "x:500" : from === "zoom" ? "scale:.5" : "y:260";
   J(`tl.fromTo('#${id}',{${from_},opacity:0,rotation:${rot * 0.4}},{x:0,y:0,scale:1,opacity:1,rotation:${rot},duration:.75,ease:'back.out(1.3)'},${fx(t0)});`);
   J(`tl.to('#${id}',{y:6,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:${Math.ceil(12 / 2.2)}},${fx(t0 + 0.8)});`);
@@ -256,7 +262,7 @@ phaseHeader(4, 80.65, 81.0, 108.2, PHASE_COLOR[4]);
 }
 // 12 Fasa 5
 scene("fasa5intro", [
-  (() => { const e = div(`left:60px;top:470px;width:860px;height:210px;border-radius:34px;background:#15206B;border:3px solid ${GOLD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 50px rgba(228,32,44,.35)`, `<div style="${B_}font-size:26px;letter-spacing:6px;color:#fff">PERUNTUKAN</div><div style="${H_}font-size:92px;${yel}">${counter(nid("c"), 130.8, 12377750, 1.6, 0, "RM")}</div>`); pop(e.id, 130.6); return out(e); })(),
+  (() => { const e = div(`left:60px;top:470px;width:860px;height:210px;border-radius:34px;background:#15206B;border:3px solid ${GOLD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 50px rgba(228,32,44,.35)`, `<div style="${B_}font-size:26px;letter-spacing:6px;color:#fff">PERUNTUKAN</div><div style="${H_}font-size:92px;${yel}">${counter(nid("c"), 130.8, 24.8, 1.6, 1, "RM ", " juta")}</div>`); pop(e.id, 130.6); return out(e); })(),
   karaoke(110, 800, 860, 70, [["KALI", 130.5], ["NI,", 130.78], ["SENARAI", 131.36], ["PENERIMANYA", 131.68], ["LEBIH", 132.28, true], ["BANYAK", 132.62, true], ["LAGI!", 133.18, true]]),
 ].join(""));
 scene("fasa5a", [slot(10, 60, 380, 133.9, -1, "left"), F5A_ROWS.map((r, i) => row(r, 690 + i * 112, i === 5 ? 120 : 100)).join(""), F5_JENAZAH_CHIPS.map((c, i) => pill(c.t, 60 + i * 300, 1392, 260, 58, c.label.toUpperCase(), 18, true, ["spade", "person", "heart"][i])).join("")].join(""));
@@ -318,7 +324,7 @@ let sd = 11; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 42949
 const dust = Array.from({ length: 36 }, (_, i) => { const x = rnd() * W, sp = 18 + rnd() * 50, s = 2 + rnd() * 5, o = 0.25 + rnd() * 0.5, st = rnd() * 1800; const id = `du${i}`; const dist = H + 140; J(`tl.fromTo('#${id}',{y:${fx(1800 - st)}},{y:${-140},duration:${fx((1800 - st + 140) / sp)},ease:'none'},0);tl.fromTo('#${id}',{y:${H + 60}},{y:-140,duration:${fx(dist / sp)},ease:'none',repeat:${Math.ceil(DUR / (dist / sp))}},${fx((1800 - st + 140) / sp)});`); return `<div id="${id}" style="position:absolute;left:${fx(x)}px;top:0;width:${fx(s)}px;height:${fx(s)}px;border-radius:50%;background:#3E63FF;opacity:${fx(o * 0.5)};box-shadow:0 0 ${fx(s * 3)}px ${GOLD}"></div>`; }).join("");
 const brackets = [[40, 40, 0], [W - 40, 40, 90], [W - 40, H - 40, 180], [40, H - 40, 270]].map(([x, y, r]) => `<svg width="80" height="80" style="position:absolute;left:${x - 40}px;top:${y - 40}px;transform:rotate(${r}deg);opacity:.55"><path d="M6 70V18Q6 6 18 6H70" stroke="${GOLD}" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`).join("");
 const beams = [0, 1].map((i) => { const id = `bm${i}`; J(`tl.fromTo('#${id}',{x:${-450 + i * 620}},{x:${-450 + i * 620 + (14 + i * 8) * DUR % 3000},duration:${DUR},ease:'none'},0);`); return `<div id="${id}" style="position:absolute;top:-300px;height:${H + 600}px;width:${260 + i * 120}px;left:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent)"></div>`; }).join("");
-const swoosh = `<svg width="${W}" height="${H}" style="position:absolute;inset:0"><path d="M1080,1420 C905,1485 770,1640 720,1920 L760,1920 C810,1690 935,1545 1080,1478 Z" fill="#D7192D"/><path d="M1080,1478 C935,1545 810,1690 760,1920 L1080,1920 Z" fill="#1B2A7A"/><path d="M0,0 L360,0 C230,62 95,160 0,330 Z" fill="#D7192D"/><path d="M0,0 L270,0 C170,48 66,120 0,245 Z" fill="#1B2A7A"/></svg>`;
+const swoosh = `<svg width="${W}" height="${H}" style="position:absolute;inset:0"><path d="M1080,1420 C905,1485 770,1640 720,1920 L760,1920 C810,1690 935,1545 1080,1478 Z" fill="#D7192D"/><path d="M1080,1478 C935,1545 810,1690 760,1920 L1080,1920 Z" fill="#1B2A7A"/><path d="M0,0 L235,0 C150,40 62,104 0,215 Z" fill="#D7192D"/><path d="M0,0 L175,0 C112,30 44,80 0,160 Z" fill="#1B2A7A"/></svg>`;
 J(`tl.fromTo('#swo',{x:12},{x:-12,duration:${DUR},ease:'sine.inOut'},0);`);
 const stage = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0%,#F1F4FC 60%,#E6ECFA 100%);overflow:hidden"><div style="opacity:.28">${accentGlow.map((a) => a.html).join("")}</div>${dust}<div id="swo" style="position:absolute;inset:0">${swoosh}</div></div>`;
 const badge = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;z-index:40"><img id="lg" src="assets/logo_tengah.png" style="position:absolute;left:415px;top:38px;width:250px;height:auto"></div>`;
@@ -356,6 +362,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#FFFFFF}
 <div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="1080" data-height="1920">
 ${stage}
 ${sceneHtml.join("\n")}
+${topVideos.join("\n")}
 ${headers.join("\n")}
 ${stepper}
 ${wipeLayer}
