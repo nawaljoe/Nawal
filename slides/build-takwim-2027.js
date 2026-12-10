@@ -44,4 +44,19 @@ s2.addText('Perancangan program dan aktiviti tahun 2027 dirangka bagi memastikan
 s2.addShape(pres.shapes.PARALLELOGRAM, { x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED }, line: { color: RED, width: 0 } });
 s2.addShape(pres.shapes.PARALLELOGRAM, { x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
 s2.addNotes('Slide 2: 2.0 Latar Belakang (Pilihan 2 - Strategik dan berorientasikan perancangan).');
+
+// ---------- Slide 3: 3.0 Penglibatan ----------
+const s3 = pres.addSlide();
+s3.background = { color: WHITE };
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: -1.2, y: 4.6, w: 5.2, h: 1.8, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: 0.35, y: 0.3, w: 0.9, h: 0.3, fill: { color: RED }, line: { color: RED, width: 0 } });
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: 1.05, y: 0.3, w: 0.45, h: 0.3, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 0.85, w: 6.6, h: 1.1, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 } });
+s3.addText('3.0  PENGLIBATAN', { x: 1.1, y: 0.85, w: 5.8, h: 1.1, fontFace: 'Arial', fontSize: 32, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
+const agensi = ['Majlis Agama Islam Negeri Johor', 'Jabatan Agama Islam Negeri Johor', 'Jabatan Mufti Negeri Johor', 'Jabatan Pendakwaan Syariah Negeri Johor', 'Jabatan Kehakiman Syariah Negeri Johor', 'Perbadanan Islam Negeri Johor'];
+s3.addText(agensi.map((a, i) => ({ text: a, options: { bullet: { indent: 26 }, breakLine: i < agensi.length - 1 } })), { x: 0.7, y: 2.2, w: 8.6, h: 2.8, fontFace: 'Arial', fontSize: 22, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 7, isTextBox: true });
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED }, line: { color: RED, width: 0 } });
+s3.addShape(pres.shapes.PARALLELOGRAM, { x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
+s3.addNotes('Slide 3: 3.0 Penglibatan agensi-agensi agama Islam Negeri Johor.');
 pres.writeFile({ fileName: 'takwim-2027.pptx' }).then(() => console.log('ok'));
