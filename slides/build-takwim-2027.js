@@ -7,14 +7,14 @@ const para = (o) => ({ line: { color: o.fill.color, width: 0 }, ...o });
 const shadow = () => ({ type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 });
 
 // ---------- helpers ----------
-function frame(slide, title, noteText) {
+function frame(slide, title, noteText, bw = 7.6) {
   slide.background = { color: WHITE };
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP } }));
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: -1.2, y: 4.6, w: 5.2, h: 1.8, fill: { color: DEEP } }));
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 0.35, y: 0.25, w: 0.9, h: 0.3, fill: { color: RED } }));
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 1.05, y: 0.25, w: 0.45, h: 0.3, fill: { color: NAVY } }));
-  slide.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 0.75, w: 7.6, h: 0.95, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: shadow() });
-  slide.addText(title, { x: 1.1, y: 0.75, w: 6.8, h: 0.95, fontFace: 'Arial', fontSize: 30, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
+  slide.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 0.75, w: bw, h: 0.95, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: shadow() });
+  slide.addText(title, { x: 1.1, y: 0.75, w: bw - 0.8, h: 0.95, fontFace: 'Arial', fontSize: 30, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
   slide.addNotes(noteText);
@@ -62,7 +62,7 @@ s3.addText(agensi.map((a, i) => ({ text: a, options: { bullet: { indent: 26 }, b
 
 // ---------- Slide 4: Perancangan Program (1/2) ----------
 const s4 = pres.addSlide();
-frame(s4, '4.0  PERANCANGAN PROGRAM', 'Slide 4: Perancangan program (1/2): PMS, BPI, Dakwah, Halal.');
+frame(s4, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 4: Perancangan program (1/2): PMS, BPI, Dakwah, Halal.');
 card(s4, 0.6, 2.15, 4.3, 1.3, 'BHG. PENGURUSAN MASJID & SURAU', ['Lawatan ke baik pulih masjid & surau', 'Lawatan ke tapak tanah perkuburan', 'Guru takmir yang adakan kelas']);
 card(s4, 5.1, 2.15, 4.3, 1.3, 'BHG. PENDIDIKAN ISLAM', ['Sekolah agama di pulau dan darat', 'Program bersama ma’had tahfiz']);
 card(s4, 0.6, 3.65, 4.3, 1.3, 'BHG. DAKWAH', ['Kelas agama', 'Orang Asli', 'Program dakwah']);
@@ -70,7 +70,7 @@ card(s4, 5.1, 3.65, 4.3, 1.3, 'BHG. PENGURUSAN HALAL', ['Lawatan premis halal', 
 
 // ---------- Slide 5: Perancangan Program (2/2) ----------
 const s5 = pres.addSlide();
-frame(s5, '4.0  PERANCANGAN PROGRAM', 'Slide 5: Perancangan program (2/2): MAINJ, PIJ, Jabatan Mufti, dan nota.');
+frame(s5, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 5: Perancangan program (2/2): MAINJ, PIJ, Jabatan Mufti, dan nota.');
 card(s5, 0.6, 2.1, 4.0, 1.45, 'MAINJ', ['Penerima bantuan perniagaan', 'Rumah transit', 'Rumah asnaf', 'Penerima-penerima bantuan']);
 card(s5, 0.6, 3.8, 4.0, 0.8, 'JABATAN MUFTI', ['Penetapan arah kiblat']);
 card(s5, 4.8, 2.1, 4.6, 2.5, 'PIJ', ['Lawatan ke sekolah yang terima bantuan “SPM” intervensi', 'Lawatan ke ladang-ladang PIJ', 'Lawatan untuk meninjau hartanah milik PIJ']);
