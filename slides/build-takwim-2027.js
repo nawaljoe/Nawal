@@ -74,4 +74,15 @@ s5.addText([
   { text: '** Jika lawatan memerlukan bermalam, pertimbangan untuk bermalam akan diberikan (contohnya di tahfiz swasta dan sekolah menengah agama).' }
 ], { x: 0.6, y: 4.72, w: 7.8, h: 0.6, fontFace: 'Arial', fontSize: 11, bold: true, color: MUTED, margin: 0, valign: 'top', paraSpaceAfter: 2, isTextBox: true });
 
+// ---------- Slide 6: Libat Urus ----------
+const s6 = pres.addSlide();
+frame(s6, 'LIBAT URUS', 'Slide 6: Sesi libat urus YB Exco Agama Islam Negeri Johor (sambungan perancangan program).');
+card(s6, 0.6, 2.15, 5.3, 2.75, 'DI DALAM NEGERI', [
+  'Program terdekat: Amanat Tahun Baharu YB Exco Agama Johor (penglibatan semua agensi di bawah portfolio Hal Ehwal Agama Islam Negeri Johor) \u2013 cadangan tarikh 4 Januari 2027',
+  'Libat urus YB Exco ke daerah \u2013 2 kali sebulan',
+  'Takwim sukan YB Exco bersama jabatan \u2013 2 bulan sekali']);
+card(s6, 6.1, 2.15, 3.3, 2.75, 'DI LUAR NEGERI', [
+  'Perancangan dan susunan program hendaklah dilaporkan oleh pihak MAINJ dan JAINJ',
+  'Meneliti amalan terbaik pentadbiran negara dilawati untuk penambahbaikan di Johor']);
+
 pres.writeFile({ fileName: 'takwim-2027.pptx' }).then(() => console.log('ok'));
