@@ -58,10 +58,10 @@ s3.addText(agensi.map((a, i) => ({ text: a, options: { bullet: { indent: 26 }, b
 // ---------- Slide 4: Perancangan Program (1/2) ----------
 const s4 = pres.addSlide();
 frame(s4, '4.0  PERANCANGAN PROGRAM', 'Slide 4: Perancangan program (1/2): PMS, BPI, Dakwah, Halal.');
-card(s4, 0.6, 2.15, 4.3, 1.3, 'PENGURUSAN MASJID & SURAU', ['Lawatan ke baik pulih masjid & surau', 'Lawatan ke tapak tanah perkuburan', 'Guru takmir yang adakan kelas']);
-card(s4, 5.1, 2.15, 4.3, 1.3, 'BAHAGIAN PENDIDIKAN ISLAM', ['Sekolah agama di pulau dan darat', 'Program bersama ma’had tahfiz']);
-card(s4, 0.6, 3.65, 4.3, 1.3, 'BAHAGIAN DAKWAH', ['Kelas agama', 'Orang Asli', 'Program dakwah']);
-card(s4, 5.1, 3.65, 4.3, 1.3, 'BAHAGIAN PENGURUSAN HALAL', ['Lawatan premis halal', 'Pembersihan kapal']);
+card(s4, 0.6, 2.15, 4.3, 1.3, 'BHG. PENGURUSAN MASJID & SURAU', ['Lawatan ke baik pulih masjid & surau', 'Lawatan ke tapak tanah perkuburan', 'Guru takmir yang adakan kelas']);
+card(s4, 5.1, 2.15, 4.3, 1.3, 'BHG. PENDIDIKAN ISLAM', ['Sekolah agama di pulau dan darat', 'Program bersama ma’had tahfiz']);
+card(s4, 0.6, 3.65, 4.3, 1.3, 'BHG. DAKWAH', ['Kelas agama', 'Orang Asli', 'Program dakwah']);
+card(s4, 5.1, 3.65, 4.3, 1.3, 'BHG. PENGURUSAN HALAL', ['Lawatan premis halal', 'Pembersihan kapal']);
 
 // ---------- Slide 5: Perancangan Program (2/2) ----------
 const s5 = pres.addSlide();
