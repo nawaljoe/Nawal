@@ -1,0 +1,2 @@
+{ "name": "slaid-dun-johor", "private": true, "scripts": { "build": "node build.js", "build:canva": "CANVA=1 node build.js" },
+  "dependencies": { "pptxgenjs": "*", "react": "*", "react-dom": "*", "react-icons": "*", "sharp": "*", "qrcode": "*" } }
