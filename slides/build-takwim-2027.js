@@ -24,7 +24,12 @@ function card(slide, x, y, w, h, label, items) {
   slide.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: WHITE }, line: { color: CARD, width: 1.25 } });
   slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: x - 0.15, y: y - 0.17, w: cw, h: 0.4, fill: { color: NAVY } }));
   slide.addText(label, { x: x + 0.1, y: y - 0.17, w: cw - 0.3, h: 0.4, fontFace: 'Arial', fontSize: 14, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
-  slide.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 18 }, breakLine: i < items.length - 1 } })),
+  const runs = [];
+  items.forEach((it, i) => {
+    const parts = typeof it === 'string' ? [{ text: it }] : it; // string, or array of runs (e.g. with highlight)
+    parts.forEach((r, j) => runs.push({ text: r.text, options: { ...(r.options || {}), ...(j === 0 ? { bullet: { indent: 18 } } : {}), ...(j === parts.length - 1 && i < items.length - 1 ? { breakLine: true } : {}) } }));
+  });
+  slide.addText(runs,
     { x: x + 0.2, y: y + 0.32, w: w - 0.35, h: h - 0.4, fontFace: 'Arial', fontSize: 14, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 3, isTextBox: true });
 }
 
@@ -78,11 +83,26 @@ s5.addText([
 const s6 = pres.addSlide();
 frame(s6, 'LIBAT URUS', 'Slide 6: Sesi libat urus YB Exco Agama Islam Negeri Johor (sambungan perancangan program).');
 card(s6, 0.6, 2.15, 5.3, 2.75, 'DI DALAM NEGERI', [
-  'Program terdekat: Amanat Tahun Baharu YB Exco Agama Johor (penglibatan semua agensi di bawah portfolio Hal Ehwal Agama Islam Negeri Johor) \u2013 cadangan tarikh 4 Januari 2027',
+  [{ text: 'Program terdekat: Amanat Tahun Baharu YB Exco Agama Johor (penglibatan semua agensi di bawah portfolio Hal Ehwal Agama Islam Negeri Johor) \u2013 ' }, { text: 'cadangan tarikh 4 Januari 2027', options: { highlight: 'FFE600' } }],
   'Libat urus YB Exco ke daerah \u2013 2 kali sebulan',
   'Takwim sukan YB Exco bersama jabatan \u2013 2 bulan sekali']);
 card(s6, 6.1, 2.15, 3.3, 2.75, 'DI LUAR NEGERI', [
   'Perancangan dan susunan program hendaklah dilaporkan oleh pihak MAINJ dan JAINJ',
   'Meneliti amalan terbaik pentadbiran negara dilawati untuk penambahbaikan di Johor']);
 
-pres.writeFile({ fileName: 'takwim-2027.pptx' }).then(() => console.log('ok'));
+// pptxgenjs writes a <a:pPr> for every run; a paragraph made of several runs must keep only the first one
+const JSZip = require('jszip');
+const fs = require('fs');
+pres.writeFile({ fileName: 'takwim-2027.pptx' }).then(async (f) => {
+  const zip = await JSZip.loadAsync(fs.readFileSync(f), { createFolders: false });
+  for (const name of Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
+    let xml = await zip.file(name).async('string');
+    xml = xml.replace(/<a:p>[\s\S]*?<\/a:p>/g, (para) => {
+      let seen = 0;
+      return para.replace(/<a:pPr\b[^>]*?(?:\/>|>[\s\S]*?<\/a:pPr>)/g, (m) => (seen++ === 0 ? m : ''));
+    });
+    zip.file(name, xml);
+  }
+  fs.writeFileSync(f, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
+  console.log('ok');
+});
