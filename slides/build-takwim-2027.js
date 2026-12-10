@@ -107,11 +107,7 @@ s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: -1.2, y: 3.9, w: 6.2, h: 2.2, f
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP } }));
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 0.35, y: 0.35, w: 0.9, h: 0.3, fill: { color: RED } }));
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 1.05, y: 0.35, w: 0.45, h: 0.3, fill: { color: NAVY } }));
-s8.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 1.0, w: 8.8, h: 2.6, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 12, offset: 4, angle: 90 } });
-s8.addText('SEKIAN', { x: 1.5, y: 1.3, w: 7.0, h: 0.5, fontFace: 'Arial', fontSize: 22, bold: true, color: WHITE, charSpacing: 2, margin: 0, isTextBox: true });
-s8.addText('Terima Kasih', { x: 1.5, y: 1.85, w: 7.0, h: 1.4, fontFace: 'Arial', fontSize: 72, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
-s8.addText('PORTFOLIO HAL EHWAL AGAMA ISLAM', { x: 0.6, y: 3.85, w: 8.8, h: 0.5, fontFace: 'Arial', fontSize: 26, bold: true, color: NAVY, margin: 0, isTextBox: true });
-s8.addText('Negeri Johor', { x: 0.6, y: 4.4, w: 8.8, h: 0.55, fontFace: 'Arial', fontSize: 30, bold: true, color: RED, margin: 0, isTextBox: true });
+s8.addText('Terima Kasih', { x: 0.5, y: 1.6, w: 9.0, h: 2.4, fontFace: 'Arial', fontSize: 90, bold: true, color: NAVY, align: 'center', valign: 'middle', margin: 0, isTextBox: true });
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
 s8.addNotes('Slide 8: Penutup. Terima kasih.');
