@@ -21,7 +21,7 @@ function frame(slide, title, noteText) {
 }
 function card(slide, x, y, w, h, label, items) {
   slide.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: WHITE }, line: { color: CARD, width: 1.25 } });
-  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: x - 0.15, y: y - 0.17, w: 2.4, h: 0.4, fill: { color: RED } }));
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: x - 0.15, y: y - 0.17, w: 2.4, h: 0.4, fill: { color: NAVY } }));
   slide.addText(label, { x: x + 0.1, y: y - 0.17, w: 2.1, h: 0.4, fontFace: 'Arial', fontSize: 14, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
   slide.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 18 }, breakLine: i < items.length - 1 } })),
     { x: x + 0.2, y: y + 0.32, w: w - 0.35, h: h - 0.4, fontFace: 'Arial', fontSize: 14, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 3, isTextBox: true });
