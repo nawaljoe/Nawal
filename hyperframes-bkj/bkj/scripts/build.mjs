@@ -1,6 +1,7 @@
 // Jana index.html (HyperFrames) daripada data cue Remotion: node scripts/build.mjs
 import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import("../../../remotion-video/src/bkj/cues.ts");
@@ -97,8 +98,14 @@ function total(t0, n, label, y, h = 100, x = 60, w = 860) {
 const gambar = {};
 for (const f of fs.existsSync(path.join(root, "assets/gambar")) ? fs.readdirSync(path.join(root, "assets/gambar")) : []) { const m = f.match(/^ruang-?0*(\d+)\.(jpe?g|png|webp)$/i); if (m) gambar[+m[1]] = f; }
 const topVideos = [];
-function slot(n, x, y, t0, rot = 0, from = "up") {
-  const s = SLOTS.find((q) => q.n === n), { w, h } = s;
+const IMGSZ = JSON.parse(execSync(`python3 -I -c "import json,glob,re;from PIL import Image;print(json.dumps({int(re.findall(r'ruang-0*(\\d+)',f)[0]):Image.open(f).size for f in glob.glob('assets/gambar/ruang-*.*')}))"`, { cwd: root }).toString());
+function fit(n, bw, bh) { // muat gambar dalam kotak tanpa pangkas (kekal nisbah asal)
+  const a = n === 9 ? 1080 / 1920 : IMGSZ[n] ? IMGSZ[n][0] / IMGSZ[n][1] : null;
+  if (!a) { const q = SLOTS.find((z) => z.n === n); return { w: q.w, h: q.h }; }
+  let w = bw, h = w / a; if (h > bh) { h = bh; w = h * a; } return { w: Math.round(w), h: Math.round(h) };
+}
+function slot(n, x, y, t0, rot = 0, from = "up", bw, bh) {
+  const s = SLOTS.find((q) => q.n === n); const d = bw ? fit(n, bw, bh) : { w: s.w, h: s.h }; const { w, h } = d; if (bw) x = x + (bw - w) / 2;
   if (n === 9) { // video (bisu) mesti elemen peringkat atas, bukan di dalam babak
     J(`tl.fromTo('#vid9',{scale:.5,opacity:0,rotation:${rot * 0.4}},{scale:1,opacity:1,rotation:${rot},duration:.75,ease:'back.out(1.3)'},${fx(t0)});tl.to('#vid9',{opacity:.22,duration:.4},121.0);`);
     topVideos.push(`<video id="vid9" class="clip" src="assets/ruang9_video.mp4" muted playsinline data-start="${t0}" data-duration="15.5" data-media-start="2" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover;object-position:center 30%;border-radius:36px;opacity:0;box-shadow:0 0 0 6px #E4202C,0 0 0 12px #15206B,0 30px 40px rgba(20,34,107,.35)"></video>`);
@@ -135,14 +142,14 @@ scene("hook", [
   mask(745, 1.3, "NI SETAKAT UNTUK", `${H_}font-weight:600;font-size:44px;color:${INK2}`),
   mask(815, 1.92, "PEGAWAI MASJID", `${bigText(68)}line-height:1.1`),
   mask(895, 2.5, "&amp; SURAU JE?", `${bigText(68)}${gold}line-height:1.1`),
-  slot(1, 60, 1010, 2.2, -1.2),
+  slot(1, 210, 1000, 2.2, -1.2, "up", 660, 500),
 ].join(""), 1.07);
 // 2 Kubur
 scene("kubur", [
   mask(235, 4.74, "SUKARELAWAN", bigText(96)),
   mask(340, 5.4, `<span id="kb1" style="${H_}font-size:84px;${shineCss}">PENGGALI KUBUR</span>`, ""), (shine("kb1", 5.5), ""),
-  slot(2, 240, 500, 5.3, -2, "zoom"), medal(6.46, 735, 470, 150, "heart"),
-  karaoke(110, 1300, 860, 50, [["PUN", 6.26], ["TERMASUK", 6.46], ["ANTARA", 7.02], ["GOLONGAN", 7.28], ["YANG", 7.7], ["DISANTUNI", 7.8, true]]),
+  slot(2, 60, 500, 5.3, -2, "zoom", 860, 573), medal(6.46, 790, 470, 130, "heart"),
+  karaoke(110, 1110, 860, 50, [["PUN", 6.26], ["TERMASUK", 6.46], ["ANTARA", 7.02], ["GOLONGAN", 7.28], ["YANG", 7.7], ["DISANTUNI", 7.8, true]]),
 ].join(""), 1.0);
 // 3 Overview
 {
@@ -173,7 +180,7 @@ function phaseHeader(n, t0, t1, end, color) {
   const kar = karaoke(110, 760, 860, 92, [["JOM", 20.68], ["KITA", 20.9], ["TENGOK", 21.1], ["SATU-SATU", 21.34, true]], 22.0);
   scene("fasa1", [kar,
     `<div id="${m1}">${mask(560, 22.32, "KITA MULAKAN DENGAN", `${B_}font-size:38px;letter-spacing:8px;color:${RED}`)}</div>`,
-    sub(25.0, 0, "SUMBANGAN MAKANAN PELAJAR ASNAF"), slot(3, 230, 385, 24.9, -1.5), medal(25.4, 745, 370, 140, "bowl"),
+    sub(25.0, 0, "SUMBANGAN MAKANAN PELAJAR ASNAF"), slot(3, 60, 385, 24.9, -1.5, "up", 860, 790), medal(25.4, 800, 370, 130, "bowl"),
     tile(60, 28.6, counter(nid("c"), 28.7, 12024, 1.4), "PELAJAR ASNAF"), tile(355, 30.4, counter(nid("c"), 30.5, 276, 1), "SEKOLAH MENENGAH"), tile(650, 33.2, counter(nid("c"), 33.3, 2.52, 1.2, 2, "RM"), "JUTA PERUNTUKAN"),
     pill(36.1, 60, 1385, 860, 76, "RM7.00 SEHARI · 30 HARI · 1 OKT 2025", 25, true, "bowl"),
   ].join(""));
@@ -186,7 +193,7 @@ function phaseHeader(n, t0, t1, end, color) {
   scene("fasa2", [
     sub(42.0, 57.5, `GOLONGAN <span style="color:${GOLD}">BERKHIDMAT</span> DALAM INSTITUSI AGAMA`, 26),
     `<div id="${e2}" style="position:absolute;left:0;width:${W}px;top:322px;text-align:center;opacity:0;${B_}font-size:32px;letter-spacing:4px;color:${INK}">DISALURKAN SEBANYAK <span id="${two}" style="${H_}font-size:54px;color:${GOLD};text-shadow:0 0 28px ${GOLD}">1×</span></div>`,
-    slot(4, 60, 380, 42.4, 1, "left"), F2_ROWS.map((r, i) => row(r, 680 + i * 112)).join(""), total(F2_TOTAL.t, F2_TOTAL.n, "JUMLAH", 1362),
+    slot(4, 240, 380, 42.4, 1, "left", 600, 400), F2_ROWS.map((r, i) => row(r, 800 + i * 84, 74)).join(""), total(F2_TOTAL.t, F2_TOTAL.n, "JUMLAH", 1312, 80),
   ].join(""));
   J(`tl.call(()=>{document.getElementById('${two}').textContent='2×'},[],58.86);tl.call(()=>{document.getElementById('${two}').textContent='1×'},[],58.4);`);
   phaseHeader(2, 40.0, 41.4, 60.0, PHASE_COLOR[2]);
@@ -200,9 +207,9 @@ function phaseHeader(n, t0, t1, end, color) {
     sub(62.5, 66.3, "PENYALURAN ELAUN DITERUSKAN"),
     `<div id="${sid}" style="position:absolute;left:60px;top:385px;width:860px;height:150px;border-radius:30px;background:#15206B;border:3px solid #15206B;opacity:0"><div style="position:absolute;left:28px;top:14px;${B_}font-size:19px;letter-spacing:3px;color:rgba(255,255,255,.6)">PENERIMA ELAUN</div><div style="position:absolute;left:30px;right:30px;top:48px;display:flex;justify-content:space-between">${icons}</div></div>`,
     pill(65.2, 640, 393, 250, 44, "✓ DITERUSKAN", 19), pill(67.0, 110, 590, 760, 64, "SKOP BANTUAN DIPERLUASKAN", 28, true),
-    slot(5, 60, 675, 69.4, -2, "left"), slot(6, 505, 675, 70.6, 2, "right"),
-    (() => { const e = div(`left:60px;top:1215px;width:415px;text-align:center`, `<div style="${H_}font-size:34px;color:${INK}">JURUNIKAH</div><div style="${H_}font-size:64px;${gold}">${counter(nid("c"), 69.9, 178, 0.9)}</div>`); pop(e.id, 69.8); return out(e); })(),
-    (() => { const e = div(`left:505px;top:1215px;width:415px;text-align:center`, `<div style="${B_}font-size:22px;line-height:1.15;color:${INK}">KAKITANGAN KESELAMATAN &amp; PEMBERSIHAN<br>SEKOLAH AGAMA KERAJAAN JOHOR</div><div style="${H_}font-size:64px;${gold}">${counter(nid("c"), 71.5, 453, 0.9)}</div>`); pop(e.id, 70.9); return out(e); })(),
+    slot(5, 60, 668, 69.4, -2, "left", 520, 347), slot(6, 400, 1030, 70.6, 2, "right", 520, 340),
+    (() => { const e = div(`left:600px;top:700px;width:320px;text-align:center`, `<div style="${H_}font-size:34px;color:${INK}">JURUNIKAH</div><div style="${H_}font-size:64px;${gold}">${counter(nid("c"), 69.9, 178, 0.9)}</div>`); pop(e.id, 69.8); return out(e); })(),
+    (() => { const e = div(`left:60px;top:1050px;width:320px;text-align:center`, `<div style="${B_}font-size:22px;line-height:1.15;color:${INK}">KAKITANGAN KESELAMATAN &amp; PEMBERSIHAN<br>SEKOLAH AGAMA KERAJAAN JOHOR</div><div style="${H_}font-size:64px;${gold}">${counter(nid("c"), 71.5, 453, 0.9)}</div>`); pop(e.id, 70.9); return out(e); })(),
     total(73.9, 631, "JUMLAH", 1375, 96),
   ].join(""));
   phaseHeader(3, 60.8, 62.2, 75.3, PHASE_COLOR[3]);
@@ -237,10 +244,10 @@ function phaseHeader(n, t0, t1, end, color) {
   const letters = "TAULIAH".split("").map((ch, i) => { const id = nid("L"); J(`tl.fromTo('#${id}',{y:120,scale:1.8,rotation:${i % 2 ? 12 : -12},opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:.45,ease:'back.out(1.4)'},${fx(T0 + i * 0.05)});tl.fromTo('#${id}',{backgroundPosition:'115% 0'},{backgroundPosition:'-15% 0',duration:.8,ease:'power2.inOut'},${fx(T0 + 0.4 + i * 0.05)});`); return `<div id="${id}" style="${H_}font-size:166px;line-height:1.05;${shineCss}opacity:0">${ch}</div>`; }).join("");
   const ul = nid("ul"); J(`tl.fromTo('#${ul}',{width:0},{width:840,duration:.6,ease:'power3.out'},${T0 + 0.4});`);
   const overlay = `<div id="${ov}" style="position:absolute;inset:0;opacity:0"><div style="position:absolute;inset:0;background:rgba(241,244,252,.96)"></div>${karaoke(110, 510, 860, 54, [["TURUT", 91.68], ["TERMASUK", 92.06], ["GURU", 92.6], ["TAKMIR", 92.9, true], ["YANG", 93.36], ["MEMPUNYAI", 93.56]])}${medal(T0 - 0.05, W / 2 - 65, 745, 130, "badge")}<div style="position:absolute;left:0;width:${W}px;top:880px;display:flex;justify-content:center;filter:drop-shadow(0 0 55px rgba(228,32,44,.75))">${letters}</div><div id="${ul}" style="position:absolute;left:120px;top:1070px;width:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#E4202C,#fff);box-shadow:0 0 20px ${GOLD}"></div>${mask(1120, 94.54, "MENGAJAR", `${bigText(84)}letter-spacing:6px`)}</div>`;
-  scene("fasa4a", [slot(7, 60, 380, 86.2, -1, "left"), F4A_ROWS.map((r, i) => row(r, 730 + i * 112)).join(""), overlay].join(""));
+  scene("fasa4a", [slot(7, 270, 380, 86.2, -1, "left", 540, 360), F4A_ROWS.map((r, i) => row(r, 770 + i * 92, 82)).join(""), overlay].join(""));
 }
 // 10 Fasa 4B
-scene("fasa4b", [pill(99.94, 60, 380, 860, 90, "BUKAN TU JE!", 46), F4B_ROWS.map((r, i) => row(r, 490 + i * 205, 190)).join(""), slot(8, 60, 930, 100.9, 1, "right")].join(""));
+scene("fasa4b", [pill(99.94, 60, 380, 860, 90, "BUKAN TU JE!", 46), F4B_ROWS.map((r, i) => row(r, 490 + i * 205, 190)).join(""), slot(8, 150, 930, 100.9, 1, "right", 780, 520)].join(""));
 phaseHeader(4, 80.65, 81.0, 108.2, PHASE_COLOR[4]);
 // 11 Kubur 4
 {
@@ -252,7 +259,7 @@ phaseHeader(4, 80.65, 81.0, 108.2, PHASE_COLOR[4]);
     `<div id="${dk}" style="position:absolute;inset:0;background:rgba(12,20,70,.92);opacity:0"></div>`,
     `<div id="${g1}">${mask(600, 108.28, "DAN YANG NI", bigText(66, "#fff"))}${mask(695, 109.24, "MUNGKIN RAMAI", bigText(66, "#fff"))}${mask(790, 110.06, "TAK SANGKA…", `${H_}font-size:92px;${yel}`)}</div>`,
     mask(245, 111.16, "SUKARELAWAN", bigText(96)), mask(350, 111.82, `<span id="kb2" style="${H_}font-size:84px;${shineCss}">PENGGALI KUBUR</span>`, ""), (shine("kb2", 111.95), ""),
-    `<div id="${sl}">${slot(9, 200, 470, 111.9, -1.5, "zoom")}</div>`,
+    `<div id="${sl}">${slot(9, 301, 470, 111.9, -1.5, "zoom", 478, 850)}</div>`,
     `<div id="${pl}">${pil}</div>`, out(cdE),
     karaoke(90, 560, 900, 56, [["MEREKA", 121.1], ["YANG", 121.6], ["SELAMA", 121.78], ["NI", 122.06], ["MEMBANTU", 122.24], ["MASYARAKAT", 122.74], ["DALAM", 123.34], ["URUSAN", 123.56], ["PENGEBUMIAN", 123.96, true], ["TURUT", 125.18], ["KITA", 125.44], ["HARGAI", 125.66, true], ["DAN", 126.12], ["SANTUNI", 126.52, true]]),
     medal(125.66, W / 2 - 55, 1230, 110, "heart"), total(F4_TOTAL.t, F4_TOTAL.n, "JUMLAH FASA 4", 1360, 96),
@@ -265,8 +272,8 @@ scene("fasa5intro", [
   (() => { const e = div(`left:60px;top:470px;width:860px;height:210px;border-radius:34px;background:#15206B;border:3px solid ${GOLD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 50px rgba(228,32,44,.35)`, `<div style="${B_}font-size:26px;letter-spacing:6px;color:#fff">PERUNTUKAN</div><div style="${H_}font-size:92px;${yel}">${counter(nid("c"), 130.8, 24.8, 1.6, 1, "RM ", " juta")}</div>`); pop(e.id, 130.6); return out(e); })(),
   karaoke(110, 800, 860, 70, [["KALI", 130.5], ["NI,", 130.78], ["SENARAI", 131.36], ["PENERIMANYA", 131.68], ["LEBIH", 132.28, true], ["BANYAK", 132.62, true], ["LAGI!", 133.18, true]]),
 ].join(""));
-scene("fasa5a", [slot(10, 60, 380, 133.9, -1, "left"), F5A_ROWS.map((r, i) => row(r, 690 + i * 112, i === 5 ? 120 : 100)).join(""), F5_JENAZAH_CHIPS.map((c, i) => pill(c.t, 60 + i * 300, 1392, 260, 58, c.label.toUpperCase(), 18, true, ["spade", "person", "heart"][i])).join("")].join(""));
-scene("fasa5b", [pill(150.6, 60, 380, 860, 64, "BUKAN TU SAHAJA…", 30), slot(11, 60, 462, 151.0, 1, "right"), F5B_ROWS.map((r, i) => row(r, 735 + i * 112)).join(""), total(F5_TOTAL.t, F5_TOTAL.n, "JUMLAH FASA 5", 1305)].join(""));
+scene("fasa5a", [slot(10, 270, 380, 133.9, -1, "left", 540, 360), F5A_ROWS.map((r, i) => row(r, 770 + i * 92, i === 5 ? 100 : 82)).join(""), F5_JENAZAH_CHIPS.map((c, i) => pill(c.t, 60 + i * 300, 1346, 260, 58, c.label.toUpperCase(), 18, true, ["spade", "person", "heart"][i])).join("")].join(""));
+scene("fasa5b", [pill(150.6, 60, 380, 860, 64, "BUKAN TU SAHAJA…", 30), slot(11, 260, 462, 151.0, 1, "right", 560, 420), F5B_ROWS.map((r, i) => row(r, 900 + i * 82, 74)).join(""), total(F5_TOTAL.t, F5_TOTAL.n, "JUMLAH FASA 5", 1322, 80)].join(""));
 phaseHeader(5, 128.8, 130.3, 164.3, PHASE_COLOR[5]);
 // 13 Ringkasan
 {
@@ -284,7 +291,7 @@ phaseHeader(5, 128.8, 130.3, 164.3, PHASE_COLOR[5]);
   const rg = nid("rg"); J(`tl.to('#${rg}',{opacity:0,duration:.3},187.8);`);
   scene("peranan", [
     mask(235, 175.42, "SETIAP GOLONGAN", bigText(68)), mask(322, 176.4, "PERANAN MASING-MASING", `${bigText(48)}${gold}`),
-    slot(12, 60, 415, 177.0, -1), `<div id="${rg}">${ROLES.map((r, i) => row({ t: r.t, icon: r.icon, label: r.label, n: -1 }, 850 + i * 112)).join("")}</div>`,
+    slot(12, 253, 415, 177.0, -1, "up", 573, 430), `<div id="${rg}">${ROLES.map((r, i) => row({ t: r.t, icon: r.icon, label: r.label, n: -1 }, 870 + i * 108, 96)).join("")}</div>`,
     karaoke(110, 880, 860, 58, [["SETIAP", 188.1], ["KHIDMAT", 188.7], ["ADA", 189.16], ["NILAINYA.", 189.68, true], ["DAN", 190.26], ["SETIAP", 190.74], ["SUMBANGAN", 191.22], ["WAJAR", 192.0], ["DIHARGAI.", 192.52, true]]),
     medal(189.68, W / 2 - 60, 1300, 120, "heart"),
   ].join(""));
@@ -308,7 +315,7 @@ phaseHeader(5, 128.8, 130.3, 164.3, PHASE_COLOR[5]);
   const shn = nid("sh"); J(`tl.fromTo('#${shn}',{backgroundPosition:'115% 0'},{backgroundPosition:'-15% 0',duration:1.1,ease:'power2.inOut'},218.0);`);
   scene("harapan", [
     k(p1, karaoke(90, 270, 900, 58, [["HARAPAN", 201.7], ["KITA,", 202.04, true], ["SEMOGA", 202.78], ["BANTUAN", 203.12], ["INI", 203.48], ["DAPAT", 203.74], ["MEMBERI", 203.98], ["MANFAAT", 204.44, true], ["DAN", 205.02], ["SEDIKIT", 205.32], ["SEBANYAK", 205.8], ["MERINGANKAN", 206.22], ["BEBAN", 207.12, true], ["MEREKA", 207.42], ["YANG", 207.72], ["MENERIMA.", 208.0]])),
-    k(gp, slot(13, 220, 330, 208.9, -1) + k(p2, karaoke(90, 1170, 900, 50, [["KERAJAAN", 208.9], ["NEGERI", 209.4, true], ["JOHOR", 209.64, true], ["AKAN", 210.04], ["TERUS", 210.26], ["MEMBERI", 210.64], ["PERHATIAN", 211.14], ["KEPADA", 211.66], ["KEBAJIKAN", 211.96, true], ["RAKYAT,", 212.52, true]])) + karaoke(90, 1170, 900, 50, [["TERMASUK", 213.2], ["MEREKA", 213.7], ["YANG", 213.88], ["SELAMA", 214.24], ["INI", 214.62], ["BERKHIDMAT", 214.86, true], ["UNTUK", 215.5], ["AGAMA", 215.76, true], ["DAN", 216.26], ["MASYARAKAT.", 216.6, true]])),
+    k(gp, slot(13, 110, 330, 208.9, -1, "up", 860, 573) + k(p2, karaoke(90, 960, 900, 50, [["KERAJAAN", 208.9], ["NEGERI", 209.4, true], ["JOHOR", 209.64, true], ["AKAN", 210.04], ["TERUS", 210.26], ["MEMBERI", 210.64], ["PERHATIAN", 211.14], ["KEPADA", 211.66], ["KEBAJIKAN", 211.96, true], ["RAKYAT,", 212.52, true]])) + karaoke(90, 960, 900, 50, [["TERMASUK", 213.2], ["MEREKA", 213.7], ["YANG", 213.88], ["SELAMA", 214.24], ["INI", 214.62], ["BERKHIDMAT", 214.86, true], ["UNTUK", 215.5], ["AGAMA", 215.76, true], ["DAN", 216.26], ["MASYARAKAT.", 216.6, true]])),
     `<div id="${ec}" style="position:absolute;inset:0;opacity:0"><img src="assets/logo_tengah.png" style="position:absolute;left:260px;top:360px;width:560px;height:auto"><div style="position:absolute;left:0;width:${W}px;top:700px;text-align:center;${B_}font-size:30px;letter-spacing:8px;color:${RED}">KERAJAAN NEGERI</div><div style="position:absolute;left:0;width:${W}px;top:750px;text-align:center"><span id="${shn}" style="${H_}font-size:150px;line-height:1.1;${shineCss}">JOHOR</span></div><div style="position:absolute;left:0;width:${W}px;top:940px;text-align:center;${H_}font-size:42px;letter-spacing:4px;color:${INK}">BANTUAN KASIH JOHOR</div><div style="position:absolute;left:0;width:${W}px;top:1010px;text-align:center;${B_}font-size:26px;letter-spacing:4px;color:${INK2}">HAL EHWAL AGAMA ISLAM NEGERI JOHOR</div></div>`,
   ].join(""), 1.03);
 }
