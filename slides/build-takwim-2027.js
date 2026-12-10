@@ -2,61 +2,75 @@ const pptxgen = require('pptxgenjs');
 const pres = new pptxgen();
 pres.layout = 'LAYOUT_16x9'; // 10 x 5.625
 pres.title = 'Perancangan Pelaksanaan Takwim 2027';
-const NAVY = '0B1E6B', DEEP = 'E9EDF8', RED = 'E3202B', WHITE = 'FFFFFF', ICE = 'C9D3F5';
+const NAVY = '0B1E6B', DEEP = 'E9EDF8', RED = 'E3202B', WHITE = 'FFFFFF', CARD = 'C9D3F5', MUTED = '3A4670';
+const para = (o) => ({ line: { color: o.fill.color, width: 0 }, ...o });
+const shadow = () => ({ type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 });
+
+// ---------- helpers ----------
+function frame(slide, title, noteText) {
+  slide.background = { color: WHITE };
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP } }));
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: -1.2, y: 4.6, w: 5.2, h: 1.8, fill: { color: DEEP } }));
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 0.35, y: 0.25, w: 0.9, h: 0.3, fill: { color: RED } }));
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 1.05, y: 0.25, w: 0.45, h: 0.3, fill: { color: NAVY } }));
+  slide.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 0.75, w: 7.6, h: 0.95, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: shadow() });
+  slide.addText(title, { x: 1.1, y: 0.75, w: 6.8, h: 0.95, fontFace: 'Arial', fontSize: 30, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
+  slide.addNotes(noteText);
+}
+function card(slide, x, y, w, h, label, items) {
+  slide.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: WHITE }, line: { color: CARD, width: 1.25 } });
+  slide.addShape(pres.shapes.PARALLELOGRAM, para({ x: x - 0.15, y: y - 0.17, w: 2.4, h: 0.4, fill: { color: RED } }));
+  slide.addText(label, { x: x + 0.1, y: y - 0.17, w: 2.1, h: 0.4, fontFace: 'Arial', fontSize: 14, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
+  slide.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 18 }, breakLine: i < items.length - 1 } })),
+    { x: x + 0.2, y: y + 0.32, w: w - 0.35, h: h - 0.4, fontFace: 'Arial', fontSize: 14, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 3, isTextBox: true });
+}
+
+// ---------- Slide 1: Tajuk ----------
 const s = pres.addSlide();
 s.background = { color: WHITE };
-
-// background diagonal layers
-s.addShape(pres.shapes.PARALLELOGRAM, { x: -1.2, y: 3.9, w: 6.2, h: 2.2, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
-s.addShape(pres.shapes.PARALLELOGRAM, { x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
-
-// small red accent corner (top-left)
-s.addShape(pres.shapes.PARALLELOGRAM, { x: 0.35, y: 0.35, w: 0.9, h: 0.3, fill: { color: RED }, line: { color: RED, width: 0 } });
-s.addShape(pres.shapes.PARALLELOGRAM, { x: 1.05, y: 0.35, w: 0.45, h: 0.3, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
-
-// main red banner
+s.addShape(pres.shapes.PARALLELOGRAM, para({ x: -1.2, y: 3.9, w: 6.2, h: 2.2, fill: { color: DEEP } }));
+s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP } }));
+s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 0.35, y: 0.35, w: 0.9, h: 0.3, fill: { color: RED } }));
+s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 1.05, y: 0.35, w: 0.45, h: 0.3, fill: { color: NAVY } }));
 s.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 1.0, w: 8.8, h: 2.6, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 12, offset: 4, angle: 90 } });
 s.addText('PERANCANGAN PELAKSANAAN', { x: 1.5, y: 1.3, w: 7.0, h: 0.5, fontFace: 'Arial', fontSize: 22, bold: true, color: WHITE, charSpacing: 2, margin: 0, isTextBox: true });
 s.addText('Takwim 2027', { x: 1.5, y: 1.85, w: 7.0, h: 1.4, fontFace: 'Arial', fontSize: 72, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
-
-// subtitle block
 s.addText('PORTFOLIO HAL EHWAL AGAMA ISLAM', { x: 0.6, y: 3.85, w: 8.8, h: 0.5, fontFace: 'Arial', fontSize: 26, bold: true, color: NAVY, margin: 0, isTextBox: true });
 s.addText('Negeri Johor', { x: 0.6, y: 4.4, w: 8.8, h: 0.55, fontFace: 'Arial', fontSize: 30, bold: true, color: RED, margin: 0, isTextBox: true });
-
-// bottom-right corner accents
-s.addShape(pres.shapes.PARALLELOGRAM, { x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED }, line: { color: RED, width: 0 } });
-s.addShape(pres.shapes.PARALLELOGRAM, { x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
-
+s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED } }));
+s.addShape(pres.shapes.PARALLELOGRAM, para({ x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY } }));
 s.addNotes('Slide 1: Tajuk. Perancangan Pelaksanaan Takwim 2027, Portfolio Hal Ehwal Agama Islam Negeri Johor.');
 
-// ---------- Slide 2: 2.0 Latar Belakang ----------
+// ---------- Slide 2: Latar Belakang ----------
 const s2 = pres.addSlide();
-s2.background = { color: WHITE };
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: -1.2, y: 4.6, w: 5.2, h: 1.8, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: 0.35, y: 0.3, w: 0.9, h: 0.3, fill: { color: RED }, line: { color: RED, width: 0 } });
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: 1.05, y: 0.3, w: 0.45, h: 0.3, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
-// heading banner
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 0.85, w: 6.6, h: 1.1, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 } });
-s2.addText('2.0  LATAR BELAKANG', { x: 1.1, y: 0.85, w: 5.8, h: 1.1, fontFace: 'Arial', fontSize: 32, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
-// body
-s2.addText('Perancangan program dan aktiviti tahun 2027 dirangka bagi memastikan setiap inisiatif berkaitan hal ehwal agama Islam Negeri Johor dapat dilaksanakan secara terancang, tersusun dan berimpak tinggi, selaras dengan aspirasi pembangunan serta kesejahteraan ummah di Negeri Johor.', { x: 0.6, y: 2.3, w: 8.8, h: 2.7, fontFace: 'Arial', fontSize: 22, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 0, lineSpacingMultiple: 1.15, isTextBox: true });
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED }, line: { color: RED, width: 0 } });
-s2.addShape(pres.shapes.PARALLELOGRAM, { x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
-s2.addNotes('Slide 2: 2.0 Latar Belakang (Pilihan 2 - Strategik dan berorientasikan perancangan).');
+frame(s2, '2.0  LATAR BELAKANG', 'Slide 2: Latar belakang (Strategik dan berorientasikan perancangan).');
+s2.addText('Perancangan program dan aktiviti tahun 2027 dirangka bagi memastikan setiap inisiatif berkaitan hal ehwal agama Islam Negeri Johor dapat dilaksanakan secara terancang, tersusun dan berimpak tinggi, selaras dengan aspirasi pembangunan serta kesejahteraan ummah di Negeri Johor.', { x: 0.6, y: 2.2, w: 8.8, h: 2.7, fontFace: 'Arial', fontSize: 22, bold: true, color: NAVY, margin: 0, valign: 'top', lineSpacingMultiple: 1.15, isTextBox: true });
 
-// ---------- Slide 3: 3.0 Penglibatan ----------
+// ---------- Slide 3: Penglibatan ----------
 const s3 = pres.addSlide();
-s3.background = { color: WHITE };
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: 6.4, y: -0.9, w: 4.8, h: 1.9, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: -1.2, y: 4.6, w: 5.2, h: 1.8, fill: { color: DEEP }, line: { color: DEEP, width: 0 } });
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: 0.35, y: 0.3, w: 0.9, h: 0.3, fill: { color: RED }, line: { color: RED, width: 0 } });
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: 1.05, y: 0.3, w: 0.45, h: 0.3, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: 0.5, y: 0.85, w: 6.6, h: 1.1, fill: { color: RED }, line: { color: RED, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.3, blur: 10, offset: 3, angle: 90 } });
-s3.addText('3.0  PENGLIBATAN', { x: 1.1, y: 0.85, w: 5.8, h: 1.1, fontFace: 'Arial', fontSize: 32, bold: true, color: WHITE, margin: 0, valign: 'middle', isTextBox: true });
+frame(s3, '3.0  PENGLIBATAN', 'Slide 3: Penglibatan agensi-agensi agama Islam Negeri Johor.');
 const agensi = ['Majlis Agama Islam Negeri Johor', 'Jabatan Agama Islam Negeri Johor', 'Jabatan Mufti Negeri Johor', 'Jabatan Pendakwaan Syariah Negeri Johor', 'Jabatan Kehakiman Syariah Negeri Johor', 'Perbadanan Islam Negeri Johor'];
-s3.addText(agensi.map((a, i) => ({ text: a, options: { bullet: { indent: 26 }, breakLine: i < agensi.length - 1 } })), { x: 0.7, y: 2.2, w: 8.6, h: 2.8, fontFace: 'Arial', fontSize: 22, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 7, isTextBox: true });
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: 8.55, y: 5.05, w: 0.6, h: 0.22, fill: { color: RED }, line: { color: RED, width: 0 } });
-s3.addShape(pres.shapes.PARALLELOGRAM, { x: 9.05, y: 5.05, w: 0.6, h: 0.22, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
-s3.addNotes('Slide 3: 3.0 Penglibatan agensi-agensi agama Islam Negeri Johor.');
+s3.addText(agensi.map((a, i) => ({ text: a, options: { bullet: { indent: 26 }, breakLine: i < agensi.length - 1 } })), { x: 0.7, y: 2.1, w: 8.6, h: 2.8, fontFace: 'Arial', fontSize: 22, bold: true, color: NAVY, margin: 0, valign: 'top', paraSpaceAfter: 7, isTextBox: true });
+
+// ---------- Slide 4: Perancangan Program (1/2) ----------
+const s4 = pres.addSlide();
+frame(s4, '4.0  PERANCANGAN PROGRAM', 'Slide 4: Perancangan program (1/2): PMS, BPI, Dakwah, Halal.');
+card(s4, 0.6, 2.15, 4.3, 1.3, 'PMS', ['Lawatan ke baik pulih masjid & surau', 'Lawatan ke tapak tanah perkuburan', 'Guru takmir yang adakan kelas']);
+card(s4, 5.1, 2.15, 4.3, 1.3, 'BPI', ['Sekolah agama di pulau dan darat', 'Program bersama ma’had tahfiz']);
+card(s4, 0.6, 3.65, 4.3, 1.3, 'DAKWAH', ['Kelas agama', 'Orang Asli', 'Program dakwah']);
+card(s4, 5.1, 3.65, 4.3, 1.3, 'HALAL', ['Lawatan premis halal', 'Pembersihan kapal']);
+
+// ---------- Slide 5: Perancangan Program (2/2) ----------
+const s5 = pres.addSlide();
+frame(s5, '4.0  PERANCANGAN PROGRAM', 'Slide 5: Perancangan program (2/2): MAINJ, PIJ, Jabatan Mufti, dan nota.');
+card(s5, 0.6, 2.1, 4.0, 1.45, 'MAINJ', ['Penerima bantuan perniagaan', 'Rumah transit', 'Rumah asnaf', 'Penerima-penerima bantuan']);
+card(s5, 0.6, 3.8, 4.0, 0.8, 'JABATAN MUFTI', ['Penetapan arah kiblat']);
+card(s5, 4.8, 2.1, 4.6, 2.5, 'PIJ', ['Lawatan ke sekolah yang terima bantuan “SPM” intervensi', 'Lawatan ke ladang-ladang PIJ', 'Lawatan untuk meninjau hartanah milik PIJ']);
+s5.addText([
+  { text: '*  YB Pengerusi mahu semua lawatan ini dilaksanakan secara menyeluruh.', options: { breakLine: true } },
+  { text: '** Jika lawatan memerlukan bermalam, pertimbangan untuk bermalam akan diberikan (contohnya di tahfiz swasta dan sekolah menengah agama).' }
+], { x: 0.6, y: 4.72, w: 7.8, h: 0.6, fontFace: 'Arial', fontSize: 11, bold: true, color: MUTED, margin: 0, valign: 'top', paraSpaceAfter: 2, isTextBox: true });
+
 pres.writeFile({ fileName: 'takwim-2027.pptx' }).then(() => console.log('ok'));
