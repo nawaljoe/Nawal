@@ -98,6 +98,11 @@ function total(t0, n, label, y, h = 100, x = 120, w = 840) {
 const gambar = {};
 for (const f of fs.existsSync(path.join(root, "assets/gambar")) ? fs.readdirSync(path.join(root, "assets/gambar")) : []) { const m = f.match(/^ruang-?0*(\d+)\.(jpe?g|png|webp)$/i); if (m) gambar[+m[1]] = f; }
 const topVideos = [];
+function slot9(x, y, w, h, t0, rot) {
+  J(`tl.fromTo('#vid9',{scale:.5,opacity:0,rotation:${rot * 0.4}},{scale:1,opacity:1,rotation:${rot},duration:.75,ease:'back.out(1.3)'},${fx(t0)});tl.to('#vid9',{opacity:.22,duration:.4},121.0);`);
+  topVideos.push(`<video id="vid9" class="clip" src="assets/ruang9_video.mp4" muted playsinline data-start="${t0}" data-duration="15.5" data-media-start="2" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover;object-position:center 30%;border-radius:32px;opacity:0;box-shadow:0 0 0 5px #E4202C,0 0 0 10px #15206B,0 26px 36px rgba(20,34,107,.35)"></video>`);
+  return "";
+}
 const IMGSZ = JSON.parse(execSync(`python3 -I -c "import json,glob,re;from PIL import Image;print(json.dumps({int(re.findall(r'ruang-0*(\\d+)',f)[0]):Image.open(f).size for f in glob.glob('assets/gambar/ruang-*.*')}))"`, { cwd: root }).toString());
 function fit(n, bw, bh) { // muat gambar dalam kotak tanpa pangkas (kekal nisbah asal)
   const a = n === 9 ? 1080 / 1920 : IMGSZ[n] ? IMGSZ[n][0] / IMGSZ[n][1] : null;
@@ -106,7 +111,8 @@ function fit(n, bw, bh) { // muat gambar dalam kotak tanpa pangkas (kekal nisbah
 }
 function slot(n, x, y, t0, rot = 0, from = "up", bw, bh) {
   const s = SLOTS.find((q) => q.n === n); const d = bw ? fit(n, bw, bh) : { w: s.w, h: s.h }; const { w, h } = d; if (bw) x = x + (bw - w) / 2;
-  if (n === 9) { // video (bisu) mesti elemen peringkat atas, bukan di dalam babak
+  if (n === 9) { // video (bisu)
+    { const cx = x + w / 2; const w2 = Math.round(w * 0.87), h2 = Math.round(h * 0.87); x = Math.round(540 + (cx - 540) * 0.87 - w2 / 2); y = Math.round(380 + (y - 380) * 0.87 + 100); return slot9(x, y, w2, h2, t0, rot); }
     J(`tl.fromTo('#vid9',{scale:.5,opacity:0,rotation:${rot * 0.4}},{scale:1,opacity:1,rotation:${rot},duration:.75,ease:'back.out(1.3)'},${fx(t0)});tl.to('#vid9',{opacity:.22,duration:.4},121.0);`);
     topVideos.push(`<video id="vid9" class="clip" src="assets/ruang9_video.mp4" muted playsinline data-start="${t0}" data-duration="15.5" data-media-start="2" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover;object-position:center 30%;border-radius:36px;opacity:0;box-shadow:0 0 0 6px #E4202C,0 0 0 12px #15206B,0 30px 40px rgba(20,34,107,.35)"></video>`);
     return "";
@@ -129,7 +135,7 @@ const sceneHtml = [];
 function scene(id, inner, zoom = 1.04) {
   const s = SCENES.find((q) => q.id === id); const from = WIPES.includes(s.from) ? s.from + 0.03 : s.from; const d = s.to - from; const sid = nid("sc");
   J(`tl.fromTo('#${sid}',{opacity:0},{opacity:1,duration:.12},${fx(from)});tl.to('#${sid}',{opacity:0,duration:.1},${fx(s.to - 0.1)});tl.fromTo('#${sid}',{scale:1},{scale:${zoom},duration:${fx(d)},ease:'none'},${fx(from)});`);
-  sceneHtml.push(`<div id="${sid}" class="clip scene" data-start="${fx(from)}" data-duration="${fx(d)}">${inner}</div>`);
+  sceneHtml.push(`<div id="${sid}" class="clip scene" data-start="${fx(from)}" data-duration="${fx(d)}"><div style="position:absolute;inset:0;transform-origin:540px 380px;transform:translateY(100px) scale(.87)">${inner}</div></div>`);
 }
 const bigText = (size, color = INK) => `${H_}font-size:${size}px;color:${color};`;
 
@@ -142,7 +148,7 @@ scene("hook", [
   mask(745, 1.3, "NI SETAKAT UNTUK", `${H_}font-size:44px;color:${INK2}`),
   mask(815, 1.92, "PEGAWAI MASJID", `${bigText(68)}line-height:1.1`),
   mask(895, 2.5, "&amp; SURAU JE?", `${bigText(68)}${gold}line-height:1.1`),
-  slot(1, 210, 1000, 2.2, -1.2, "up", 660, 500),
+  slot(1, 230, 1000, 2.2, -1.2, "up", 620, 465),
 ].join(""), 1.07);
 // 2 Kubur
 scene("kubur", [
@@ -169,7 +175,7 @@ scene("kubur", [
 const headers = [];
 function phaseHeader(n, t0, t1, end, color) {
   const id = nid("h"), rid = nid("g"), tid = nid("n");
-  J(`tl.fromTo('#${id}',{scale:1.15,opacity:0},{scale:2.3,opacity:1,duration:.6,ease:'back.out(1.7)'},${t0});tl.to('#${id}',{y:-534,scale:1,duration:.85,ease:'power2.inOut'},${t1});tl.fromTo('#${rid}',{scale:.2,opacity:.9},{scale:2.6,opacity:0,duration:.9,ease:'power3.out'},${t0});` + `tl.fromTo('#${tid}',{backgroundPosition:'115% 0'},{backgroundPosition:'-15% 0',duration:1.1,ease:'power2.inOut'},${fx(t0 + 0.4)});tl.to('#${id}',{opacity:0,duration:.12},${fx(end - 0.12)});`);
+  J(`tl.fromTo('#${id}',{scale:1.15,opacity:0},{scale:2.3,opacity:1,duration:.6,ease:'back.out(1.7)'},${t0});tl.to('#${id}',{y:-428,scale:1,duration:.85,ease:'power2.inOut'},${t1});tl.fromTo('#${rid}',{scale:.2,opacity:.9},{scale:2.6,opacity:0,duration:.9,ease:'power3.out'},${t0});` + `tl.fromTo('#${tid}',{backgroundPosition:'115% 0'},{backgroundPosition:'-15% 0',duration:1.1,ease:'power2.inOut'},${fx(t0 + 0.4)});tl.to('#${id}',{opacity:0,duration:.12},${fx(end - 0.12)});`);
   headers.push(`<div class="clip" data-start="${t0}" data-duration="${fx(end - t0 + 0.05)}" style="position:absolute;inset:0"><div id="${rid}" style="position:absolute;left:${W / 2 - 300}px;top:500px;width:600px;height:600px;border-radius:50%;border:8px solid ${color};opacity:0"></div><div id="${id}" style="position:absolute;left:0;width:${W}px;top:740px;height:120px;display:flex;justify-content:center;align-items:center;opacity:0"><div style="${H_}font-size:80px;letter-spacing:6px;color:${INK};display:flex;gap:24px"><span>FASA</span><span id="${tid}" style="${shineCss}">${n}</span></div></div></div>`);
 }
 // 4 Fasa 1
@@ -239,7 +245,7 @@ function phaseHeader(n, t0, t1, end, color) {
   J(`tl.fromTo('#${ov}',{opacity:0},{opacity:1,duration:.3},93.2);tl.to('#${ov}',{opacity:0,duration:.3},95.15);`);
   const letters = "TAULIAH".split("").map((ch, i) => { const id = nid("L"); J(`tl.fromTo('#${id}',{y:120,scale:1.8,rotation:${i % 2 ? 12 : -12},opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:.45,ease:'back.out(1.4)'},${fx(T0 + i * 0.05)});tl.fromTo('#${id}',{backgroundPosition:'115% 0'},{backgroundPosition:'-15% 0',duration:.8,ease:'power2.inOut'},${fx(T0 + 0.4 + i * 0.05)});`); return `<div id="${id}" style="${H_}font-size:166px;line-height:1.05;${shineCss}opacity:0">${ch}</div>`; }).join("");
   const ul = nid("ul"); J(`tl.fromTo('#${ul}',{width:0},{width:840,duration:.6,ease:'power3.out'},${T0 + 0.4});`);
-  const overlay = `<div id="${ov}" style="position:absolute;inset:0;opacity:0"><div style="position:absolute;inset:0;background:rgba(241,244,252,.96)"></div>${karaoke(140, 510, 800, 54, [["TURUT", 91.68], ["TERMASUK", 92.06], ["GURU", 92.6], ["TAKMIR", 92.9, true], ["YANG", 93.36], ["MEMPUNYAI", 93.56]])}${medal(T0 - 0.05, W / 2 - 65, 745, 130, "badge")}<div style="position:absolute;left:0;width:${W}px;top:880px;display:flex;justify-content:center;filter:drop-shadow(0 0 55px rgba(228,32,44,.75))">${letters}</div><div id="${ul}" style="position:absolute;left:120px;top:1070px;width:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#E4202C,#fff);box-shadow:0 0 20px ${GOLD}"></div>${mask(1120, 94.54, "MENGAJAR", `${bigText(84)}letter-spacing:6px`)}</div>`;
+  const overlay = `<div id="${ov}" style="position:absolute;inset:0;opacity:0"><div style="position:absolute;inset:-700px;background:rgba(241,244,252,.96)"></div>${karaoke(140, 510, 800, 54, [["TURUT", 91.68], ["TERMASUK", 92.06], ["GURU", 92.6], ["TAKMIR", 92.9, true], ["YANG", 93.36], ["MEMPUNYAI", 93.56]])}${medal(T0 - 0.05, W / 2 - 65, 745, 130, "badge")}<div style="position:absolute;left:0;width:${W}px;top:880px;display:flex;justify-content:center;filter:drop-shadow(0 0 55px rgba(228,32,44,.75))">${letters}</div><div id="${ul}" style="position:absolute;left:120px;top:1070px;width:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#E4202C,#fff);box-shadow:0 0 20px ${GOLD}"></div>${mask(1120, 94.54, "MENGAJAR", `${bigText(84)}letter-spacing:6px`)}</div>`;
   scene("fasa4a", [slot(7, 270, 380, 86.2, -1, "left", 540, 360), F4A_ROWS.map((r, i) => row(r, 770 + i * 92, 82)).join(""), overlay].join(""));
 }
 // 10 Fasa 4B
@@ -252,7 +258,7 @@ phaseHeader(4, 80.65, 81.0, 108.2, PHASE_COLOR[4]);
   const pil = pill(112.82, 160, 1365, 760, 80, "PUN TURUT MENERIMA BANTUAN", 28);
   const cdE = div(`left:120px;top:1345px;width:840px;height:120px;border-radius:30px;background:#15206B;border:3px solid ${GOLD};display:flex;align-items:center;justify-content:center;gap:28px;box-shadow:0 0 50px rgba(228,32,44,.45)`, `<div style="${H_}font-size:84px;${yel}">${counter(nid("c"), 116.1, 2997, 1.6)}</div><div style="${B_}font-size:32px;line-height:1.2;color:#fff;letter-spacing:1px">SUKARELAWAN<br>PENGGALI KUBUR</div>`, cd); pop(cd, 115.9);
   scene("kubur4", [
-    `<div id="${dk}" style="position:absolute;inset:0;background:rgba(12,20,70,.92);opacity:0"></div>`,
+    `<div id="${dk}" style="position:absolute;inset:-700px;background:rgba(12,20,70,.92);opacity:0"></div>`,
     `<div id="${g1}">${mask(600, 108.28, "DAN YANG NI", bigText(66, "#fff"))}${mask(695, 109.24, "MUNGKIN RAMAI", bigText(66, "#fff"))}${mask(790, 110.06, "TAK SANGKA…", `${H_}font-size:92px;${yel}`)}</div>`,
     mask(245, 111.16, "SUKARELAWAN", bigText(96)), mask(350, 111.82, `<span id="kb2" style="${H_}font-size:84px;${shineCss}">PENGGALI KUBUR</span>`, ""), (shine("kb2", 111.95), ""),
     `<div id="${sl}">${slot(9, 301, 470, 111.9, -1.5, "zoom", 478, 850)}</div>`,
@@ -330,16 +336,16 @@ const beams = [0, 1].map((i) => { const id = `bm${i}`; J(`tl.fromTo('#${id}',{x:
 const swoosh = `<svg width="${W}" height="${H}" style="position:absolute;inset:0"><path d="M1080,1420 C905,1485 770,1640 720,1920 L760,1920 C810,1690 935,1545 1080,1478 Z" fill="#D7192D"/><path d="M1080,1478 C935,1545 810,1690 760,1920 L1080,1920 Z" fill="#1B2A7A"/><path d="M0,0 L235,0 C150,40 62,104 0,215 Z" fill="#D7192D"/><path d="M0,0 L175,0 C112,30 44,80 0,160 Z" fill="#1B2A7A"/></svg>`;
 J(`tl.fromTo('#swo',{x:12},{x:-12,duration:${DUR},ease:'sine.inOut'},0);`);
 const stage = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0%,#F1F4FC 60%,#E6ECFA 100%);overflow:hidden"><div style="opacity:.28">${accentGlow.map((a) => a.html).join("")}</div>${dust}<div id="swo" style="position:absolute;inset:0">${swoosh}</div></div>`;
-const badge = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;z-index:40"><img id="lg" src="assets/logo_tengah.png" style="position:absolute;left:415px;top:38px;width:250px;height:auto"></div>`;
+const badge = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;z-index:40"><img id="lg" src="assets/logo_tengah.png" style="position:absolute;left:430px;top:150px;width:220px;height:auto"></div>`;
 J(`tl.to('#lg',{opacity:0,duration:.4},217.6);`);
 const caps = JSON.parse(fs.readFileSync(path.join(root, "assets/captions.json"), "utf8"));
-const capHtml = caps.map((c, i) => { const id = `cp${i}`; J(`tl.set('#${id}',{opacity:1},${c.t});tl.fromTo('#${id}>span',{scale:.9},{scale:1,duration:.14,ease:'back.out(2)'},${c.t});tl.set('#${id}',{opacity:0},${c.e});`); return `<div id="${id}" style="position:absolute;left:100px;width:880px;top:1545px;text-align:center;opacity:0"><span style="display:inline-block;font-family:Sora;font-weight:700;font-style:italic;font-size:56px;line-height:1.2;color:#fff;-webkit-text-stroke:9px #151A3A;paint-order:stroke fill;letter-spacing:1px;word-spacing:16px">${c.w.map(([w, h]) => (h ? `<span style="color:${YELC}">${w}</span>` : w)).join(" ")}</span></div>`; }).join("");
+const capHtml = caps.map((c, i) => { const id = `cp${i}`; J(`tl.set('#${id}',{opacity:1},${c.t});tl.fromTo('#${id}>span',{scale:.9},{scale:1,duration:.14,ease:'back.out(2)'},${c.t});tl.set('#${id}',{opacity:0},${c.e});`); return `<div id="${id}" style="position:absolute;left:100px;width:880px;bottom:340px;text-align:center;opacity:0"><span style="display:inline-block;font-family:Sora;font-weight:700;font-style:italic;font-size:56px;line-height:1.2;color:#fff;-webkit-text-stroke:9px #151A3A;paint-order:stroke fill;letter-spacing:1px;word-spacing:16px">${c.w.map(([w, h]) => (h ? `<span style="color:${YELC}">${w}</span>` : w)).join(" ")}</span></div>`; }).join("");
 const captions = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;z-index:45">${capHtml}</div>`;
 // stepper
 const pStart = (p) => SCENES.find((s) => s.phase === p).from;
 const pips = [1, 2, 3, 4, 5].map((n, i) => { const id = `pp${n}`, fid = `pf${n}`; const t0 = pStart(n), tn = n < 5 ? pStart(n + 1) : SCENES.find((s) => s.phase === 6).from; J(`tl.fromTo('#${fid}',{opacity:0},{opacity:1,duration:.3},${fx(t0)});tl.to('#pn${n}',{opacity:0,duration:.1},${fx(t0)});tl.to('#${id}',{scale:1.25,duration:.3,ease:'back.out(2)'},${fx(t0)});tl.to('#${id}',{scale:1,duration:.3},${fx(tn)});`); return `${i > 0 ? `<div id="pl${n}" style="width:46px;height:4px;border-radius:2px;background:rgba(20,34,107,.2)"></div>` : ""}<div id="${id}" style="position:relative;width:40px;height:40px;border-radius:50%;border:3px solid rgba(20,34,107,.3);display:flex;align-items:center;justify-content:center;${H_}font-size:28px;color:rgba(20,34,107,.55)"><div id="${fid}" style="position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(180deg,#FF4C57,#B80F1B);box-shadow:0 0 24px ${GOLD};opacity:0;display:flex;align-items:center;justify-content:center;color:${NAVY}">${n}</div><span id="pn${n}">${n}</span></div>`; }).join("");
 for (let n = 2; n <= 5; n++) J(`tl.to('#pl${n}',{backgroundColor:'${GOLD}',duration:.3},${fx(pStart(n))});`);
-const stepper = `<div class="clip" data-start="20" data-duration="181.4" style="position:absolute;top:160px;left:0;width:${W}px;display:flex;justify-content:center;align-items:center;height:50px"><div id="stp" style="display:flex;align-items:center;opacity:0">${pips}</div></div>`;
+const stepper = `<div class="clip" data-start="20" data-duration="181.4" style="position:absolute;top:272px;left:0;width:${W}px;display:flex;justify-content:center;align-items:center;height:50px"><div id="stp" style="display:flex;align-items:center;opacity:0">${pips}</div></div>`;
 J(`tl.fromTo('#stp',{opacity:0},{opacity:1,duration:.5},20);tl.to('#stp',{opacity:0,duration:.4},200.6);`);
 const wipes = WIPES.map((b, i) => { const id = `wp${i}`; J(`tl.set('#${id}',{opacity:0},0);tl.set('#${id}',{opacity:1},${fx(b - 0.29)});tl.fromTo('#${id}',{x:-2220},{x:1400,duration:.62,ease:'power2.inOut'},${fx(b - 0.28)});tl.set('#${id}',{opacity:0},${fx(b + 0.36)});`); return `<div id="${id}" style="position:absolute;top:-200px;height:${H + 400}px;width:1900px;left:0;transform:skewX(-18deg);background:linear-gradient(90deg,#1B2A9F 0%,#E4202C 30%,#FF6A73 70%,#FFFFFF 98%);box-shadow:0 0 120px rgba(228,32,44,.8);transform-origin:50% 50%"></div>`; }).join("");
 const wipeLayer = `<div class="clip" data-start="0" data-duration="${DUR}" style="position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden">${wipes}</div>`;
