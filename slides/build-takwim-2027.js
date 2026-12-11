@@ -99,7 +99,7 @@ card(s6, 0.6, 2.15, 5.3, 2.75, 'DI DALAM NEGERI', [
   'Takwim sukan YB Exco bersama jabatan \u2013 2 bulan sekali']);
 card(s6, 6.1, 2.15, 3.3, 2.75, 'DI LUAR NEGERI', [
   'Perancangan dan susunan program hendaklah dilaporkan oleh pihak MAINJ dan JAINJ',
-  'Meneliti amalan terbaik pentadbiran negara dilawati untuk penambahbaikan di Johor']);
+  'Meneliti amalan terbaik pentadbiran negeri dilawati untuk penambahbaikan di Johor']);
 
 // ---------- Slide 7: Tindakan Seterusnya ----------
 const s7 = pres.addSlide();
