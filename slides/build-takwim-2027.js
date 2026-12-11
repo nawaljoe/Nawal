@@ -67,15 +67,21 @@ s3.addText(agensi.map((a, i) => ({ text: a, options: { bullet: { indent: 26 }, b
 
 // ---------- Slide 4: Perancangan Program (1/2) ----------
 const s4 = pres.addSlide();
-frame(s4, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 4: Perancangan program (1/2): PMS, BPI, Dakwah, Halal.');
+frame(s4, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 4: Perancangan program (1/3): PMS, BPI, Dakwah, Halal.');
 card(s4, 0.6, 2.15, 4.3, 1.3, 'BHG. PENGURUSAN MASJID & SURAU', ['Lawatan ke baik pulih masjid & surau', 'Lawatan ke tapak tanah perkuburan', 'Guru takmir yang adakan kelas']);
 card(s4, 5.1, 2.15, 4.3, 1.3, 'BHG. PENDIDIKAN ISLAM', ['Sekolah agama di pulau dan darat', 'Program bersama ma’had tahfiz']);
 card(s4, 0.6, 3.65, 4.3, 1.3, 'BHG. DAKWAH', ['Kelas agama', 'Orang Asli', 'Program dakwah']);
 card(s4, 5.1, 3.65, 4.3, 1.3, 'BHG. PENGURUSAN HALAL', ['Lawatan premis halal', 'Pembersihan kapal']);
 
-// ---------- Slide 5: Perancangan Program (2/2) ----------
+// ---------- Slide 5: Perancangan Program (2/3) ----------
+const s4b = pres.addSlide();
+frame(s4b, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 5: Perancangan program (2/3): Pembangunan Keluarga dan Penguatkuasaan.');
+card(s4b, 0.6, 2.15, 8.8, 1.3, 'BHG. PEMBANGUNAN KELUARGA', ['Program bersama golongan yang kembali ke fitrah', 'Perjumpaan bersama ibu tunggal']);
+card(s4b, 0.6, 3.7, 8.8, 1.3, 'BHG. PENGUATKUASAAN', ['Program pencegahan maksiat', 'Program tinjauan ke pasar malam bagi mengesan tabung kutipan derma yang diletakkan tanpa kelulusan']);
+
+// ---------- Slide 6: Perancangan Program (3/3) ----------
 const s5 = pres.addSlide();
-frame(s5, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 5: Perancangan program (2/2): MAINJ, PIJ, Jabatan Mufti, dan nota.');
+frame(s5, [{ text: '4.0  PERANCANGAN PROGRAM', options: { breakLine: true } }, { text: '(CADANGAN)', options: { fontSize: 20 } }], 'Slide 6: Perancangan program (3/3): MAINJ, PIJ, Jabatan Mufti, dan nota.');
 card(s5, 0.6, 2.1, 4.0, 1.45, 'MAINJ', ['Penerima bantuan perniagaan', 'Rumah transit', 'Rumah asnaf', 'Penerima-penerima bantuan']);
 card(s5, 0.6, 3.8, 4.0, 0.8, 'JABATAN MUFTI', ['Penetapan arah kiblat']);
 card(s5, 4.8, 2.1, 4.6, 2.5, 'PIJ', ['Lawatan ke sekolah yang terima bantuan “SPM” intervensi', 'Lawatan ke ladang-ladang PIJ', 'Lawatan untuk meninjau hartanah milik PIJ']);
