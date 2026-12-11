@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Sora;font-weight:700;src:url(assets/fonts/sora-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(assets/fonts/Inter-Bold.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#F1F4FC 60%,#E1E8FA 100%);font-family:Sora}
+.abs{position:absolute}
+.line{position:absolute;left:0;width:1080px;text-align:center;font-weight:700;white-space:nowrap;line-height:1}
+.photo{position:absolute;border-radius:34px;padding:7px;background:linear-gradient(135deg,#15206B,#E4202C 50%,#15206B);box-shadow:0 28px 44px rgba(20,34,107,.35)}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block}
+</style></head><body>
+<svg class="abs" width="1080" height="1920" style="left:0;top:0"><path d="M1080,1420 C905,1485 770,1640 720,1920 L760,1920 C810,1690 935,1545 1080,1478 Z" fill="#D7192D"/><path d="M1080,1478 C935,1545 810,1690 760,1920 L1080,1920 Z" fill="#1B2A7A"/><path d="M0,0 L300,0 C190,50 80,130 0,265 Z" fill="#D7192D"/><path d="M0,0 L220,0 C140,38 54,98 0,196 Z" fill="#1B2A7A"/></svg>
+<img class="abs" src="assets/logo_tengah.png" style="left:410px;top:230px;width:260px">
+<div class="line fit" data-w="880" style="top:370px;color:#14226B;font-size:100px">INGATKAN BKJ</div>
+<div class="line fit" data-w="880" style="top:480px;color:#14226B;font-size:100px">UNTUK PEGAWAI</div>
+<div class="line fit" data-w="900" style="top:590px;color:#fff;font-size:150px"><span style="display:inline-block;padding:14px 40px 22px;background:linear-gradient(100deg,#FF4C57,#D7192D 60%,#A80D18);border-radius:26px;box-shadow:0 18px 30px rgba(215,25,45,.35);transform:rotate(-2deg)">MASJID JE?</span></div>
+<div class="photo" style="left:150px;top:870px;width:780px;height:585px;transform:rotate(-1.5deg)"><img src="assets/gambar/ruang-01.jpg"></div>
+<div class="photo" style="left:92px;top:1220px;width:360px;height:240px;transform:rotate(-5deg)"><img src="assets/gambar/ruang-07.jpg"></div>
+<div class="photo" style="left:640px;top:1255px;width:340px;height:227px;transform:rotate(4deg)"><img src="assets/gambar/ruang-10.jpg"></div>
+<div class="line fit" data-w="900" style="top:1510px;font-size:96px"><span style="display:inline-block;padding:16px 44px 22px;background:#14226B;color:#FFD21F;border-radius:26px;box-shadow:0 18px 30px rgba(20,34,107,.35);transform:rotate(1.5deg);border:6px solid #fff">RUPANYA RAMAI LAGI!</span></div>
+<script>
+document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(el=>{const target=+el.dataset.w;const inner=el.firstElementChild||el;let fs=parseFloat(el.style.fontSize);const measure=()=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width};let w=measure();if(w>target){el.style.fontSize=(fs*target/w)+'px'}});document.body.dataset.ready=1})
+</script></body></html>
