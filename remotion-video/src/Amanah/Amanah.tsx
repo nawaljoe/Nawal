@@ -29,6 +29,8 @@ import {
 
 export const amanahSchema = z.object({
   music: z.boolean(),
+  // Versi kosong: rakaman sahaja — tiada muzik, tulisan, logo tambahan atau outro
+  clean: z.boolean().optional(),
 });
 type Props = z.infer<typeof amanahSchema>;
 
@@ -43,7 +45,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 /* ───────────── Latar: rakaman lapangan penuh skrin ─────────────
    Klip dipapar tepat 1:1 (tanpa zoom) supaya logo & watermark yang sudah
    ada dalam klip asal kekal di tempatnya; overlay hanya untuk klip tanpa logo. */
-const BRollClip: React.FC<{ b: BRoll }> = ({ b }) => {
+const BRollClip: React.FC<{ b: BRoll; clean?: boolean }> = ({ b, clean }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fadeIn = interpolate(frame, [0, XFADE], [0, 1], clamp);
@@ -55,7 +57,7 @@ const BRollClip: React.FC<{ b: BRoll }> = ({ b }) => {
         muted
         style={{ width: "100%", height: "100%", objectFit: "cover" }}
       />
-      {CLIPS_WITHOUT_LOGO.includes(b.src) && (
+      {!clean && CLIPS_WITHOUT_LOGO.includes(b.src) && (
         <Img
           src={staticFile("brand/logo-overlay.png")}
           style={{
@@ -70,7 +72,7 @@ const BRollClip: React.FC<{ b: BRoll }> = ({ b }) => {
   );
 };
 
-const BRollBackground: React.FC = () => {
+const BRollBackground: React.FC<{ clean?: boolean }> = ({ clean }) => {
   const segs = [
     { b: INTRO_BROLL, start: 0, duration: INTRO_FRAMES },
     ...TIMELINE.map((c) => ({
@@ -88,16 +90,18 @@ const BRollBackground: React.FC = () => {
           durationInFrames={s.duration + XFADE * 2}
           layout="none"
         >
-          <BRollClip b={s.b} />
+          <BRollClip b={s.b} clean={clean} />
         </Sequence>
       ))}
       {/* muka kekal terang; jalur gelap di bawah untuk teks */}
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.12) 18%, rgba(0,0,0,0.10) 42%, rgba(0,0,0,0.55) 56%, rgba(0,0,0,0.78) 70%, rgba(0,0,0,0.78) 82%, rgba(0,0,0,0.55) 100%)",
-        }}
-      />
+      {!clean && (
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.12) 18%, rgba(0,0,0,0.10) 42%, rgba(0,0,0,0.55) 56%, rgba(0,0,0,0.78) 70%, rgba(0,0,0,0.78) 82%, rgba(0,0,0,0.55) 100%)",
+          }}
+        />
+      )}
       {/* vignette */}
       <AbsoluteFill
         style={{
@@ -259,7 +263,7 @@ const HeaderPill: React.FC = () => {
 };
 
 /* ───────────── Komposisi utama ───────────── */
-export const Amanah: React.FC<Props> = ({ music }) => {
+export const Amanah: React.FC<Props> = ({ music, clean }) => {
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, 3], [1, 0], clamp);
   const outroIn = interpolate(
@@ -272,38 +276,44 @@ export const Amanah: React.FC<Props> = ({ music }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <Sequence durationInFrames={MAIN_FRAMES} layout="none">
-        <BRollBackground />
+        <BRollBackground clean={clean} />
 
-        <Sequence durationInFrames={TITLE_FRAMES} layout="none">
-          <IntroTitle />
-        </Sequence>
-        <HeaderPill />
+        {!clean && (
+          <>
+            <Sequence durationInFrames={TITLE_FRAMES} layout="none">
+              <IntroTitle />
+            </Sequence>
+            <HeaderPill />
 
-        {TIMELINE.map((c, i) => (
-          <Sequence
-            key={i}
-            from={c.start}
-            durationInFrames={c.duration}
-            layout="none"
-          >
-            <AbsoluteFill
-              style={{
-                top: TEXT_ZONE.top,
-                height: TEXT_ZONE.bottom - TEXT_ZONE.top,
-                padding: "0 80px",
-                justifyContent: "center",
-              }}
-            >
-              <PopText
-                text={c.text}
-                duration={c.duration}
-                fontSize={c.finale ? 66 : 62}
-              />
-            </AbsoluteFill>
-          </Sequence>
-        ))}
+            {TIMELINE.map((c, i) => (
+              <Sequence
+                key={i}
+                from={c.start}
+                durationInFrames={c.duration}
+                layout="none"
+              >
+                <AbsoluteFill
+                  style={{
+                    top: TEXT_ZONE.top,
+                    height: TEXT_ZONE.bottom - TEXT_ZONE.top,
+                    padding: "0 80px",
+                    justifyContent: "center",
+                  }}
+                >
+                  <PopText
+                    text={c.text}
+                    duration={c.duration}
+                    fontSize={c.finale ? 66 : 62}
+                  />
+                </AbsoluteFill>
+              </Sequence>
+            ))}
+          </>
+        )}
 
-        {music && <Audio src={staticFile("audio/amanah-sound.wav")} />}
+        {music && !clean && (
+          <Audio src={staticFile("audio/amanah-sound.wav")} />
+        )}
 
         {/* grain filem halus */}
         <AbsoluteFill
@@ -318,18 +328,20 @@ export const Amanah: React.FC<Props> = ({ music }) => {
       </Sequence>
 
       {/* Outro FK */}
-      <Sequence
-        from={MAIN_FRAMES - OUTRO_XFADE}
-        durationInFrames={OUTRO_FRAMES}
-        layout="none"
-      >
-        <AbsoluteFill style={{ opacity: outroIn }}>
-          <OffthreadVideo
-            src={staticFile("brand/fk-outro.mp4")}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        </AbsoluteFill>
-      </Sequence>
+      {!clean && (
+        <Sequence
+          from={MAIN_FRAMES - OUTRO_XFADE}
+          durationInFrames={OUTRO_FRAMES}
+          layout="none"
+        >
+          <AbsoluteFill style={{ opacity: outroIn }}>
+            <OffthreadVideo
+              src={staticFile("brand/fk-outro.mp4")}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          </AbsoluteFill>
+        </Sequence>
+      )}
     </AbsoluteFill>
   );
 };
