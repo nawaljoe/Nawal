@@ -5,6 +5,8 @@ const FACES: [string, string, FontFaceDescriptors][] = [
   ["Montserrat", "fonts/Montserrat.woff2", { weight: "100 900", style: "normal" }],
   ["Playfair Display", "fonts/PlayfairDisplay.woff2", { weight: "400 900", style: "normal" }],
   ["Playfair Display", "fonts/PlayfairDisplay-Italic.woff2", { weight: "400 900", style: "italic" }],
+  ["Amiri", "fonts/Amiri-400.woff2", { weight: "400", style: "normal" }],
+  ["Amiri", "fonts/Amiri-700.woff2", { weight: "700", style: "normal" }],
 ];
 
 if (typeof document !== "undefined") {
@@ -26,4 +28,5 @@ export const fonts = {
   sans: "Montserrat, sans-serif",
   serif: "'Playfair Display', serif",
   serifUpright: "'Playfair Display', serif",
+  arabic: "Amiri, serif",
 };

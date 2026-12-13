@@ -31,5 +31,11 @@ if [ ! -f public/audio/amanah-sound.wav ]; then
   ffmpeg -v error -y -i "$TMP"/snd.* -vn -ac 2 -ar 48000 "$TMP/snd.wav"
   python3 scripts/build_sound.py "$TMP/snd.wav"
 fi
+# Bacaan doa pagi (Salam Ahad): sound TikTok @thalabulilmi.id
+if [ ! -f public/audio/doa-pagi.wav ]; then
+  yt-dlp -q -o "$TMP/doa.%(ext)s" https://vt.tiktok.com/ZSGrErhNh/
+  ffmpeg -v error -y -i "$TMP"/doa.* -vn -ac 2 -ar 48000 public/audio/doa-pagi.wav
+fi
+
 rm -rf "$TMP"
 echo "Aset siap."

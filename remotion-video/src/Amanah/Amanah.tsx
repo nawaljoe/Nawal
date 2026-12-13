@@ -45,7 +45,10 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 /* ───────────── Latar: rakaman lapangan penuh skrin ─────────────
    Klip dipapar tepat 1:1 (tanpa zoom) supaya logo & watermark yang sudah
    ada dalam klip asal kekal di tempatnya; overlay hanya untuk klip tanpa logo. */
-const BRollClip: React.FC<{ b: BRoll; clean?: boolean }> = ({ b, clean }) => {
+export const BRollClip: React.FC<{ b: BRoll; clean?: boolean }> = ({
+  b,
+  clean,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fadeIn = interpolate(frame, [0, XFADE], [0, 1], clamp);
