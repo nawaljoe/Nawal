@@ -1,7 +1,6 @@
 // Video "Salam Ahad — Doa Pagi"
-// Bacaan doa (sound TikTok @thalabulilmi.id, 13s) dimainkan dua kali:
-//   bacaan 1 → tulisan Arab muncul frasa demi frasa, serentak dengan bacaan
-//   bacaan 2 → maksud (Bahasa Melayu) ikut frasa yang sama
+// Bacaan doa (sound TikTok @thalabulilmi.id, 13s) dimainkan SEKALI:
+// setiap frasa Arab muncul serentak dengan bacaan, maksudnya di bawah;
 // kemudian kata-kata doa penutup, dan outro FK.
 import { BRoll } from "../Amanah/script";
 
@@ -30,11 +29,10 @@ export const MEANING = [
 export const CLOSING =
   "Ya Allah, *permudahkanlah* segala urusan kami, bukakanlah pintu-pintu *rezeki* dari arah yang tak disangka, dan kurniakanlah *kebahagiaan* buat kami.";
 
-export const TITLE_S = 2.0; // tajuk "Salam Ahad · Doa Pagi"
-export const PASS1_S = TITLE_S; // bacaan 1 bermula
-export const PASS2_S = PASS1_S + SOUND_LEN; // bacaan 2
-export const CLOSING_S = PASS2_S + SOUND_LEN; // doa penutup
-export const CLOSING_LEN = 7.0;
+export const SND_S = 1.6; // bacaan dimainkan SEKALI, bermula di sini
+export const TITLE_S = SND_S + PHRASE_T[0] - 0.05; // tajuk sebelum frasa pertama
+export const CLOSING_S = SND_S + SOUND_LEN + 0.2; // doa penutup selepas bacaan
+export const CLOSING_LEN = 6.5;
 export const MAIN_S = CLOSING_S + CLOSING_LEN + 0.4;
 
 export const OUTRO_FRAMES = 300; // outro FK penuh 10s
@@ -44,19 +42,14 @@ export const TOTAL_FRAMES = MAIN_FRAMES - OUTRO_XFADE + OUTRO_FRAMES;
 
 // Rakaman latar: [saat mula dalam video, klip]
 // (titik mula klip dipilih supaya elak frame hitam & muka di zon bawah)
-const cut = (pass: number, i: number) => pass + PHRASE_T[i] - 0.15;
+const cut = (i: number) => SND_S + PHRASE_T[i] - 0.15;
 export const SHOTS: { at: number; b: BRoll }[] = [
-  { at: 0, b: { src: "G.mp4", from: 4 } },
-  { at: cut(PASS1_S, 0), b: { src: "E.mp4", from: 52 } },
-  { at: cut(PASS1_S, 1), b: { src: "B.mp4", from: 12 } },
-  { at: cut(PASS1_S, 2), b: { src: "A.mp4", from: 2 } },
-  { at: cut(PASS1_S, 3), b: { src: "D.mp4", from: 6 } },
-  { at: cut(PASS1_S, 4), b: { src: "F.mp4", from: 64 } },
-  { at: cut(PASS2_S, 0), b: { src: "D.mp4", from: 14 } },
-  { at: cut(PASS2_S, 1), b: { src: "H.mp4", from: 26 } },
-  { at: cut(PASS2_S, 2), b: { src: "C.mp4", from: 26.2 } },
-  { at: cut(PASS2_S, 3), b: { src: "H.mp4", from: 6 } },
-  { at: cut(PASS2_S, 4), b: { src: "C.mp4", from: 64 } },
-  { at: CLOSING_S - 0.15, b: { src: "B.mp4", from: 6.5 } },
-  { at: CLOSING_S + 3.6, b: { src: "F.mp4", from: 44 } },
+  { at: 0, b: { src: "K.mp4", from: 0.5 } }, // komuniti: YB berbaju oren
+  { at: cut(0), b: { src: "L.mp4", from: 46 } }, // Infaq Jumaat: orang ramai
+  { at: cut(1), b: { src: "J.mp4", from: 4 } }, // ziarah JKM: ruang tamu
+  { at: cut(2), b: { src: "K.mp4", from: 16 } }, // komuniti malam
+  { at: cut(3), b: { src: "J.mp4", from: 32 } }, // adik kerusi roda
+  { at: cut(4), b: { src: "J.mp4", from: 12 } }, // YB bersama warga emas
+  { at: CLOSING_S - 0.15, b: { src: "L.mp4", from: 8 } }, // Infaq Jumaat
+  { at: CLOSING_S + 3.3, b: { src: "K.mp4", from: 20 } }, // jamuan komuniti
 ];

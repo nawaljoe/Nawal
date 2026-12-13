@@ -24,11 +24,10 @@ import {
   MEANING,
   OUTRO_FRAMES,
   OUTRO_XFADE,
-  PASS1_S,
-  PASS2_S,
   PHRASE_END,
   PHRASE_T,
   SHOTS,
+  SND_S,
   SOUND_LEN,
   TITLE_S,
 } from "./data";
@@ -214,73 +213,76 @@ const HeaderPill: React.FC = () => {
   );
 };
 
-/* ── Frasa yang muncul ikut bacaan (frasa semasa = emas, terdahulu = putih) ── */
-const SyncedPhrases: React.FC<{
-  phrases: string[];
-  arabic?: boolean;
-  fontSize: number;
-}> = ({ phrases, arabic, fontSize }) => {
+/* ── Frasa ikut bacaan: Arab (besar) + maksud di bawahnya, satu frasa pada satu masa ── */
+const PhrasePairs: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const total = f(SOUND_LEN);
-  const out = interpolate(frame, [total - 10, total], [0, 1], clamp);
   return (
-    <AbsoluteFill
-      style={{
-        top: ZONE.top,
-        height: ZONE.bottom - ZONE.top,
-        padding: "0 70px",
-        justifyContent: "center",
-        opacity: 1 - out,
-        transform: `translateY(${-out * 24}px)`,
-        filter: `blur(${out * 8}px)`,
-      }}
-    >
-      <div
-        dir={arabic ? "rtl" : "ltr"}
-        style={{
-          textAlign: "center",
-          lineHeight: arabic ? 1.75 : 1.32,
-          fontFamily: arabic ? fonts.arabic : fonts.sans,
-          fontWeight: 700,
-          fontSize,
-        }}
-      >
-        {phrases.map((p, i) => {
-          const st = f(PHRASE_T[i]);
-          const en =
-            i + 1 < phrases.length ? f(PHRASE_T[i + 1]) : f(PHRASE_END);
-          const s = spring({
-            frame: frame - st,
-            fps,
-            config: { damping: 13, stiffness: 140, mass: 0.7 },
-          });
-          const op = interpolate(frame, [st, st + 6], [0, 1], clamp);
-          const blur = interpolate(frame, [st, st + 8], [10, 0], clamp);
-          const active = frame >= st && frame < en;
-          const after = frame >= en;
-          const color = active ? GOLD : "#FFFFFF";
-          return (
-            <span
-              key={i}
+    <>
+      {ARABIC.map((ar, i) => {
+        const st = f(PHRASE_T[i]);
+        const en =
+          i + 1 < ARABIC.length ? f(PHRASE_T[i + 1]) : f(PHRASE_END) + 8;
+        const local = frame - st;
+        const s1 = spring({
+          frame: local,
+          fps,
+          config: { damping: 13, stiffness: 150, mass: 0.7 },
+        });
+        const s2 = spring({ frame: local - 5, fps, config: { damping: 15 } });
+        const inOp = interpolate(local, [0, 5], [0, 1], clamp);
+        const outT = interpolate(frame, [en - 6, en], [0, 1], clamp);
+        if (frame < st - 1 || frame > en) return null;
+        return (
+          <AbsoluteFill
+            key={i}
+            style={{
+              top: ZONE.top,
+              height: ZONE.bottom - ZONE.top,
+              padding: "0 70px",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 18,
+              opacity: inOp * (1 - outT),
+              filter: `blur(${outT * 8}px)`,
+              transform: `translateY(${-outT * 20}px)`,
+            }}
+          >
+            <div
+              dir="rtl"
               style={{
-                display: "inline-block",
-                margin: arabic ? "0 14px" : "0 10px",
-                opacity: op * (after ? 0.82 : 1),
-                transform: `translateY(${(1 - s) * 40}px) scale(${0.6 + 0.4 * s})`,
-                filter: `blur(${blur}px)`,
-                color,
-                textShadow: active
-                  ? "0 0 28px rgba(255,190,90,0.6), 0 4px 16px rgba(0,0,0,0.7)"
-                  : "0 3px 14px rgba(0,0,0,0.7)",
+                fontFamily: fonts.arabic,
+                fontWeight: 700,
+                fontSize: 104,
+                lineHeight: 1.6,
+                color: GOLD,
+                textAlign: "center",
+                transform: `translateY(${(1 - s1) * 40}px) scale(${0.6 + 0.4 * s1})`,
+                textShadow:
+                  "0 0 30px rgba(255,190,90,0.55), 0 4px 18px rgba(0,0,0,0.75)",
               }}
             >
-              {p}
-            </span>
-          );
-        })}
-      </div>
-    </AbsoluteFill>
+              {ar}
+            </div>
+            <div
+              style={{
+                fontFamily: fonts.sans,
+                fontWeight: 700,
+                fontSize: 48,
+                lineHeight: 1.3,
+                color: "white",
+                textAlign: "center",
+                opacity: s2,
+                transform: `translateY(${(1 - s2) * 24}px)`,
+                textShadow: "0 3px 14px rgba(0,0,0,0.75)",
+              }}
+            >
+              {MEANING[i]}
+            </div>
+          </AbsoluteFill>
+        );
+      })}
+    </>
   );
 };
 
@@ -294,14 +296,6 @@ export const SalamAhad: React.FC = () => {
     [0, 1],
     clamp,
   );
-  // bacaan ke-3 perlahan di bawah doa penutup, pudar sebelum outro
-  const pass3Vol = (fr: number) =>
-    interpolate(
-      fr,
-      [0, f(CLOSING_LEN) - 30, f(CLOSING_LEN) + 6],
-      [0.5, 0.45, 0],
-      clamp,
-    );
 
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
@@ -313,21 +307,13 @@ export const SalamAhad: React.FC = () => {
         </Sequence>
         <HeaderPill />
 
-        {/* Bacaan 1: Arab */}
+        {/* Bacaan (sekali): Arab + maksud ikut frasa */}
         <Sequence
-          from={f(PASS1_S)}
-          durationInFrames={f(SOUND_LEN)}
+          from={f(SND_S)}
+          durationInFrames={f(SOUND_LEN) + 10}
           layout="none"
         >
-          <SyncedPhrases phrases={ARABIC} arabic fontSize={88} />
-        </Sequence>
-        {/* Bacaan 2: maksud */}
-        <Sequence
-          from={f(PASS2_S)}
-          durationInFrames={f(SOUND_LEN)}
-          layout="none"
-        >
-          <SyncedPhrases phrases={MEANING} fontSize={52} />
+          <PhrasePairs />
         </Sequence>
         {/* Doa penutup */}
         <Sequence
@@ -347,27 +333,9 @@ export const SalamAhad: React.FC = () => {
           </AbsoluteFill>
         </Sequence>
 
-        {/* Audio: bacaan doa ×2, kemudian ×1 perlahan di bawah doa penutup */}
-        <Sequence
-          from={f(PASS1_S)}
-          durationInFrames={f(SOUND_LEN)}
-          layout="none"
-        >
+        {/* Audio: bacaan doa sekali sahaja */}
+        <Sequence from={f(SND_S)} durationInFrames={f(SOUND_LEN)} layout="none">
           <Audio src={staticFile("audio/doa-pagi.wav")} />
-        </Sequence>
-        <Sequence
-          from={f(PASS2_S)}
-          durationInFrames={f(SOUND_LEN)}
-          layout="none"
-        >
-          <Audio src={staticFile("audio/doa-pagi.wav")} />
-        </Sequence>
-        <Sequence
-          from={f(CLOSING_S)}
-          durationInFrames={f(CLOSING_LEN) + 6}
-          layout="none"
-        >
-          <Audio src={staticFile("audio/doa-pagi.wav")} volume={pass3Vol} />
         </Sequence>
 
         <AbsoluteFill
