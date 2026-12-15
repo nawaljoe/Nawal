@@ -111,7 +111,45 @@ card(s7, 5.1, 2.95, 4.3, 1.4, 'MESYUARAT KEDUA', ['Tarikh: 18 Disember 2026 (Jum
 s7.addText('Penyusunan takwim beserta tarikh-tarikh pelaksanaan akan dimaklumkan semula pada mesyuarat kedua.',
   { x: 0.6, y: 4.5, w: 7.8, h: 0.6, fontFace: 'Arial', fontSize: 16, bold: true, color: NAVY, margin: 0, valign: 'top', isTextBox: true });
 
-// ---------- Slide 8: Terima Kasih ----------
+// ---------- Slides: Cadangan program negeri di DUN Semerah ----------
+const semerah = [
+  ['Program khas lesen motor', 'JPJ'],
+  ['Program X-tif Johor (semarak subuh, aerobik, briskwalk, fun run)', 'Rakan Muda, Majlis Belia BP'],
+  ['Subuh macam Jumaat peringkat DUN Semerah / Parlimen Parit Sulong (panggil Alif Satar & Azam Al-Kankari)', 'MAIJ, JAIJ & pejabat Exco Agama'],
+  ['Program Jom Sambung Belajar untuk lepasan SPM 2026 (dicadangkan selepas keputusan SPM keluar; panggil semua IPT negeri & awam menyertai)', ''],
+  ['Kaunter One-Stop Orang Semerah (OS-OS): himpunkan kaunter bergerak pejabat tanah (bayar cukai tanah), MPBP (bayar cukai pintu & saman parkir), Polis (saman trafik), JPJ (saman JPJ), TNB, Unifi, SAJ, MAIJ (zakat), Tabung Haji, ASB dan LHDN untuk memudahkan orang Semerah mengakses', ''],
+  ['Jobs Orang Semerah: himpunkan semua syarikat yang ada peluang kerja kosong', 'penglibatan Jabatan Tenaga Kerja'],
+  ['Musim buah: Fiesta Buah DUN Semerah (durian, manggis, rambutan, duku, jambu batu dan lain-lain)', 'usahasama Exco Pertanian, FAMA, Peladang'],
+  ['Food Fest DUN Semerah: panggil semua pengusaha makanan & perusahaan makanan ringan (yang terakhir kita buat ialah Kenduri Rakyat)', ''],
+  ['Karnival Jom Heboh', 'usahasama TV3'],
+  ['Karnival Barisan Hadapan: panggil ATM, Polis, Kastam, APMM dan Marin untuk menunjuk aset. Boleh buat di Parit Simen dan bawa bot laju Polis, Kastam, APMM', ''],
+  ['Program Ride, Clean, Solat: konvoi motor ke masjid yang kurang penjagaan, bersihkan kawasan masjid dan solat berjemaah. Boleh bawa skuad sukarelawan MAIJ bersama PBT', ''],
+  ['Karnival Wow! Wau Johor: pertandingan wau cantik & menerbangkan wau. Setiap kampung menyertai, dengan hadiah disediakan', ''],
+];
+function semerahSlide(from, to, noteText) {
+  const sl = pres.addSlide();
+  frame(sl, [{ text: 'DUN SEMERAH', options: { breakLine: true } }, { text: 'CADANGAN PROGRAM NEGERI UNTUK DIBAWA', options: { fontSize: 20 } }], noteText, 8.2);
+  const runs = [];
+  for (let i = from; i < to; i++) {
+    const [main, who] = semerah[i];
+    const last = i === to - 1;
+    const bl = last ? {} : { breakLine: true };
+    const bullet = { type: 'number', numberStartAt: from + 1, indent: 30 };
+    if (who) {
+      runs.push({ text: main, options: { bold: true, color: NAVY, bullet } });
+      runs.push({ text: ' \u2013 ' + who, options: { bold: false, color: RED, ...bl } });
+    } else {
+      runs.push({ text: main, options: { bold: true, color: NAVY, bullet, ...bl } });
+    }
+  }
+  sl.addText(runs, { x: 0.6, y: 2.0, w: 8.8, h: 3.0, fontFace: 'Arial', fontSize: 16, margin: 0, valign: 'top', paraSpaceAfter: 10, isTextBox: true });
+}
+semerahSlide(0, 4, 'Cadangan program negeri di DUN Semerah (1/4): program 1 hingga 4.');
+semerahSlide(4, 6, 'Cadangan program negeri di DUN Semerah (2/4): program 5 hingga 6.');
+semerahSlide(6, 9, 'Cadangan program negeri di DUN Semerah (3/4): program 7 hingga 9.');
+semerahSlide(9, 12, 'Cadangan program negeri di DUN Semerah (4/4): program 10 hingga 12.');
+
+// ---------- Slide 12: Terima Kasih ----------
 const s8 = pres.addSlide();
 s8.background = { color: WHITE };
 s8.addShape(pres.shapes.PARALLELOGRAM, para({ x: -1.2, y: 3.9, w: 6.2, h: 2.2, fill: { color: DEEP } }));
