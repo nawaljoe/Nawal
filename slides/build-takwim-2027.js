@@ -106,8 +106,8 @@ const s7 = pres.addSlide();
 frame(s7, '5.0  TINDAKAN SETERUSNYA', 'Slide 7: Permulaan program dan jadual mesyuarat pertama dan kedua.');
 s7.addText([{ text: 'Program yang dicadangkan akan bermula pada ' }, { text: 'Januari 2027', options: { color: RED } }],
   { x: 0.6, y: 1.95, w: 8.8, h: 0.5, fontFace: 'Arial', fontSize: 20, bold: true, color: NAVY, margin: 0, valign: 'middle', isTextBox: true });
-card(s7, 0.6, 2.95, 4.3, 1.4, 'MESYUARAT PERTAMA', ['Tarikh: 15 Disember 2026 (Selasa)', 'Masa: 2:30 petang', 'Platform: Google Meet (dalam talian)']);
-card(s7, 5.1, 2.95, 4.3, 1.4, 'MESYUARAT KEDUA', ['Tarikh: 18 Disember 2026 (Jumaat)', 'Masa: 2:30 petang', 'Platform: Google Meet (dalam talian)']);
+card(s7, 0.6, 2.95, 4.3, 1.4, 'MESYUARAT PERTAMA', ['Tarikh: 18 Disember 2026 (Jumaat)', 'Masa: 11:30 pagi', 'Platform: Google Meet (dalam talian)']);
+card(s7, 5.1, 2.95, 4.3, 1.4, 'MESYUARAT KEDUA', ['Tarikh: 22 Disember 2026 (Selasa)', 'Masa: 2:30 petang', 'Platform: Google Meet (dalam talian)']);
 s7.addText('Penyusunan takwim beserta tarikh-tarikh pelaksanaan akan dimaklumkan semula pada mesyuarat kedua.',
   { x: 0.6, y: 4.5, w: 7.8, h: 0.6, fontFace: 'Arial', fontSize: 16, bold: true, color: NAVY, margin: 0, valign: 'top', isTextBox: true });
 
