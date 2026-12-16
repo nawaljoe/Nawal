@@ -74,7 +74,7 @@ SUBS = [(0.00, 3.7, "Kita buat tindakan tangkapan,"), (3.98, 6.7, "kita ada juga
  (21.24, 25.1, "Masyarakat dan juga orang awam dapat membantu"), (25.10, 27.9, "penguatkuasa Jabatan Agama Islam"),
  (27.9, 31.7, "dalam membanteras dan mencegah maksiat ini."), (31.88, 35.2, "Masyarakat yang tahu boleh terus membuat aduan"),
  (35.28, 37.1, "ke Jabatan Agama Islam di Ibu Pejabat"), (37.16, 41.9, "07-2076429"),
- (41.95, 44.6, "Aduan ini kita akan lindungi"), (44.64, 46.7, "dan kita akan rahsiakan."),
+ (41.95, 44.6, "Pengadu ini kita akan lindungi"), (44.64, 46.7, "dan kita akan rahsiakan."),
  (46.98, 48.9, "Aduan ini ada banyak peringkat,"), (49.0, 50.4, "dia tengok apa aduan."),
  (51.04, 53.4, "Contohnya aduan yang memang tepat,"), (53.52, 55.3, "dia pun ada dalam bilik"),
  (55.48, 57.3, "dan itu boleh menyebabkan"), (57.42, 59.2, "kita boleh mengambil tindakan segera."),
@@ -86,12 +86,12 @@ SUBS = [(0.00, 3.7, "Kita buat tindakan tangkapan,"), (3.98, 6.7, "kita ada juga
  (88.82, 92.15, "Kita masuk satu rumah ataupun premis,"), (92.22, 93.7, "kita ada waran."),
  (93.74, 96.7, "Kita boleh masuk kondo yang"), (96.76, 99.3, "mempunyai lift,"), (99.42, 100.6, "mempunyai kad,"),
  (100.6, 102.8, "boleh naik lift pun kita boleh masuk.")]
-TITLES = [(0.3, 3.7, "Apa tugas Penguatkuasa JAINJ?"), (31.9, 35.6, "Cara nak buat aduan?"), (51.0, 54.6, "Berapa lama tindakan diambil?")]
+TITLES = [(0.0, 3.4, "Apa tugas Penguatkuasa JAINJ?"), (31.88, 35.3, "Cara nak buat aduan?"), (51.0, 54.6, "Berapa lama tindakan diambil?")]   # keluar terus, tiada kelewatan
 
-def pill(path, text, size, weight, y, stroke, bg_a):
+def pill(path, text, size, weight, y, stroke, bg_a, py=10):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     while d.textlength(text, font=F(weight, size)) > W - 70 and size > 21: size -= 1      # muat dalam skrin
-    f = F(weight, size); tw = d.textlength(text, font=f); px, py = 18, 10; x0 = (W - tw) / 2 - px
+    f = F(weight, size); tw = d.textlength(text, font=f); px = 18; x0 = (W - tw) / 2 - px
     d.rounded_rectangle([x0, y, x0 + tw + 2 * px, y + size + 2 * py + 4], 14, fill=(0, 0, 0, bg_a))
     d.text(((W - tw) / 2, y + py), text, font=f, fill="white", stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
     im.save(path)
@@ -105,13 +105,15 @@ blank = Image.new("RGBA", (W, H), (0, 0, 0, 0)); blank.save(f"{wd}/blank.png")
 items = []                                                      # (mula, tamat, png)  masa sumber
 for k, (a0, b0, txt) in enumerate(TITLES):
     wdt = width_of(txt, 26, "SemiBold"); xs = ((W - wdt) / 2, (W + wdt) / 2); dur = 3.4; best = None
-    for a in np.arange(a0, a0 + 9.0, 0.4):                       # boleh lewat sedikit supaya jatuh pada ruang kosong
+    for a in [a0]:                                               # mula tepat pada ayat jawapan
         for y in range(150, 560, 12):                            # atas/tengah sahaja, jauh dari subtitle (bawah)
             sc = band_busy(a, a + dur, y, y + 48, *xs) + (y - 150) / 4000.0 + (a - a0) / 60.0
             if best is None or sc < best[0]: best = (sc, y, a)
     sc, y, a = best; b = a + dur
+    tsize, tpy = 26, 10
+    if k == 0: y, tsize, tpy = 454, 22, 5          # halaman Sinar: celah kecil antara "Masa membaca" dan ikon kongsi
     print("tajuk", txt, "y =", y, "mula sumber =", round(a, 1), "sibuk =", round(sc, 3))
-    pill(f"{wd}/t{k}.png", txt, 26, "SemiBold", y, 0, 200); items.append((a, b, f"{wd}/t{k}.png"))
+    pill(f"{wd}/t{k}.png", txt, tsize, "SemiBold", y, 0, 200, tpy); items.append((a, b, f"{wd}/t{k}.png"))
 # subtitle: dua kedudukan bawah; pilih yang kurang sibuk (dengan histerisis)
 POS = [738, 678]; cur = 0      # di ATAS logo Fared Khalid (logo ~y 800-845)
 for k, (a, b, txt) in enumerate(SUBS):
