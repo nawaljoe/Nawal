@@ -103,17 +103,9 @@ def width_of(text, size, weight):
 # tajuk: pilih jalur paling kosong (jauh dari kapsyen hijau / tulisan), di bawah logo
 blank = Image.new("RGBA", (W, H), (0, 0, 0, 0)); blank.save(f"{wd}/blank.png")
 items = []                                                      # (mula, tamat, png)  masa sumber
-for k, (a0, b0, txt) in enumerate(TITLES):
-    wdt = width_of(txt, 26, "SemiBold"); xs = ((W - wdt) / 2, (W + wdt) / 2); dur = 3.4; best = None
-    for a in [a0]:                                               # mula tepat pada ayat jawapan
-        for y in range(150, 560, 12):                            # atas/tengah sahaja, jauh dari subtitle (bawah)
-            sc = band_busy(a, a + dur, y, y + 48, *xs) + (y - 150) / 4000.0 + (a - a0) / 60.0
-            if best is None or sc < best[0]: best = (sc, y, a)
-    sc, y, a = best; b = a + dur
-    tsize, tpy = 26, 10
-    if k == 0: y, tsize, tpy = 454, 22, 5          # halaman Sinar: celah kecil antara "Masa membaca" dan ikon kongsi
-    print("tajuk", txt, "y =", y, "mula sumber =", round(a, 1), "sibuk =", round(sc, 3))
-    pill(f"{wd}/t{k}.png", txt, tsize, "SemiBold", y, 0, 200, tpy); items.append((a, b, f"{wd}/t{k}.png"))
+for k, (a0, b0, txt) in enumerate(TITLES):                      # tajuk besar, latar hitam pekat, di atas (bawah logo)
+    a, b = a0, a0 + 3.4
+    pill(f"{wd}/t{k}.png", txt, 36, "Bold", 146, 0, 255, 13); items.append((a, b, f"{wd}/t{k}.png"))
 # subtitle: dua kedudukan bawah; pilih yang kurang sibuk (dengan histerisis)
 POS = [738, 678]; cur = 0      # di ATAS logo Fared Khalid (logo ~y 800-845)
 for k, (a, b, txt) in enumerate(SUBS):
