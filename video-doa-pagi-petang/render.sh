@@ -4,7 +4,7 @@ set -e
 S=$1; BG=$2; OUT=$3; U=/root/.claude/uploads/1afbdd2a-f567-50d9-ba9c-89862927b5f1
 cd $S/build
 # boomerang loop so the background covers the whole doa without a jump
-ffmpeg -v error -y -i "$BG" -an -filter_complex "scale=1080:1920,fps=30,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1" -c:v libx264 -crf 16 -preset fast boom.mp4
+ffmpeg -v error -y -i "$BG" -an -filter_complex "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1" -c:v libx264 -crf 16 -preset fast boom.mp4
 T=(0 5.4 10.9 16.4 22.8 28.4 33.9 39 45)
 in=(); f="[0:v]setsar=1[v0];[1:v]scale=1080:1920[logo];[v0][logo]overlay[v1];"; last=v1
 for i in $(seq 0 7); do
