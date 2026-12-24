@@ -51,6 +51,18 @@ if [ ! -d "$npm_root/@elevenlabs/elevenlabs-js" ]; then
   npm install -g --silent --no-fund --no-audit @elevenlabs/elevenlabs-js
 fi
 
+# --- HyperFrames CLI (versi dipinkan) ---
+if ! command -v hyperframes >/dev/null; then
+  log "Memasang HyperFrames CLI..."
+  npm install -g --silent --no-fund --no-audit hyperframes@0.10.69
+fi
+
+# --- Library Python untuk skill openverse-sfx ---
+if ! python3 -c 'import librosa, matplotlib, numpy, scipy' 2>/dev/null; then
+  log "Memasang library openverse-sfx..."
+  python3 -m pip install --quiet --break-system-packages librosa matplotlib numpy scipy
+fi
+
 # --- Dependensi proyek remotion-video (hanya jika package.json/lock berubah) ---
 if [ -f remotion-video/package.json ]; then
   hashes=remotion-video/node_modules/.session-start.sha256
@@ -67,6 +79,7 @@ fi
 if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
   {
     echo "export PATH=\"\$HOME/.local/bin:\$PATH\""
+    echo "export HYPERFRAMES_NO_TELEMETRY=1"
     echo "export NODE_PATH=\"$npm_root\${NODE_PATH:+:\$NODE_PATH}\""
   } >> "$CLAUDE_ENV_FILE"
 fi

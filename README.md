@@ -21,9 +21,13 @@ Pasang dalam Claude Code:
 /plugin install hyperframes --marketplace nawaljoe/Nawal
 ```
 
+### 🔊 Skill projek (`.claude/skills/`)
+- **HyperFrames** (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`) — salinan dari [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0). Telemetry dimatikan.
+- **openverse-sfx** — cari muzik & kesan bunyi berlesen percuma dari Openverse, dari [Varnan-Tech/opendirectory](https://github.com/Varnan-Tech/opendirectory) (MIT). Perlu akses rangkaian ke `api.openverse.org`.
+
 ### ⚙️ Instalasi Otomatis (sesi Claude Code cloud)
 Setiap sesi cloud menjalankan `.claude/hooks/session-start.sh` yang memastikan alat berikut tersedia:
-Node.js 22+ & npm, Python 3 & pip/uv, FFprobe/FFmpeg, yt-dlp, ElevenLabs SDK (Python & Node), serta dependensi `remotion-video`.
+Node.js 22+ & npm, Python 3 & pip/uv, FFprobe/FFmpeg, yt-dlp, ElevenLabs SDK (Python & Node), serta dependensi `remotion-video`, serta HyperFrames CLI dan library Python untuk openverse-sfx.
 Untuk ElevenLabs, tambahkan `ELEVENLABS_API_KEY` sebagai secret di pengaturan environment.
 
 ---
