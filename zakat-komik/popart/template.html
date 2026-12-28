@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:CN;font-weight:700;src:url(assets/comic-neue-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Mont;font-weight:900;src:url(assets/montserrat-latin-900-normal.woff2) format("woff2")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+svg{display:block;font-family:CN;font-weight:700}
+</style>
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="popart" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+  <svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <audio id="vo" data-start="0" data-duration="__DUR__" data-track-index="1" src="assets/audio.wav"></audio>
+</div>
+<script src="timing.js"></script>
+<script src="draw.js"></script>
+<script src="scene.js"></script>
+<script>
+const stage=document.getElementById('stage'), clock={t:0};
+const paint=()=>{stage.innerHTML=render(clock.t);};
+const tl=gsap.timeline({paused:true});
+tl.to(clock,{t:TM.dur,duration:TM.dur,ease:'none',onUpdate:paint});
+window.__timelines=window.__timelines||{};
+window.__timelines.popart=tl;
+paint();
+</script>
+</body>
+</html>
